@@ -223,6 +223,12 @@
 
     function tick() {
       if (!running) return;
+      /* 四季实景层（season-scene.js）接管时，这里让位，避免两层花瓣同时飘 */
+      if (window.XNScene) {
+        running = false;
+        ctx.clearRect(0, 0, width, height);
+        return;
+      }
       ctx.clearRect(0, 0, width, height);
       for (var i = 0; i < petals.length; i++) {
         var p = petals[i];

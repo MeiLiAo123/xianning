@@ -1,0 +1,234 @@
+/* =========================================================
+   咸宁 · 滚动叙事（样式层）
+   assets/css/scroll-story.css —— 第 23 波功能 3
+   ---------------------------------------------------------
+   右侧章节光点 / 章节序号 / 分层进入 / 章节金线
+   删掉本文件与 scroll-story.js 即回到原来的整体淡入。
+   ========================================================= */
+
+/* ---------- 1. 右侧章节光点 ---------- */
+.xn-rail {
+  position: fixed;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 140;
+  font-family: var(--sans);
+}
+
+.xn-rail ul {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 10px 6px;
+  list-style: none;
+  border-radius: 99px;
+  border: 1px solid rgba(247, 241, 230, 0.07);
+  background: rgba(10, 18, 15, 0.42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.xn-rail-dot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  width: 100%;
+  height: 22px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.xn-rail-dot i {
+  display: block;
+  width: 6px;
+  height: 6px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: rgba(247, 241, 230, 0.26);
+  transition: background 0.35s var(--ease), transform 0.45s var(--ease), box-shadow 0.45s;
+}
+
+.xn-rail-dot span {
+  position: absolute;
+  right: 20px;
+  max-width: 168px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: rgba(11, 20, 17, 0.94);
+  border: 1px solid rgba(247, 241, 230, 0.1);
+  color: var(--cream);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(6px);
+  pointer-events: none;
+  transition: opacity 0.26s var(--ease), transform 0.26s var(--ease);
+}
+
+.xn-rail-dot:hover span,
+.xn-rail-dot:focus-visible span {
+  opacity: 1;
+  transform: none;
+}
+
+.xn-rail-dot:hover i {
+  background: var(--gold-soft);
+}
+
+.xn-rail-dot.is-active i {
+  background: var(--gold);
+  transform: scale(1.65);
+  box-shadow: 0 0 0 3px rgba(230, 178, 95, 0.16), 0 0 14px rgba(230, 178, 95, 0.55);
+}
+
+/* ---------- 2. 章节序号与金线 ---------- */
+.xn-chap {
+  position: relative;
+}
+
+.xn-chap::before {
+  content: attr(data-xn-chap);
+  position: absolute;
+  top: 44px;
+  left: max(20px, 3.4vw);
+  font-family: var(--serif);
+  font-size: 11px;
+  letter-spacing: 0.34em;
+  color: rgba(247, 241, 230, 0.22);
+  pointer-events: none;
+}
+
+.xn-chap::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(230, 178, 95, 0.55) 22%, rgba(230, 178, 95, 0.18) 62%, transparent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+  transition: transform 1.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 1s var(--ease);
+}
+
+.xn-chap.is-seen::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* 首屏与纯色块不要序号 */
+.xn-chap.hero::before,
+.xn-chap.hero::after,
+.xn-chap.film::before,
+.xn-chap.film::after {
+  display: none;
+}
+
+/* ---------- 3. 分层进入 ---------- */
+.reveal.rv-up {
+  transform: translateY(46px);
+}
+
+.reveal.rv-left {
+  transform: translateX(-38px);
+}
+
+.reveal.rv-right {
+  transform: translateX(38px);
+}
+
+.reveal.rv-title {
+  transform: translateY(28px);
+  letter-spacing: 0.1em;
+  transition: opacity 0.9s var(--ease), transform 0.95s var(--ease), letter-spacing 1.15s var(--ease);
+}
+
+.reveal.rv-title.in-view {
+  letter-spacing: 0.02em;
+}
+
+/* 进视口后必须把位移收回去：.reveal.rv-* 写在 .reveal.in-view 之后，
+   同权重会盖掉 style.css 里的归零规则，不补这一条会一直偏着 */
+.reveal.rv-up.in-view,
+.reveal.rv-left.in-view,
+.reveal.rv-right.in-view,
+.reveal.rv-title.in-view {
+  transform: none;
+}
+
+/* 网格逐张：延迟由脚本写在 --rv-delay 上 */
+.reveal.rv-up.in-view,
+.reveal.rv-left.in-view,
+.reveal.rv-right.in-view {
+  transition-delay: var(--rv-delay, 0ms);
+}
+
+/* 首屏内容不参与位移，交给入场幕布 */
+.hero .reveal {
+  --rv-delay: 0ms;
+}
+
+/* ---------- 4. 小屏与打印 ---------- */
+@media (max-width: 1120px) {
+  .xn-rail {
+    display: none;
+  }
+}
+
+@media (max-width: 620px) {
+  .reveal.rv-left,
+  .reveal.rv-right {
+    transform: translateY(32px);
+  }
+
+  .xn-chap::before {
+    display: none;
+  }
+}
+
+@media print {
+  .xn-rail,
+  .xn-chap::before,
+  .xn-chap::after {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal.rv-up,
+  .reveal.rv-left,
+  .reveal.rv-right,
+  .reveal.rv-title {
+    transform: none;
+    letter-spacing: normal;
+    opacity: 1;
+  }
+
+  .xn-chap::after {
+    transform: scaleX(1);
+    opacity: 1;
+    transition: none;
+  }
+}
+
+/* ---------------- 5. 首屏可读性补丁 ----------------
+   首屏压在照片上，原本的浅灰小字容易被雪景、云海吃掉；
+   这里只提亮 hero-tags（城市名片），不动其他地方的样式。 */
+.hero-tags li {
+  color: rgba(255, 248, 232, 0.9);
+  border-color: rgba(247, 241, 230, 0.32);
+  background: rgba(12, 21, 18, 0.3);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+}
+
+.hero-tags li:hover {
+  border-color: var(--gold);
+  color: #fff8e8;
+}

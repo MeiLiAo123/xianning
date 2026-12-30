@@ -1,0 +1,179 @@
+/* =========================================================
+   咸宁 · 入场「开卷」层
+   assets/css/intro.css —— 第 23 波功能 1
+   ---------------------------------------------------------
+   进入页面时一块幕布从上压下，印章落定、金线展开，
+   随后幕布向两侧揭开，首屏文字依次升起。
+   · 独立文件，删掉本文件与 intro.js 即恢复直接进入
+   · 任何点击 / 按键 / 滚动都可以立刻跳过
+   ========================================================= */
+
+.xn-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(58vw 46vw at 50% 44%, rgba(230, 178, 95, 0.14), transparent 66%),
+    linear-gradient(160deg, #0a1310 0%, #0c1512 46%, #08100d 100%);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* 幕布从中间向上下拉开 */
+.xn-intro::before,
+.xn-intro::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.4%;
+  background: linear-gradient(180deg, #070d0a 0%, #0b1411 100%);
+  transition: transform 0.9s cubic-bezier(0.76, 0, 0.24, 1);
+  z-index: 2;
+}
+
+.xn-intro::before { top: 0; }
+.xn-intro::after { bottom: 0; }
+
+.xn-intro.is-open::before { transform: translateY(-100%); }
+.xn-intro.is-open::after { transform: translateY(100%); }
+
+.xn-intro-inner {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  text-align: center;
+  transition: opacity 0.4s var(--ease), transform 0.6s var(--ease);
+}
+
+.xn-intro.is-open .xn-intro-inner {
+  opacity: 0;
+  transform: translateY(-16px);
+}
+
+/* 印章：先落下，再轻轻回弹 */
+.xn-intro-seal {
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 74px;
+  border-radius: 14px;
+  border: 1.5px solid var(--gold, #e6b25f);
+  color: var(--gold-soft, #f2d59a);
+  font-family: var(--serif, serif);
+  font-size: 36px;
+  line-height: 1;
+  letter-spacing: 0;
+  background: rgba(200, 73, 47, 0.16);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), inset 0 0 22px rgba(230, 178, 95, 0.14);
+  opacity: 0;
+  transform: translateY(-26px) scale(0.82) rotate(-6deg);
+  animation: xn-seal-in 0.72s cubic-bezier(0.2, 1.3, 0.36, 1) 0.12s forwards;
+}
+
+@keyframes xn-seal-in {
+  0%   { opacity: 0; transform: translateY(-26px) scale(0.82) rotate(-6deg); }
+  70%  { opacity: 1; transform: translateY(0) scale(1.04) rotate(1deg); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+}
+
+/* 竖排小标题 */
+.xn-intro-line {
+  margin: 0;
+  font-family: var(--serif, serif);
+  font-size: 13px;
+  letter-spacing: 0.52em;
+  text-indent: 0.52em;
+  color: var(--cream-dim, rgba(247, 241, 230, 0.7));
+  opacity: 0;
+  animation: xn-fade-up 0.6s var(--ease, cubic-bezier(0.22, 1, 0.36, 1)) 0.42s forwards;
+}
+
+/* 金线由中心往两侧拉开 */
+.xn-intro-rule {
+  position: relative;
+  display: block;
+  width: 210px;
+  height: 1px;
+  background: rgba(247, 241, 230, 0.12);
+  overflow: visible;
+}
+
+.xn-intro-rule i {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--gold, #e6b25f) 32%, var(--gold-soft, #f2d59a) 50%, var(--gold, #e6b25f) 68%, transparent);
+  transform: scaleX(0);
+  transform-origin: center;
+  animation: xn-rule 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.5s forwards;
+}
+
+@keyframes xn-rule {
+  to { transform: scaleX(1); }
+}
+
+.xn-intro-hint {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: rgba(247, 241, 230, 0.36);
+  opacity: 0;
+  animation: xn-fade-up 0.5s var(--ease, cubic-bezier(0.22, 1, 0.36, 1)) 0.95s forwards;
+}
+
+@keyframes xn-fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* 首屏元素在幕布后先"藏着"，幕布揭开后依次升起 */
+html.xn-intro-play .hero .reveal {
+  opacity: 0 !important;
+  transform: translateY(42px) !important;
+  transition: none !important;
+}
+
+html.xn-intro-play .hero-slide.is-active {
+  transform: scale(1.08);
+  transition: none;
+}
+
+/* 幕布期间锁住滚动 */
+html.xn-intro-play body {
+  overflow: hidden;
+}
+
+/* 短版（非首页）：只留一条光扫 */
+.xn-intro[data-short="1"] .xn-intro-seal,
+.xn-intro[data-short="1"] .xn-intro-rule,
+.xn-intro[data-short="1"] .xn-intro-hint {
+  display: none;
+}
+
+.xn-intro[data-short="1"]::before { transition-duration: 0.6s; }
+.xn-intro[data-short="1"] .xn-intro-line {
+  animation-delay: 0.06s;
+  font-size: 15px;
+  letter-spacing: 0.4em;
+}
+
+/* 小屏 */
+@media (max-width: 620px) {
+  .xn-intro-seal { width: 62px; height: 62px; font-size: 30px; }
+  .xn-intro-rule { width: 150px; }
+  .xn-intro-line { font-size: 12px; letter-spacing: 0.4em; }
+}
+
+/* 系统要求减少动态：只做一次很短的淡出 */
+@media (prefers-reduced-motion: reduce) {
+  .xn-intro-seal,
+  .xn-intro-line,
+  .xn-intro-hint,
+  .xn-intro-rule i { animation: none; opacity: 1; transform: none; }
+  .xn-intro::before,
+  .xn-intro::after { transition-duration: 0.25s; }
+}
