@@ -1,0 +1,47 @@
+/* =========================================================
+   工具条 · 图片渐显 / 懒加载占位
+   assets/css/lazy.css
+   ---------------------------------------------------------
+   图没到之前是一块很淡的暖色底，到了再淡入，避免灰白空格。
+   ========================================================= */
+
+img.xn-lazy {
+  opacity: 0;
+  filter: blur(7px) saturate(0.9);
+  background-color: #182a23;
+  background-image: linear-gradient(100deg, #16251e 30%, #1e322a 50%, #16251e 70%);
+  background-size: 240% 100%;
+  animation: xnSkeleton 1.6s ease-in-out infinite;
+  transition: opacity 0.55s ease, filter 0.6s ease;
+}
+
+img.xn-lazy.is-loaded {
+  opacity: 1;
+  filter: none;
+  animation: none;
+}
+
+@keyframes xnSkeleton {
+  0% { background-position: 120% 0; }
+  100% { background-position: -40% 0; }
+}
+
+/* 已经在视口里、马上要显示的图不要拖慢首屏观感 */
+img.xn-lazy.is-loaded,
+.no-lazy img {
+  animation: none;
+}
+
+html[data-theme="light"] img.xn-lazy {
+  background-color: #ece2cd;
+  background-image: linear-gradient(100deg, #e9dfc9 30%, #f4ecdb 50%, #e9dfc9 70%);
+}
+
+/* 减少动效偏好：直接显示 */
+@media (prefers-reduced-motion: reduce) {
+  img.xn-lazy {
+    animation: none;
+    filter: none;
+    transition: none;
+  }
+}

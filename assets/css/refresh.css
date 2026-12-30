@@ -1,0 +1,531 @@
+/* =========================================================
+   咸宁 · 桂花香里温泉城
+   assets/css/refresh.css —— 版式刷新层（2026-12）
+   ---------------------------------------------------------
+   这一层只做“增量覆盖”，单独一个文件，最后加载：
+   1. 排版细节：标题、眉标、正文的节奏与字体
+   2. 纵向留白：各区块、子页面头部、卡片间距收紧
+   3. 背景氛围：连续夜色 + 缓慢暖光，各区块柔光方向不同
+   4. 顺手修掉几处历史遗留：景点卡片按钮被裁、大标题孤字换行
+   加载失败时页面仍按原有样式正常显示，不影响任何页面。
+   ========================================================= */
+
+/* ---------- 1. 字体与底色 ---------- */
+:root {
+  --serif: "Noto Serif SC", "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", serif;
+  --line-hair: rgba(247, 241, 230, 0.06);
+  --gold-line: rgba(230, 178, 95, 0.16);
+}
+
+html {
+  background-color: #07100d;
+}
+
+/* 登录页有自己的整屏视觉，不参与下面的夜色背景 */
+body:not(.login-page) {
+  background-color: #07100d;
+  background-image:
+    radial-gradient(62vw 46vw at 4% -10%, rgba(230, 178, 95, 0.16), transparent 62%),
+    radial-gradient(58vw 44vw at 102% -2%, rgba(79, 138, 114, 0.2), transparent 64%),
+    radial-gradient(78vw 58vw at 46% 38%, rgba(28, 52, 42, 0.5), transparent 72%),
+    radial-gradient(46vw 38vw at 94% 100%, rgba(200, 73, 47, 0.09), transparent 66%),
+    linear-gradient(180deg, #0a1512 0%, #0b1411 44%, #08110f 100%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  line-height: 1.74;
+  letter-spacing: 0.012em;
+}
+
+/* 极缓慢的暖光呼吸，整页底色不再是一块死黑 */
+body:not(.login-page)::after {
+  content: "";
+  position: fixed;
+  inset: -12%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(30vw 26vw at 24% 20%, rgba(242, 213, 154, 0.09), transparent 70%),
+    radial-gradient(28vw 24vw at 76% 74%, rgba(79, 138, 114, 0.12), transparent 70%);
+  animation: xnAura 30s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes xnAura {
+  from { transform: translate3d(-1.4%, -1%, 0) scale(1); opacity: 0.8; }
+  to { transform: translate3d(1.6%, 1.4%, 0) scale(1.08); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:not(.login-page)::after { animation: none; opacity: 1; }
+}
+
+/* ---------- 2. 标题与正文 ---------- */
+.section-title {
+  font-size: clamp(29px, 3.8vw, 48px);
+  line-height: 1.26;
+  letter-spacing: 0.012em;
+}
+
+.page-title {
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 1.2;
+  max-width: none;              /* 修：大标题在逗号处自然断行，不出孤字 */
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 11.5px;
+  letter-spacing: 0.3em;
+  color: rgba(230, 178, 95, 0.94);
+}
+
+.eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 22px;
+  height: 1px;
+  margin-right: 10px;
+  vertical-align: 0.22em;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.section-head {
+  margin-bottom: 44px;
+  gap: 40px;
+}
+
+.section-head.center {
+  margin-bottom: 40px;
+}
+
+.section-desc {
+  max-width: 400px;
+  font-size: 14.5px;
+  line-height: 1.85;
+  padding-bottom: 4px;
+}
+
+.hero-title { margin-bottom: 24px; }
+.hero-sub { margin-bottom: 28px; line-height: 1.9; }
+.hero-actions { margin-bottom: 34px; }
+.hero { padding: 104px 0 124px; }
+
+.btn {
+  height: 48px;
+  padding: 0 30px;
+  font-size: 14px;
+}
+
+/* ---------- 3. 纵向节奏：整体收一收留白 ---------- */
+.section { padding: 72px 0; }
+
+#spots,
+#food {
+  padding-top: 84px;
+  padding-bottom: 84px;
+}
+
+#about { padding-bottom: 84px; }
+
+#film {
+  padding-top: 72px;
+  padding-bottom: 72px;
+}
+
+/* 区块之间一道极淡的分隔线，长页面有清晰的段落感 */
+.section + .section,
+.stats + .section {
+  box-shadow: inset 0 1px 0 var(--line-hair);
+}
+
+.page-hero { padding: 128px 0 58px; }
+
+.spot-hero,
+.fd-hero { padding: 124px 0 64px; }
+
+.spot-section,
+.fd-section { padding: 74px 0; }
+
+.plan-section { padding-top: 62px; }
+
+.journal-section { padding-top: 30px; }
+
+.quote-section { padding: 84px 0; }
+
+.footer { padding-top: 64px; }
+
+.footer-grid { padding-bottom: 46px; }
+
+.stats-grid { padding: 44px 0; }
+
+.spots-grid { gap: 20px; }
+
+.today-grid,
+.food-grid { gap: 16px; }
+
+.seasons-grid { gap: 18px; }
+
+.spot-body { padding: 24px 24px 26px; }
+
+.today-card { padding: 26px 24px 24px; }
+
+.food-body { padding: 14px 20px 20px; }
+
+.about-grid { gap: clamp(40px, 5.5vw, 76px); }
+
+.spot-overview { gap: clamp(38px, 5.5vw, 72px); }
+
+.fd-head { margin-bottom: 28px; }
+
+/* 修：卡片被 overflow 裁掉底部按钮，改用弹性列布局 */
+.spot-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  height: auto;
+  min-height: 0;
+}
+
+.spot-body > p { flex: 1 1 auto; }
+
+.spot-link {
+  display: flex;
+  align-items: center;
+  min-height: 34px;
+  line-height: 1.4;
+}
+
+/* 修：页脚最后一行不要被悬浮按钮压住 */
+.footer-bottom,
+.spot-site-footer { padding-bottom: 88px; }
+
+/* ---------- 4. 区块背景：连续夜色 + 方向不同的柔光 ---------- */
+.section,
+.section.spots,
+.seasons,
+.food,
+.film,
+.about,
+.today,
+.quote-section,
+.stats {
+  background-color: transparent;
+}
+
+.section {
+  background-image:
+    radial-gradient(720px 420px at 90% 0%, rgba(230, 178, 95, 0.055), transparent 66%),
+    radial-gradient(640px 400px at 0% 100%, rgba(79, 138, 114, 0.07), transparent 68%);
+}
+
+.stats {
+  background-image:
+    radial-gradient(680px 300px at 50% 0%, rgba(230, 178, 95, 0.1), transparent 72%);
+  border-top-color: var(--gold-line);
+  border-bottom-color: var(--line-hair);
+}
+
+#county {
+  background-image:
+    radial-gradient(760px 470px at 6% 0%, rgba(230, 178, 95, 0.1), transparent 64%),
+    radial-gradient(640px 420px at 96% 94%, rgba(79, 138, 114, 0.09), transparent 66%);
+}
+
+#about {
+  background-image:
+    radial-gradient(820px 560px at 94% 4%, rgba(79, 138, 114, 0.15), transparent 62%),
+    radial-gradient(660px 460px at 0% 98%, rgba(230, 178, 95, 0.07), transparent 66%);
+}
+
+#today {
+  background-image:
+    radial-gradient(720px 460px at 12% 2%, rgba(230, 178, 95, 0.11), transparent 62%),
+    radial-gradient(600px 400px at 90% 98%, rgba(200, 73, 47, 0.07), transparent 64%);
+}
+
+#spots {
+  background-image:
+    radial-gradient(880px 520px at 88% 0%, rgba(200, 73, 47, 0.1), transparent 60%),
+    radial-gradient(760px 500px at 0% 100%, rgba(79, 138, 114, 0.12), transparent 62%);
+}
+
+#seasons {
+  background-image:
+    radial-gradient(760px 480px at 8% 6%, rgba(230, 178, 95, 0.085), transparent 62%),
+    radial-gradient(680px 460px at 94% 90%, rgba(79, 138, 114, 0.11), transparent 64%);
+}
+
+#film {
+  background-image:
+    radial-gradient(900px 480px at 50% 0%, rgba(230, 178, 95, 0.1), transparent 64%),
+    radial-gradient(700px 420px at 50% 100%, rgba(79, 138, 114, 0.06), transparent 68%);
+}
+
+#food {
+  background-image:
+    radial-gradient(860px 520px at 10% 6%, rgba(230, 178, 95, 0.1), transparent 60%),
+    radial-gradient(720px 470px at 94% 96%, rgba(79, 138, 114, 0.1), transparent 64%);
+}
+
+.section.spots {
+  background-image:
+    radial-gradient(880px 520px at 84% 0%, rgba(200, 73, 47, 0.1), transparent 60%),
+    radial-gradient(760px 500px at 2% 100%, rgba(79, 138, 114, 0.11), transparent 62%);
+}
+
+.quote-section {
+  background-image:
+    radial-gradient(760px 380px at 50% 44%, rgba(230, 178, 95, 0.11), transparent 70%),
+    radial-gradient(900px 300px at 50% 0%, rgba(79, 138, 114, 0.07), transparent 74%);
+  border-top-color: var(--gold-line);
+  border-bottom-color: var(--line-hair);
+}
+
+/* 子页面头部：去掉死板的不透明底色，让夜色透上来 */
+.page-hero::before {
+  background:
+    radial-gradient(900px 560px at 82% 6%, rgba(230, 178, 95, 0.18), transparent 62%),
+    radial-gradient(760px 520px at 4% 86%, rgba(79, 138, 114, 0.18), transparent 64%),
+    linear-gradient(180deg, rgba(9, 17, 14, 0.55) 0%, rgba(9, 17, 14, 0.2) 66%, rgba(9, 17, 14, 0) 100%);
+}
+
+.spot-hero {
+  background:
+    radial-gradient(900px 620px at 82% 8%, rgba(var(--tint), 0.24), transparent 62%),
+    radial-gradient(720px 520px at 4% 96%, rgba(var(--tint), 0.1), transparent 60%),
+    linear-gradient(180deg, rgba(13, 25, 21, 0.55) 0%, rgba(12, 21, 18, 0.16) 64%, rgba(12, 21, 18, 0) 100%);
+  border-bottom-color: var(--line-hair);
+}
+
+.fd-hero {
+  background:
+    radial-gradient(900px 620px at 12% 6%, rgba(var(--tint), 0.24), transparent 62%),
+    radial-gradient(720px 520px at 96% 94%, rgba(var(--tint), 0.1), transparent 60%),
+    linear-gradient(180deg, rgba(13, 25, 21, 0.55) 0%, rgba(12, 21, 18, 0.16) 64%, rgba(12, 21, 18, 0) 100%);
+  border-bottom-color: var(--line-hair);
+}
+
+.footer {
+  background: linear-gradient(180deg, rgba(9, 17, 14, 0.5) 0%, rgba(6, 14, 11, 0.92) 55%, #060e0b 100%);
+  border-top: 1px solid var(--gold-line);
+}
+
+.spot-site-footer {
+  background: linear-gradient(180deg, rgba(9, 17, 14, 0.5), #060e0b);
+  border-top-color: var(--gold-line);
+}
+
+/* ---------- 5. 小屏同步收紧 ---------- */
+@media (max-width: 900px) {
+  .section { padding: 60px 0; }
+
+  #spots,
+  #food {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+
+  #about { padding-bottom: 64px; }
+
+  .section-head { margin-bottom: 34px; gap: 30px; }
+
+  .page-hero { padding: 116px 0 48px; }
+
+  .spot-hero,
+  .fd-hero { padding: 110px 0 52px; }
+
+  .spot-section,
+  .fd-section { padding: 58px 0; }
+
+  .plan-section { padding-top: 52px; }
+
+  .quote-section { padding: 66px 0; }
+}
+
+@media (max-width: 720px) {
+  .section { padding: 52px 0; }
+
+  #spots,
+  #food {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+
+  #about { padding-bottom: 56px; }
+
+  .section-head { margin-bottom: 26px; gap: 18px; }
+
+  .section-title { font-size: clamp(26px, 6.4vw, 34px); }
+
+  .section-desc { max-width: none; }
+
+  .page-hero { padding: 104px 0 42px; }
+
+  .spot-hero,
+  .fd-hero { padding: 100px 0 44px; }
+
+  .spot-section,
+  .fd-section { padding: 50px 0; }
+
+  .plan-section { padding-top: 46px; }
+
+  .journal-section { padding-top: 24px; }
+
+  .quote-section { padding: 56px 0; }
+
+  .footer { padding-top: 52px; }
+
+  .stats-grid { padding: 34px 0; }
+
+  .footer-bottom,
+  .spot-site-footer { padding-bottom: 76px; }
+}
+
+/* ---------- 6. 键盘可达性 ---------- */
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+@media print {
+  .ai-launcher,
+  .ai-panel,
+  .to-top { display: none !important; }
+}
+
+/* ---------- 导航增加到 10 项后收紧间距（宽屏） ---------- */
+@media (min-width: 1201px) {
+  .nav-links {
+    gap: 26px;
+  }
+}
+
+/* ---------- 导航文字永远单行，宁可挤一点也不换成竖排 ---------- */
+.nav-links {
+  flex-wrap: nowrap;
+}
+
+.nav-links > a,
+.nav-logout {
+  white-space: nowrap;
+}
+
+@media (min-width: 861px) and (max-width: 1200px) {
+  .nav-links {
+    gap: 18px;
+  }
+
+  .nav-links > a {
+    font-size: 13px;
+    letter-spacing: 0.04em;
+  }
+
+  .nav-auth {
+    padding: 0 16px;
+  }
+}
+
+@media (min-width: 861px) and (max-width: 1000px) {
+  .nav-links {
+    gap: 13px;
+  }
+
+  .nav-links > a {
+    font-size: 12.5px;
+  }
+
+  .nav-auth {
+    padding: 0 12px;
+  }
+
+  .nav-logout {
+    font-size: 12px;
+  }
+}
+
+/* 登录态下导航更宽：窄屏收成头像，保证仍然单行 */
+@media (min-width: 861px) and (max-width: 1120px) {
+  .nav-auth.is-user {
+    padding: 0 9px;
+  }
+
+  .nav-auth.is-user > span:not(.avatar) {
+    display: none;
+  }
+}
+
+/* ---------- 首页 · 湖北概览入口条（独立样式，删段即失效） ---------- */
+.entry-hb {
+  padding: 8px 0 0;
+}
+
+.entry-hb-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px 40px;
+  padding: 30px 34px;
+  border-radius: 20px;
+  border: 1px solid rgba(230, 178, 95, 0.24);
+  background:
+    radial-gradient(520px 240px at 8% 0%, rgba(143, 198, 177, 0.14), transparent 62%),
+    radial-gradient(520px 260px at 96% 120%, rgba(230, 178, 95, 0.14), transparent 60%),
+    rgba(247, 241, 230, 0.03);
+}
+
+.entry-hb-text {
+  max-width: 660px;
+}
+
+.entry-hb-eyebrow {
+  margin: 0 0 8px;
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  color: rgba(230, 178, 95, 0.85);
+}
+
+.entry-hb-text h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(24px, 2.6vw, 32px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--cream);
+}
+
+.entry-hb-text p {
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  line-height: 1.9;
+  color: rgba(247, 241, 230, 0.62);
+}
+
+.entry-hb-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .entry-hb-inner {
+    padding: 24px 22px;
+  }
+
+  .entry-hb-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ===== 详情总览入口（第 11 项）：窄屏收起，保证导航永远单行 ===== */
+.nav-links > a[data-compact]{ white-space: nowrap; }
+@media (max-width: 1180px){
+  .nav-links > a[data-compact]{ display: none; }
+}

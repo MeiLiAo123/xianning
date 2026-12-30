@@ -1,0 +1,201 @@
+/* =========================================================
+   咸宁 · 行程动线示意
+   assets/css/route-map.css —— 功能 3（仅 plan.html 使用）
+   ---------------------------------------------------------
+   生成行程后，每一天的卡片里会多一张示意动线图：
+   县城底图 + 金色虚线路径 + 编号站点，悬停看车程。
+   配色跟随四季主题（用 --gold 系列变量）。
+   ========================================================= */
+
+.xr-map {
+  margin: 18px 0 2px;
+  border-radius: 16px;
+  border: 1px solid rgba(247, 241, 230, 0.1);
+  background: linear-gradient(168deg, rgba(247, 241, 230, 0.038), rgba(247, 241, 230, 0.008) 62%);
+  overflow: hidden;
+}
+
+.xr-map-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  padding: 13px 16px 6px;
+}
+
+.xr-map-head strong {
+  font-family: var(--serif);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--gold-soft);
+}
+
+.xr-map-head span {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--cream-faint);
+}
+
+.xr-map-head em {
+  margin-left: auto;
+  font-style: normal;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: rgba(247, 241, 230, 0.28);
+}
+
+.xr-map-body {
+  position: relative;
+  padding: 0 8px 4px;
+}
+
+.xr-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- 底图 ---------- */
+.xr-region {
+  fill: rgba(79, 138, 114, 0.1);
+  stroke: rgba(247, 241, 230, 0.14);
+  stroke-width: 1.2;
+  stroke-dasharray: 5 6;
+}
+
+.xr-county {
+  fill: rgba(247, 241, 230, 0.3);
+  font-family: var(--sans);
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+}
+
+.xr-county-dot {
+  fill: rgba(247, 241, 230, 0.28);
+}
+
+/* ---------- 路径 ---------- */
+.xr-route {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-dasharray: 7 7;
+  opacity: 0.85;
+  animation: xrDash 16s linear infinite;
+}
+
+@keyframes xrDash {
+  to {
+    stroke-dashoffset: -280;
+  }
+}
+
+/* ---------- 站点 ---------- */
+.xr-pin {
+  cursor: pointer;
+  outline: none;
+}
+
+.xr-pin-ring {
+  fill: rgba(10, 18, 15, 0.9);
+  stroke: var(--gold);
+  stroke-width: 1.5;
+  transition: stroke-width 0.25s, fill 0.25s;
+}
+
+.xr-pin:hover .xr-pin-ring,
+.xr-pin:focus-visible .xr-pin-ring {
+  stroke-width: 2.6;
+  fill: rgba(24, 40, 32, 0.98);
+}
+
+.xr-pin-num {
+  fill: var(--gold-soft);
+  font-family: var(--serif);
+  font-size: 13px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.xr-pin-name {
+  fill: rgba(247, 241, 230, 0.78);
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.xr-pin-halo {
+  fill: var(--gold);
+  opacity: 0.14;
+}
+
+/* ---------- 悬停提示 ---------- */
+.xr-tip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  padding: 6px 11px;
+  border-radius: 9px;
+  border: 1px solid rgba(230, 178, 95, 0.42);
+  background: rgba(9, 17, 14, 0.97);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  color: var(--cream);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -118%);
+  transition: opacity 0.18s;
+}
+
+.xr-tip.is-on {
+  opacity: 1;
+}
+
+.xr-tip b {
+  color: var(--gold-soft);
+  font-weight: 600;
+}
+
+.xr-tip span {
+  color: var(--cream-faint);
+}
+
+/* ---------- 小屏 ---------- */
+@media (max-width: 620px) {
+  .xr-map {
+    margin-top: 14px;
+  }
+
+  .xr-map-head {
+    padding: 11px 13px 4px;
+    gap: 6px;
+  }
+
+  .xr-map-head em {
+    display: none;
+  }
+
+  .xr-pin-name {
+    font-size: 13px;
+  }
+}
+
+@media print {
+  .xr-route {
+    animation: none;
+  }
+
+  .xr-tip {
+    display: none;
+  }
+}

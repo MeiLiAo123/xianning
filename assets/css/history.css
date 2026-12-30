@@ -1,0 +1,209 @@
+/* =========================================================
+   咸宁大事记 · 竖向时间轴
+   assets/css/history.css
+   ========================================================= */
+
+.hs-hero {
+  padding: 120px 0 40px;
+}
+
+.hs-wrap {
+  position: relative;
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 8px 0 10px;
+}
+
+/* 竖线与进度 */
+.hs-rail {
+  position: absolute;
+  left: 116px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--line);
+}
+
+.hs-rail i {
+  position: absolute;
+  left: -1px;
+  top: 0;
+  width: 3px;
+  height: 0;
+  border-radius: 99px;
+  background: linear-gradient(180deg, var(--gold-soft), var(--gold-deep));
+  transition: height 0.18s linear;
+}
+
+.hs-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hs-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr);
+  gap: 30px;
+  padding: 22px 0;
+  opacity: 0.34;
+  transform: translateY(10px);
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+}
+
+.hs-item.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.hs-year {
+  text-align: right;
+  font-family: var(--serif);
+  color: var(--cream-dim);
+  letter-spacing: 0.04em;
+  padding-top: 2px;
+}
+
+.hs-year b {
+  display: block;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--cream);
+  line-height: 1.1;
+  transition: color 0.4s var(--ease);
+}
+
+.hs-item.is-on .hs-year b {
+  color: var(--gold-soft);
+}
+
+.hs-year span {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--cream-faint);
+}
+
+.hs-dot {
+  position: absolute;
+  left: 110px;
+  top: 30px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--ink);
+  transition: border-color 0.4s var(--ease), box-shadow 0.4s var(--ease), background 0.4s var(--ease);
+}
+
+.hs-item.is-on .hs-dot {
+  border-color: var(--gold-soft);
+  background: var(--gold-soft);
+  box-shadow: 0 0 0 5px rgba(230, 178, 95, 0.14);
+}
+
+.hs-card {
+  padding: 2px 0 0;
+}
+
+.hs-card h3 {
+  margin: 0 0 6px;
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--cream);
+  letter-spacing: 0.01em;
+}
+
+.hs-card p {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--cream-dim);
+}
+
+.hs-tag {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 2px 9px;
+  border-radius: 99px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--cream-faint);
+  border: 1px solid var(--line);
+}
+
+.hs-note {
+  max-width: 940px;
+  margin: 34px auto 0;
+  padding: 16px 18px;
+  border-radius: 12px;
+  border: 1px dashed var(--line);
+  font-size: 12.5px;
+  line-height: 1.85;
+  color: var(--cream-faint);
+}
+
+.hs-cta {
+  max-width: 940px;
+  margin: 30px auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 22px 24px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: rgba(22, 37, 30, 0.6);
+}
+
+.hs-cta p {
+  margin: 0;
+  color: var(--cream-dim);
+  font-size: 13.5px;
+}
+
+.hs-cta h3 {
+  margin: 0 0 4px;
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--cream);
+}
+
+@media (max-width: 760px) {
+  .hs-hero {
+    padding: 96px 0 26px;
+  }
+  .hs-rail {
+    left: 9px;
+  }
+  .hs-item {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 18px 0 18px 34px;
+  }
+  .hs-dot {
+    left: 3px;
+    top: 24px;
+  }
+  .hs-year {
+    text-align: left;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .hs-year b {
+    font-size: 18px;
+  }
+  .hs-year span {
+    margin-top: 0;
+  }
+  .hs-card h3 {
+    font-size: 17.5px;
+  }
+}

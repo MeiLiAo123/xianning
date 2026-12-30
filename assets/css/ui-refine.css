@@ -1,0 +1,239 @@
+/* ===========================================================
+   ui-refine.css · 全站精修层（第 19 波）
+   -----------------------------------------------------------
+   只做"手感"层面的增强：悬停、按下、焦点、行距、标记，
+   不改布局宽度、不动 grid/flex 结构，删掉本文件页面照常可用。
+   =========================================================== */
+
+/* ---------- 1. 可交互元素统一手感 ---------- */
+a,
+button,
+.btn,
+.gx-tile,
+.season-card,
+.dt-card,
+.fd-card,
+.journal-card {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--gold-soft);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* 按钮按下时给一点"沉下去"的反馈 */
+.btn:active,
+button.btn:active {
+  transform: translateY(1px);
+  filter: brightness(0.96);
+}
+
+/* ---------- 2. 卡片悬停：抬一点、亮一点、阴影收一档 ---------- */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .season-card,
+  .dt-card,
+  .fd-card,
+  .journal-card,
+  .gx-tile,
+  .spot-card {
+    transition:
+      transform 0.28s var(--ease),
+      box-shadow 0.28s var(--ease),
+      border-color 0.28s var(--ease);
+  }
+
+  .season-card:hover,
+  .dt-card:hover,
+  .fd-card:hover,
+  .journal-card:hover,
+  .gx-tile:hover,
+  .spot-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(230, 178, 95, 0.34);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.04) inset,
+      0 18px 38px -22px rgba(0, 0, 0, 0.75);
+  }
+
+  /* 卡片里的图轻微推近，和标题一起动 */
+  .season-card:hover img,
+  .dt-card:hover img,
+  .fd-card:hover img,
+  .spot-card:hover img {
+    transform: scale(1.028);
+  }
+
+  .season-card img,
+  .dt-card img,
+  .fd-card img,
+  .spot-card img {
+    transition: transform 0.5s var(--ease);
+  }
+}
+
+/* ---------- 3. 标题装饰：em 下加一道金线，只在段落标题上 ---------- */
+.section-title em {
+  position: relative;
+  font-style: normal;
+  padding-bottom: 2px;
+}
+
+.section-title em::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(230, 178, 95, 0.85),
+    rgba(230, 178, 95, 0.12) 82%,
+    transparent
+  );
+}
+
+/* ---------- 4. 正文可读性 ---------- */
+.section p,
+.about-copy p,
+.dt-body p {
+  line-height: 1.9;
+}
+
+/* 中英混排时给数字和英文一点呼吸感 */
+.eyebrow,
+.chip,
+.tag {
+  letter-spacing: 0.1em;
+}
+
+/* 列表标记统一成金色小方块，比默认圆点更贴站点气质 */
+.about-copy ul,
+.dt-body ul,
+.rules ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.about-copy ul li,
+.dt-body ul li,
+.rules ul li {
+  position: relative;
+  padding-left: 18px;
+}
+
+.about-copy ul li::before,
+.dt-body ul li::before,
+.rules ul li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.72em;
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  background: var(--gold);
+  opacity: 0.75;
+  transform: rotate(45deg);
+}
+
+/* ---------- 5. 表格：斑马 + 悬停 ---------- */
+table tbody tr {
+  transition: background-color 0.2s var(--ease);
+}
+
+table tbody tr:nth-child(even) {
+  background: rgba(247, 241, 230, 0.025);
+}
+
+@media (hover: hover) {
+  table tbody tr:hover {
+    background: rgba(230, 178, 95, 0.09);
+  }
+}
+
+/* ---------- 6. 引用 / 提示块：左侧金条稍粗，语气更稳 ---------- */
+blockquote,
+.quote,
+.tip,
+.note-box {
+  border-left-width: 3px;
+  border-left-color: rgba(230, 178, 95, 0.6);
+  padding-left: 18px;
+}
+
+/* ---------- 7. 图片说明文字 ---------- */
+figcaption,
+.photo-cap,
+.img-cap {
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--cream-faint);
+  margin-top: 8px;
+  line-height: 1.7;
+}
+
+/* ---------- 8. 滚动条（仅 WebKit，不影响 Firefox） ---------- */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(247, 241, 230, 0.04);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(230, 178, 95, 0.32);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(230, 178, 95, 0.52);
+  background-clip: padding-box;
+}
+
+/* ---------- 9. 减少动效偏好下彻底关掉位移 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .season-card:hover,
+  .dt-card:hover,
+  .fd-card:hover,
+  .journal-card:hover,
+  .gx-tile:hover,
+  .spot-card:hover,
+  .season-card:hover img,
+  .dt-card:hover img,
+  .fd-card:hover img,
+  .spot-card:hover img {
+    transform: none;
+  }
+}
+
+/* ---------- 10. 样式缺失兜底横幅（配合内联检测脚本） ---------- */
+.noguard-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 99999;
+  padding: 12px 18px;
+  background: #c8492f;
+  color: #fff;
+  font: 14px/1.7 "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.noguard-bar b {
+  color: #fff3c4;
+}

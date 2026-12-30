@@ -1,0 +1,953 @@
+/* =========================================================
+   咸宁 · 行程规划页
+   ========================================================= */
+
+.plan-page {
+  background: var(--ink);
+}
+
+/* ---------- 规划面板 ---------- */
+.plan-section {
+  padding-top: 96px;
+}
+
+.plan-panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 26px;
+  padding: 38px clamp(22px, 3.4vw, 44px) 32px;
+  border-radius: 26px;
+  border: 1px solid rgba(247, 241, 230, 0.14);
+  background:
+    radial-gradient(620px 320px at 8% 0%, rgba(230, 178, 95, 0.13), transparent 66%),
+    linear-gradient(170deg, rgba(247, 241, 230, 0.045), rgba(247, 241, 230, 0.012));
+  box-shadow: 0 34px 70px rgba(0, 0, 0, 0.34);
+}
+
+.plan-field {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.plan-label {
+  font-size: 11.5px;
+  letter-spacing: 0.22em;
+  color: var(--gold-soft);
+}
+
+.plan-seg {
+  display: inline-flex;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 99px;
+  border: 1px solid rgba(247, 241, 230, 0.14);
+  background: rgba(8, 14, 11, 0.5);
+  width: fit-content;
+}
+
+.plan-seg button {
+  padding: 10px 26px;
+  border-radius: 99px;
+  border: 0;
+  background: transparent;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  letter-spacing: 0.08em;
+  color: var(--cream-dim);
+  cursor: pointer;
+  transition: color 0.3s, background 0.3s;
+}
+
+.plan-seg button:hover {
+  color: var(--cream);
+}
+
+.plan-seg button.is-active {
+  background: linear-gradient(160deg, var(--gold-soft), var(--gold));
+  color: #14100a;
+  font-weight: 600;
+}
+
+.plan-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.plan-chip {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: flex-start;
+  padding: 12px 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(247, 241, 230, 0.14);
+  background: rgba(247, 241, 230, 0.025);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.3s, background 0.3s, transform 0.3s var(--ease);
+}
+
+.plan-chip strong {
+  font-family: var(--serif);
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--cream);
+}
+
+.plan-chip span {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--cream-faint);
+}
+
+.plan-chip:hover {
+  transform: translateY(-2px);
+  border-color: rgba(230, 178, 95, 0.4);
+}
+
+.plan-chip.is-active {
+  border-color: rgba(230, 178, 95, 0.8);
+  background: rgba(230, 178, 95, 0.14);
+}
+
+.plan-chip.is-active strong {
+  color: var(--gold-soft);
+}
+
+.plan-field-inline {
+  max-width: 460px;
+}
+
+.plan-select {
+  position: relative;
+  display: block;
+}
+
+.plan-select::after {
+  content: "";
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 1.5px solid var(--gold-soft);
+  border-bottom: 1.5px solid var(--gold-soft);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+.plan-select select {
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 13px 44px 13px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(247, 241, 230, 0.16);
+  background: rgba(8, 14, 11, 0.62);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  color: var(--cream);
+  cursor: pointer;
+}
+
+.plan-select select:focus {
+  outline: 2px solid rgba(230, 178, 95, 0.6);
+  outline-offset: 2px;
+}
+
+.plan-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(247, 241, 230, 0.13);
+  margin-top: 2px;
+  padding-top: 26px;
+}
+
+.plan-tip {
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--cream-faint);
+}
+
+/* ---------- 行程结果 ---------- */
+.plan-result {
+  margin-top: 34px;
+}
+
+.plan-result.has-plan {
+  animation: planIn 0.6s var(--ease) both;
+}
+
+@keyframes planIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.plan-empty {
+  padding: 34px 26px;
+  border-radius: 18px;
+  border: 1px dashed rgba(247, 241, 230, 0.16);
+  font-size: 13.5px;
+  line-height: 1.9;
+  color: var(--cream-faint);
+}
+
+.plan-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 26px;
+  padding: 30px 32px;
+  border-radius: 22px;
+  border: 1px solid rgba(230, 178, 95, 0.24);
+  background:
+    radial-gradient(560px 300px at 0% 0%, rgba(230, 178, 95, 0.14), transparent 60%),
+    var(--ink-2);
+}
+
+.plan-summary h2 {
+  font-family: var(--serif);
+  font-size: clamp(24px, 2.6vw, 34px);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  margin: 10px 0 18px;
+}
+
+.plan-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-bottom: 16px;
+}
+
+.plan-facts li {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.plan-facts strong {
+  font-family: var(--serif);
+  font-size: 26px;
+  color: var(--gold-soft);
+}
+
+.plan-facts span {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--cream-faint);
+}
+
+.plan-tip-line {
+  max-width: 620px;
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--cream-dim);
+}
+
+.plan-summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.plan-days {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 22px;
+}
+
+.plan-day {
+  padding: 28px clamp(20px, 2.6vw, 34px) 30px;
+  border-radius: 22px;
+  border: 1px solid rgba(247, 241, 230, 0.12);
+  background: linear-gradient(168deg, rgba(247, 241, 230, 0.04), rgba(247, 241, 230, 0.012) 60%);
+}
+
+.plan-day-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 14px;
+  padding-bottom: 18px;
+  border-bottom: 1px dashed rgba(247, 241, 230, 0.12);
+}
+
+.plan-day-no {
+  padding: 5px 12px;
+  border-radius: 99px;
+  border: 1px solid rgba(230, 178, 95, 0.5);
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  color: var(--gold-soft);
+}
+
+.plan-day-head h3 {
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.plan-day-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.plan-day-meta li {
+  padding: 4px 11px;
+  border-radius: 99px;
+  background: rgba(247, 241, 230, 0.06);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--cream-faint);
+}
+
+.plan-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 20px;
+  list-style: none;
+}
+
+.plan-item {
+  display: grid;
+  grid-template-columns: 118px 1fr;
+  gap: 20px;
+  padding: 13px 0;
+  position: relative;
+}
+
+.plan-item + .plan-item {
+  border-top: 1px dashed rgba(247, 241, 230, 0.08);
+}
+
+.plan-time {
+  font-family: var(--serif);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--gold-soft);
+  padding-top: 2px;
+}
+
+.plan-item-body h4 {
+  font-family: var(--serif);
+  font-size: 16.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin-bottom: 5px;
+}
+
+.plan-item-body h4 a {
+  color: var(--cream);
+  border-bottom: 1px solid rgba(247, 241, 230, 0.22);
+  transition: color 0.3s, border-color 0.3s;
+}
+
+.plan-item-body h4 a:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.plan-item-body h4 em {
+  margin-left: 10px;
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  color: var(--cream-faint);
+}
+
+.plan-item-body p {
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--cream-dim);
+}
+
+.plan-item-meta {
+  display: inline-block;
+  margin-top: 7px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--cream-faint);
+}
+
+.plan-food-link {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--gold-soft);
+  border-bottom: 1px solid rgba(230, 178, 95, 0.4);
+}
+
+.plan-item.is-drive .plan-time,
+.plan-item.is-hub .plan-time,
+.plan-item.is-note .plan-time {
+  color: rgba(247, 241, 230, 0.5);
+}
+
+.plan-item.is-drive h4,
+.plan-item.is-hub h4,
+.plan-item.is-note h4 {
+  font-family: var(--sans);
+  font-size: 13.5px;
+  letter-spacing: 0.04em;
+  color: var(--cream-dim);
+}
+
+.plan-item.is-drive .plan-item-body p,
+.plan-item.is-hub .plan-item-body p,
+.plan-item.is-note .plan-item-body p {
+  color: var(--cream-faint);
+}
+
+.plan-item.is-food {
+  padding-left: 14px;
+  border-left: 2px solid rgba(230, 178, 95, 0.35);
+  background: rgba(230, 178, 95, 0.045);
+  border-radius: 0 14px 14px 0;
+}
+
+/* ---------- 车程表 ---------- */
+.plan-distance {
+  background:
+    radial-gradient(760px 420px at 90% 0%, rgba(230, 178, 95, 0.08), transparent 62%),
+    var(--ink-2);
+}
+
+.distance-wrap {
+  overflow-x: auto;
+  padding: 4px;
+  border-radius: 20px;
+  border: 1px solid rgba(247, 241, 230, 0.12);
+  background: rgba(8, 14, 11, 0.35);
+}
+
+.distance-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.distance-table caption {
+  padding: 16px;
+  font-size: 11.5px;
+  letter-spacing: 0.16em;
+  color: var(--cream-faint);
+  text-align: left;
+}
+
+.distance-table th,
+.distance-table td {
+  padding: 13px 12px;
+  text-align: center;
+  border-top: 1px solid rgba(247, 241, 230, 0.08);
+  color: var(--cream-dim);
+  font-weight: 400;
+}
+
+.distance-table thead th {
+  font-family: var(--serif);
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  color: var(--gold-soft);
+  border-bottom: 1px solid rgba(230, 178, 95, 0.24);
+}
+
+.distance-table tbody th {
+  font-family: var(--serif);
+  font-size: 13px;
+  color: var(--cream);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.distance-table td.is-self {
+  color: rgba(247, 241, 230, 0.22);
+}
+
+.distance-table td.is-far {
+  color: #e5a08a;
+}
+
+.distance-table tbody tr:hover td,
+.distance-table tbody tr:hover th {
+  background: rgba(247, 241, 230, 0.04);
+}
+
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.hub-card {
+  padding: 22px 22px 20px;
+  border-radius: 18px;
+  border: 1px solid rgba(247, 241, 230, 0.12);
+  background: rgba(247, 241, 230, 0.025);
+}
+
+.hub-card h3 {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  margin-bottom: 14px;
+  color: var(--gold-soft);
+}
+
+.hub-card li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 0;
+  border-top: 1px dashed rgba(247, 241, 230, 0.08);
+  font-size: 12.5px;
+}
+
+.hub-card li:first-child {
+  border-top: 0;
+}
+
+.hub-card a {
+  color: var(--cream);
+}
+
+.hub-card a:hover {
+  color: var(--gold);
+}
+
+.hub-card span {
+  color: var(--cream-faint);
+  font-size: 11.5px;
+}
+
+/* ---------- 已保存 ---------- */
+.saved-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.saved-card {
+  padding: 22px;
+  border-radius: 18px;
+  border: 1px solid rgba(247, 241, 230, 0.13);
+  background: linear-gradient(170deg, rgba(230, 178, 95, 0.07), rgba(247, 241, 230, 0.015));
+  transition: transform 0.4s var(--ease), border-color 0.4s;
+}
+
+.saved-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(230, 178, 95, 0.42);
+}
+
+.saved-card-top span {
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  color: var(--gold-soft);
+}
+
+.saved-card-top strong {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--serif);
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+}
+
+.saved-card-meta {
+  margin: 8px 0 16px;
+  font-size: 11.5px;
+  color: var(--cream-faint);
+}
+
+.saved-card-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.saved-open,
+.saved-del {
+  padding: 8px 16px;
+  border-radius: 99px;
+  border: 1px solid rgba(247, 241, 230, 0.2);
+  background: transparent;
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--cream-dim);
+  cursor: pointer;
+  transition: border-color 0.3s, color 0.3s, background 0.3s;
+}
+
+.saved-open:hover {
+  border-color: var(--gold);
+  color: #14100a;
+  background: var(--gold);
+}
+
+.saved-del:hover {
+  border-color: rgba(229, 160, 138, 0.6);
+  color: #e5a08a;
+}
+
+/* ---------- 天气与预算 ---------- */
+.plan-utilities {
+  background:
+    radial-gradient(820px 460px at 8% 0%, rgba(230, 178, 95, 0.08), transparent 62%),
+    var(--ink);
+}
+
+.utility-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.weather-card,
+.budget-card {
+  padding: 28px clamp(20px, 2.6vw, 32px);
+  border-radius: 22px;
+  border: 1px solid rgba(247, 241, 230, 0.13);
+  background: linear-gradient(168deg, rgba(247, 241, 230, 0.045), rgba(247, 241, 230, 0.012));
+}
+
+.utility-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  margin-bottom: 20px;
+  border-bottom: 1px dashed rgba(247, 241, 230, 0.13);
+}
+
+.utility-card-head span {
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  color: var(--gold-soft);
+}
+
+.utility-card-head h3 {
+  margin-top: 7px;
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.utility-card-head > strong {
+  font-family: var(--serif);
+  font-size: 30px;
+  color: var(--gold-soft);
+  white-space: nowrap;
+}
+
+#weatherRefresh {
+  padding: 7px 14px;
+  border-radius: 99px;
+  border: 1px solid rgba(247, 241, 230, 0.18);
+  background: transparent;
+  color: var(--cream-dim);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+#weatherRefresh:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.weather-current {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 22px;
+}
+
+.weather-temp {
+  font-family: var(--serif);
+  font-size: 54px;
+  line-height: 1;
+  color: var(--gold-soft);
+}
+
+.weather-current h4 {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.weather-current p,
+.weather-advice p,
+.utility-loading,
+.weather-error {
+  font-size: 12.5px;
+  line-height: 1.9;
+  color: var(--cream-faint);
+}
+
+.weather-days {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.weather-day {
+  padding: 13px 10px;
+  border-radius: 14px;
+  background: rgba(247, 241, 230, 0.045);
+  text-align: center;
+}
+
+.weather-day span,
+.weather-day em {
+  display: block;
+  font-size: 10.5px;
+  font-style: normal;
+  color: var(--cream-faint);
+}
+
+.weather-day strong {
+  display: block;
+  margin: 8px 0;
+  font-family: var(--serif);
+  font-size: 16px;
+  color: var(--cream);
+}
+
+.weather-advice {
+  padding: 14px 16px;
+  border-left: 2px solid rgba(230, 178, 95, 0.55);
+  border-radius: 0 14px 14px 0;
+  background: rgba(230, 178, 95, 0.055);
+}
+
+.weather-advice strong {
+  display: block;
+  margin-bottom: 5px;
+  font-family: var(--serif);
+  font-size: 14px;
+  color: var(--gold-soft);
+}
+
+.weather-advice a {
+  color: var(--gold-soft);
+  border-bottom: 1px solid rgba(230, 178, 95, 0.35);
+}
+
+.budget-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.budget-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--cream-faint);
+}
+
+.budget-form label:last-child {
+  grid-column: 1 / -1;
+}
+
+.budget-form input,
+.budget-form select {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(247, 241, 230, 0.14);
+  background: rgba(8, 14, 11, 0.55);
+  color: var(--cream);
+  font-family: var(--sans);
+  font-size: 12.5px;
+}
+
+.budget-result {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(247, 241, 230, 0.12);
+}
+
+.budget-result ul {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 18px;
+}
+
+.budget-result li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--cream-faint);
+}
+
+.budget-result li strong {
+  color: var(--cream-dim);
+  font-weight: 500;
+}
+
+.budget-per-person {
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--gold-soft);
+}
+
+.budget-note {
+  margin-top: 12px;
+  font-size: 10.5px;
+  line-height: 1.8;
+  color: var(--cream-faint);
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 900px) {
+  .utility-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hub-grid,
+  .saved-list {
+    grid-template-columns: 1fr;
+  }
+
+  .saved-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .plan-item {
+    grid-template-columns: 96px 1fr;
+    gap: 14px;
+  }
+
+  .plan-day-meta {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .budget-form,
+  .budget-result ul {
+    grid-template-columns: 1fr;
+  }
+
+  .budget-form label:last-child {
+    grid-column: auto;
+  }
+
+  .weather-temp {
+    font-size: 44px;
+  }
+
+  .plan-panel {
+    padding: 26px 18px 24px;
+  }
+
+  .plan-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .saved-list {
+    grid-template-columns: 1fr;
+  }
+
+  .plan-summary {
+    padding: 24px 20px;
+  }
+
+  .plan-facts {
+    gap: 20px;
+  }
+
+  .plan-item {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .plan-time {
+    font-size: 12px;
+  }
+}
+
+/* ---------- 打印 ---------- */
+@media print {
+  body.plan-page {
+    background: #fff;
+    color: #171412;
+  }
+
+  .nav,
+  .page-hero,
+  .plan-panel,
+  .plan-utilities,
+  .plan-distance,
+  .plan-saved,
+  .footer,
+  .to-top,
+  .toast,
+  .ai-launcher,
+  .ai-panel {
+    display: none !important;
+  }
+
+  .plan-section {
+    padding: 0 !important;
+  }
+
+  .plan-summary,
+  .plan-day {
+    border-color: #d8cfc0 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  .plan-summary h2,
+  .plan-day-head h3,
+  .plan-item-body h4,
+  .plan-item-body h4 a,
+  .plan-facts strong {
+    color: #171412 !important;
+  }
+
+  .plan-item-body p,
+  .plan-tip-line,
+  .plan-item-meta,
+  .plan-day-meta li,
+  .plan-time,
+  .plan-eyebrow {
+    color: #4d453c !important;
+  }
+
+  .plan-item-body h4 a {
+    border-bottom: 0;
+  }
+}

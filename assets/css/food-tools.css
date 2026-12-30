@@ -1,0 +1,200 @@
+/* =========================================================
+   咸宁 · 首页美食工具
+   筛选胶囊 / 收藏心形 / 县区美食入口
+   ========================================================= */
+
+.food-tools {
+  width: 100%;
+  min-width: 0;
+  margin-bottom: 26px;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: linear-gradient(170deg, rgba(247, 241, 230, 0.045), rgba(247, 241, 230, 0.012));
+}
+
+.food-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.food-filter + .food-filter {
+  margin-top: 12px;
+}
+
+.food-filter-label {
+  flex: 0 0 auto;
+  margin-right: 6px;
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  color: var(--cream);
+  opacity: 0.48;
+}
+
+.food-filter button {
+  flex: 0 0 auto;
+  max-width: 100%;
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: transparent;
+  font-family: var(--sans);
+  font-size: 12px;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  color: var(--cream);
+  opacity: 0.66;
+  cursor: pointer;
+  transition: color 0.3s, border-color 0.3s, background 0.3s, opacity 0.3s;
+}
+
+.food-filter button:hover {
+  border-color: var(--gold);
+  color: var(--cream);
+  opacity: 1;
+}
+
+.food-filter button.is-active {
+  border-color: var(--gold);
+  background: rgba(230, 178, 95, 0.16);
+  color: var(--gold);
+  opacity: 1;
+}
+
+.food-filter button:focus-visible,
+.food-fav:focus-visible,
+.county-food-filter:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.food-filter-empty {
+  margin: 0;
+  padding: 28px 22px;
+  border: 1px dashed var(--line);
+  border-radius: 18px;
+  background: var(--ink);
+  font-family: var(--serif);
+  font-size: 13px;
+  line-height: 1.8;
+  text-align: center;
+  color: var(--cream);
+  opacity: 0.66;
+}
+
+.food-filter-empty[hidden],
+.fav-food-strip[hidden],
+.food-card-wrap[hidden],
+.food-card.is-hidden {
+  display: none !important;
+}
+
+/* 包裹层让收藏按钮保持独立，卡片其余区域仍是原详情链接。 */
+.food-card-wrap {
+  position: relative;
+  min-width: 0;
+}
+
+.food-card-wrap > .food-card {
+  height: 100%;
+}
+
+.food-fav {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 8;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--cream);
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(12, 21, 18, 0.28);
+  transition: color 0.3s, border-color 0.3s, background 0.3s, transform 0.3s var(--ease);
+}
+
+.food-fav svg {
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+
+.food-fav:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  transform: scale(1.08);
+}
+
+.food-fav.is-on {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.food-fav.is-on svg path {
+  fill: currentColor;
+}
+
+.county-food-filter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 14px;
+  padding: 8px 16px;
+  border: 1px solid var(--gold);
+  border-radius: 99px;
+  background: rgba(230, 178, 95, 0.08);
+  font-family: var(--sans);
+  font-size: 12px;
+  line-height: 1.6;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  transition: color 0.3s, background 0.3s, transform 0.3s var(--ease);
+}
+
+.county-food-filter:hover {
+  background: var(--gold);
+  color: var(--ink);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 640px) {
+  .food-tools {
+    padding: 16px;
+  }
+
+  .food-filter-label {
+    flex-basis: 100%;
+    margin: 0 0 2px;
+  }
+
+  .food-filter button {
+    padding: 7px 12px;
+  }
+
+  .food-fav {
+    top: 10px;
+    right: 10px;
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .food-filter button,
+  .food-fav,
+  .county-food-filter {
+    transition: none;
+  }
+}

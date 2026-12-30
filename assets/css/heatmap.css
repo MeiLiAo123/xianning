@@ -1,0 +1,201 @@
+/* =========================================================
+   行程规划 · 车程热力矩阵
+   assets/css/heatmap.css
+   ---------------------------------------------------------
+   6×6 方格：越红越远。点格子读一段车程。
+   删掉本文件 + heatmap.js 两行引用，车程表回到原样。
+   ========================================================= */
+
+.hm {
+  margin-top: 26px;
+  padding: 22px 22px 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(22, 37, 30, 0.86), rgba(12, 21, 18, 0.9));
+}
+
+.hm-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.hm-head h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--cream);
+}
+
+.hm-head p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--cream-faint);
+  letter-spacing: 0.04em;
+}
+
+.hm-legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 11.5px;
+  color: var(--cream-dim);
+  letter-spacing: 0.06em;
+}
+
+.hm-scale {
+  flex: 1;
+  max-width: 260px;
+  height: 6px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, hsl(160 26% 34%), hsl(42 65% 55%), hsl(6 62% 47%));
+}
+
+/* ---------- 方格 ---------- */
+.hm-grid {
+  display: grid;
+  grid-template-columns: 78px repeat(6, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.hm-corner {
+  font-size: 10.5px;
+  color: var(--cream-faint);
+  letter-spacing: 0.08em;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 4px;
+}
+
+.hm-col,
+.hm-row {
+  font-size: 11.5px;
+  color: var(--cream-dim);
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+.hm-col {
+  text-align: center;
+  padding-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hm-row {
+  display: flex;
+  align-items: center;
+  padding-right: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hm-cell {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  min-height: 42px;
+  border: 1px solid rgba(247, 241, 230, 0.07);
+  border-radius: 8px;
+  background: rgba(247, 241, 230, 0.04);
+  color: var(--cream);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: transform 0.16s var(--ease), box-shadow 0.16s var(--ease), border-color 0.16s var(--ease);
+}
+
+.hm-cell:hover,
+.hm-cell:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--gold-soft);
+  box-shadow: 0 10px 22px -14px rgba(0, 0, 0, 0.9);
+  outline: none;
+  z-index: 2;
+}
+
+.hm-cell.is-self {
+  cursor: default;
+  background: repeating-linear-gradient(45deg, rgba(247, 241, 230, 0.05) 0 4px, transparent 4px 8px);
+  color: var(--cream-faint);
+  font-size: 11px;
+}
+
+.hm-cell.is-self:hover {
+  transform: none;
+  border-color: rgba(247, 241, 230, 0.07);
+  box-shadow: none;
+}
+
+.hm-cell.is-pick {
+  border-color: var(--gold-soft);
+  box-shadow: inset 0 0 0 1px var(--gold-soft);
+}
+
+/* ---------- 读数 ---------- */
+.hm-read {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-left: 2px solid var(--gold);
+  border-radius: 0 10px 10px 0;
+  background: rgba(230, 178, 95, 0.07);
+  min-height: 62px;
+}
+
+.hm-read strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 15.5px;
+  font-weight: 500;
+  color: var(--cream);
+  margin-bottom: 4px;
+}
+
+.hm-read span {
+  font-size: 13px;
+  color: var(--cream-dim);
+  line-height: 1.7;
+}
+
+.hm-read .hm-tag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 99px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  border: 1px solid rgba(247, 241, 230, 0.2);
+  color: var(--cream-dim);
+}
+
+.hm-read .hm-tag.is-warn {
+  border-color: rgba(200, 73, 47, 0.5);
+  color: #f0a08d;
+}
+
+@media (max-width: 760px) {
+  .hm {
+    padding: 16px 14px 14px;
+  }
+  .hm-grid {
+    grid-template-columns: 58px repeat(6, minmax(0, 1fr));
+    gap: 3px;
+  }
+  .hm-cell {
+    font-size: 11.5px;
+    border-radius: 6px;
+    min-height: 34px;
+  }
+  .hm-col,
+  .hm-row {
+    font-size: 10px;
+  }
+}

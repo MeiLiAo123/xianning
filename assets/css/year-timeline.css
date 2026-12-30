@@ -1,0 +1,179 @@
+/* =========================================================
+   关于 · 一年时间轴（12 个月）
+   assets/css/year-timeline.css
+   ========================================================= */
+
+.yt {
+  margin-top: 30px;
+}
+
+.yt-rail {
+  position: relative;
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 26px 2px 12px;
+  border-top: 1px solid var(--line);
+  scrollbar-width: thin;
+}
+
+.yt-rail::-webkit-scrollbar {
+  height: 5px;
+}
+
+.yt-rail::-webkit-scrollbar-thumb {
+  background: rgba(230, 178, 95, 0.35);
+  border-radius: 99px;
+}
+
+.yt-month {
+  position: relative;
+  flex: 0 0 78px;
+  scroll-snap-align: start;
+  padding: 16px 0 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-family: var(--sans);
+  color: var(--cream-faint);
+  text-align: center;
+  transition: color 0.2s;
+}
+
+.yt-month::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 50%;
+  background: rgba(247, 241, 230, 0.22);
+  transition: 0.24s var(--ease, ease);
+}
+
+.yt-month b {
+  display: block;
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.yt-month small {
+  display: block;
+  margin-top: 3px;
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  opacity: 0.7;
+}
+
+.yt-month:hover,
+.yt-month.is-on {
+  color: var(--gold-soft);
+}
+
+.yt-month.is-on::before {
+  width: 9px;
+  height: 9px;
+  margin-left: -4.5px;
+  background: var(--gold);
+  box-shadow: 0 0 0 4px rgba(230, 178, 95, 0.16);
+}
+
+/* 季节色带 */
+.yt-band {
+  display: grid;
+  grid-template-columns: 3fr 3fr 3fr 3fr;
+  gap: 2px;
+  margin-top: 6px;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.yt-band i {
+  height: 3px;
+  display: block;
+}
+
+.yt-band i:nth-child(1) { background: rgba(127, 191, 164, 0.55); }
+.yt-band i:nth-child(2) { background: rgba(230, 178, 95, 0.55); }
+.yt-band i:nth-child(3) { background: rgba(196, 128, 66, 0.55); }
+.yt-band i:nth-child(4) { background: rgba(120, 158, 190, 0.55); }
+
+/* 详情 */
+.yt-detail {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 18px 22px;
+  align-items: start;
+  padding: 20px 22px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(247, 241, 230, 0.03);
+}
+
+.yt-badge {
+  font-family: var(--serif);
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  padding: 6px 12px;
+  border: 1px solid rgba(230, 178, 95, 0.4);
+  border-radius: 99px;
+  white-space: nowrap;
+}
+
+.yt-body h4 {
+  margin: 0 0 6px;
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--cream);
+}
+
+.yt-body p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.9;
+  color: var(--cream-dim);
+}
+
+.yt-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.yt-links a {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: 99px;
+  border: 1px solid rgba(230, 178, 95, 0.3);
+  color: var(--gold);
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.yt-links a:hover {
+  background: rgba(230, 178, 95, 0.12);
+  color: var(--gold-soft);
+}
+
+html[data-theme="light"] .yt-detail {
+  background: #fffdf7;
+}
+
+@media (max-width: 620px) {
+  .yt-month {
+    flex: 0 0 64px;
+  }
+  .yt-detail {
+    grid-template-columns: 1fr;
+  }
+}

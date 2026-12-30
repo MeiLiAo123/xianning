@@ -1,0 +1,51 @@
+/* ===========================================================
+   read-progress.css · 全站阅读进度条
+   一根 2px 金线，随滚动长出来；到底变成玉色
+   =========================================================== */
+
+.rp {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 999;
+  pointer-events: none;
+  background: transparent;
+}
+
+.rp-bar {
+  height: 100%;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--gold-deep, #b9822f), var(--gold-soft, #f2d59a));
+  box-shadow: 0 0 12px rgba(230, 178, 95, 0.45);
+  will-change: transform;
+}
+
+.rp.is-done .rp-bar {
+  background: linear-gradient(90deg, var(--jade, #4f8a72), #9ad0b5);
+  box-shadow: 0 0 12px rgba(79, 138, 114, 0.5);
+}
+
+/* 小圆点：滚到 100% 时在右端轻轻亮一下 */
+.rp-dot {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 6px;
+  height: 2px;
+  background: var(--gold-soft, #f2d59a);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease, ease);
+}
+
+.rp.is-done .rp-dot {
+  opacity: 1;
+  background: #9ad0b5;
+}
+
+@media print {
+  .rp { display: none; }
+}

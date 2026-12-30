@@ -1,0 +1,730 @@
+/* =========================================================
+   咸宁 · 湖北概览页样式
+   assets/css/hubei.css —— 只服务 hubei.html（类名前缀 hb-）
+   删掉这一份，页面会退回普通竖排，不影响其他页。
+   ========================================================= */
+
+.hb-hero {
+  position: relative;
+  padding: 118px 0 54px;
+}
+
+.hb-hero-inner {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(30px, 4vw, 64px);
+  align-items: center;
+}
+
+.hb-hero h1 {
+  margin: 12px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(34px, 5vw, 58px);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: 0.03em;
+}
+
+.hb-hero h1 em {
+  font-style: normal;
+  color: var(--gold);
+}
+
+.hb-lead {
+  margin: 18px 0 0;
+  max-width: 470px;
+  font-size: 14.5px;
+  line-height: 1.95;
+  color: rgba(247, 241, 230, 0.72);
+}
+
+/* 数据条 */
+.hb-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin: 26px 0 0;
+  border: 1px solid rgba(247, 241, 230, 0.12);
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(247, 241, 230, 0.1);
+}
+
+.hb-stats div {
+  padding: 14px 16px;
+  background: #0b1611;
+}
+
+.hb-stats b {
+  display: block;
+  font-family: var(--serif);
+  font-size: 20px;
+  letter-spacing: 0.02em;
+  color: var(--cream);
+}
+
+.hb-stats span {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: rgba(247, 241, 230, 0.45);
+}
+
+/* 右侧：湖北轮廓示意 */
+.hb-map {
+  position: relative;
+  padding: 22px;
+  border-radius: 20px;
+  border: 1px solid rgba(247, 241, 230, 0.12);
+  background:
+    radial-gradient(420px 300px at 76% 18%, rgba(230, 178, 95, 0.1), transparent 62%),
+    rgba(247, 241, 230, 0.02);
+}
+
+.hb-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hb-map-note {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: rgba(247, 241, 230, 0.38);
+}
+
+/* ---------- 版块通用 ---------- */
+.hb-section {
+  padding: 76px 0;
+}
+
+.hb-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  color: rgba(230, 178, 95, 0.85);
+}
+
+.hb-title {
+  margin: 10px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(22px, 2.8vw, 32px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.hb-desc {
+  margin: 12px 0 0;
+  max-width: 620px;
+  font-size: 13.5px;
+  line-height: 1.9;
+  color: rgba(247, 241, 230, 0.6);
+}
+
+/* ---------- 三张脸（地理） ---------- */
+.hb-faces {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.hb-face {
+  position: relative;
+  padding: 22px 24px 24px;
+  border-radius: 16px;
+  border: 1px solid rgba(247, 241, 230, 0.1);
+  background: rgba(247, 241, 230, 0.02);
+  transition: border-color 0.3s, transform 0.3s;
+}
+
+.hb-face:hover {
+  transform: translateY(-3px);
+  border-color: rgba(230, 178, 95, 0.45);
+}
+
+.hb-face b {
+  display: block;
+  font-family: var(--serif);
+  font-size: 17px;
+  letter-spacing: 0.06em;
+  color: var(--gold-soft);
+}
+
+.hb-face em {
+  display: block;
+  margin-top: 4px;
+  font-style: normal;
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  color: rgba(247, 241, 230, 0.35);
+}
+
+.hb-face p {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  line-height: 1.9;
+  color: rgba(247, 241, 230, 0.62);
+}
+
+/* ---------- 城市 ---------- */
+.hb-cities {
+  margin-top: 30px;
+}
+
+.hb-city-grid {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.hb-city {
+  padding: 10px 6px;
+  border-radius: 10px;
+  border: 1px solid rgba(247, 241, 230, 0.12);
+  background: rgba(247, 241, 230, 0.02);
+  color: rgba(247, 241, 230, 0.75);
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  font-family: var(--sans);
+  cursor: pointer;
+  transition: border-color 0.25s, color 0.25s, background 0.25s;
+}
+
+.hb-city:hover {
+  border-color: rgba(230, 178, 95, 0.45);
+  color: var(--cream);
+}
+
+.hb-city.is-on {
+  border-color: rgba(230, 178, 95, 0.8);
+  background: rgba(230, 178, 95, 0.14);
+  color: var(--gold-soft);
+}
+
+.hb-city[data-self="1"] {
+  color: var(--jade, #8fc6b1);
+}
+
+.hb-city-panel {
+  margin-top: 18px;
+  padding: 26px 28px 24px;
+  border-radius: 18px;
+  border: 1px solid rgba(247, 241, 230, 0.12);
+  background:
+    radial-gradient(420px 240px at 100% 0%, rgba(230, 178, 95, 0.1), transparent 64%),
+    rgba(247, 241, 230, 0.03);
+}
+
+.hb-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 20px;
+}
+
+.hb-city-panel h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 22px;
+  letter-spacing: 0.05em;
+  color: var(--cream);
+}
+
+.hb-city-panel h3 small {
+  margin-left: 10px;
+  font-family: var(--sans);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  color: rgba(247, 241, 230, 0.4);
+}
+
+.hb-tags {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hb-tags li {
+  padding: 4px 11px;
+  border-radius: 99px;
+  border: 1px solid rgba(247, 241, 230, 0.14);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  color: rgba(247, 241, 230, 0.55);
+}
+
+.hb-panel-desc {
+  margin: 14px 0 0;
+  max-width: 780px;
+  font-size: 13px;
+  line-height: 1.95;
+  color: rgba(247, 241, 230, 0.72);
+}
+
+.hb-panel-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 44px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px dashed rgba(247, 241, 230, 0.12);
+}
+
+.hb-panel-block h4 {
+  margin: 0 0 10px;
+  font-weight: 400;
+  font-size: 10.5px;
+  letter-spacing: 0.26em;
+  color: rgba(230, 178, 95, 0.82);
+}
+
+.hb-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.hb-list li {
+  display: grid;
+  grid-template-columns: 122px minmax(0, 1fr);
+  gap: 12px;
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.hb-list b {
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--gold-soft);
+}
+
+.hb-list span {
+  color: rgba(247, 241, 230, 0.56);
+}
+
+.hb-city-panel .hb-tip {
+  margin: 18px 0 0;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(247, 241, 230, 0.14);
+  font-size: 11.5px;
+  line-height: 1.8;
+  color: rgba(230, 178, 95, 0.8);
+}
+
+/* ---------- 图片画廊（风景 / 味道） ---------- */
+.hb-shots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.hb-shot {
+  position: relative;
+  margin: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(247, 241, 230, 0.1);
+  background: #0a1310;
+}
+
+.hb-shot img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.hb-shot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 12, 10, 0) 34%,
+    rgba(6, 12, 10, 0.72) 68%,
+    rgba(6, 12, 10, 0.94) 100%
+  );
+  pointer-events: none;
+}
+
+.hb-shot:hover img {
+  transform: scale(1.045);
+}
+
+.hb-shot figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  padding: 16px 18px 18px;
+}
+
+.hb-shot em {
+  display: inline-block;
+  margin-bottom: 7px;
+  padding: 1px 9px;
+  border-radius: 99px;
+  border: 1px solid rgba(230, 178, 95, 0.42);
+  font-style: normal;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: rgba(230, 178, 95, 0.92);
+}
+
+.hb-shot b {
+  display: block;
+  font-family: var(--serif);
+  font-size: 16.5px;
+  letter-spacing: 0.05em;
+  color: var(--cream);
+}
+
+.hb-shot p {
+  margin: 7px 0 0;
+  font-size: 11.5px;
+  line-height: 1.75;
+  color: rgba(247, 241, 230, 0.66);
+}
+
+/* ---------- 时间线 ---------- */
+.hb-timeline {
+  position: relative;
+  margin: 34px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.hb-timeline::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 26px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(230, 178, 95, 0.5), rgba(230, 178, 95, 0.08));
+}
+
+.hb-timeline li {
+  position: relative;
+  padding-top: 54px;
+}
+
+.hb-timeline li::before {
+  content: "";
+  position: absolute;
+  top: 21px;
+  left: 0;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid rgba(230, 178, 95, 0.7);
+  background: #0c1512;
+  transition: background 0.25s, transform 0.25s;
+}
+
+.hb-tl-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  font-family: inherit;
+}
+
+.hb-tl-time {
+  display: block;
+  font-family: var(--serif);
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  color: rgba(230, 178, 95, 0.85);
+}
+
+.hb-tl-name {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(247, 241, 230, 0.62);
+  transition: color 0.25s;
+}
+
+.hb-timeline li.is-on::before {
+  background: var(--gold);
+  transform: scale(1.25);
+}
+
+.hb-timeline li.is-on .hb-tl-name {
+  color: var(--cream);
+}
+
+.hb-tl-detail {
+  margin-top: 22px;
+  padding: 18px 22px;
+  border-radius: 14px;
+  border-left: 2px solid rgba(230, 178, 95, 0.6);
+  background: rgba(230, 178, 95, 0.06);
+  font-size: 13px;
+  line-height: 1.95;
+  color: rgba(247, 241, 230, 0.78);
+}
+
+/* ---------- 名片 ---------- */
+.hb-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.hb-card {
+  padding: 20px 20px 22px;
+  border-radius: 16px;
+  border: 1px solid rgba(247, 241, 230, 0.1);
+  background: rgba(247, 241, 230, 0.02);
+}
+
+.hb-card b {
+  display: block;
+  font-family: var(--serif);
+  font-size: 15.5px;
+  letter-spacing: 0.05em;
+  color: var(--cream);
+}
+
+.hb-card p {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.85;
+  color: rgba(247, 241, 230, 0.55);
+}
+
+/* ---------- 风味 ---------- */
+.hb-food {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.hb-food a {
+  padding: 8px 15px;
+  border-radius: 99px;
+  border: 1px solid rgba(247, 241, 230, 0.16);
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  color: rgba(247, 241, 230, 0.75);
+  text-decoration: none;
+  transition: border-color 0.25s, color 0.25s, background 0.25s;
+}
+
+.hb-food a:hover {
+  border-color: rgba(230, 178, 95, 0.6);
+  background: rgba(230, 178, 95, 0.1);
+  color: var(--gold-soft);
+}
+
+/* ---------- 小测 ---------- */
+.hb-quiz {
+  margin-top: 30px;
+  padding: 26px 28px;
+  border-radius: 18px;
+  border: 1px solid rgba(247, 241, 230, 0.12);
+  background:
+    radial-gradient(360px 220px at 0% 0%, rgba(79, 138, 114, 0.14), transparent 62%),
+    rgba(247, 241, 230, 0.03);
+}
+
+.hb-quiz ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 18px;
+  counter-reset: q;
+}
+
+.hb-quiz li {
+  counter-increment: q;
+}
+
+.hb-q {
+  display: flex;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--cream);
+}
+
+.hb-q::before {
+  content: counter(q) ".";
+  font-family: var(--serif);
+  color: rgba(230, 178, 95, 0.8);
+}
+
+.hb-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  padding-left: 22px;
+}
+
+.hb-opt {
+  padding: 6px 14px;
+  border-radius: 99px;
+  border: 1px solid rgba(247, 241, 230, 0.16);
+  background: transparent;
+  font-size: 12px;
+  color: rgba(247, 241, 230, 0.72);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+
+.hb-opt:hover {
+  border-color: rgba(230, 178, 95, 0.5);
+}
+
+.hb-opt.is-right {
+  border-color: rgba(120, 190, 150, 0.75);
+  background: rgba(120, 190, 150, 0.16);
+  color: #bfe6d0;
+}
+
+.hb-opt.is-wrong {
+  border-color: rgba(216, 120, 96, 0.7);
+  background: rgba(216, 120, 96, 0.14);
+  color: #f0c4b8;
+}
+
+.hb-quiz-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px dashed rgba(247, 241, 230, 0.14);
+  font-size: 12px;
+  color: rgba(247, 241, 230, 0.55);
+}
+
+.hb-quiz-score {
+  font-family: var(--serif);
+  color: var(--gold-soft);
+}
+
+/* ---------- 咸宁一段 ---------- */
+.hb-link-xn {
+  margin-top: 26px;
+  padding: 26px 28px;
+  border-radius: 18px;
+  border: 1px solid rgba(230, 178, 95, 0.28);
+  background:
+    radial-gradient(420px 240px at 100% 0%, rgba(230, 178, 95, 0.12), transparent 62%),
+    rgba(230, 178, 95, 0.04);
+}
+
+.hb-link-xn h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 19px;
+  letter-spacing: 0.05em;
+  color: var(--gold-soft);
+}
+
+.hb-link-xn p {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.95;
+  color: rgba(247, 241, 230, 0.68);
+}
+
+.hb-link-xn .hb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 1080px) {
+  .hb-hero-inner {
+    grid-template-columns: 1fr;
+  }
+  .hb-city-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .hb-panel-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .hb-shots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hb-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hb-timeline {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px 10px;
+  }
+  .hb-timeline::before {
+    display: none;
+  }
+  .hb-faces {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .hb-hero {
+    padding-top: 96px;
+  }
+  .hb-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hb-city-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .hb-city-panel {
+    padding: 20px 18px;
+  }
+  .hb-list li {
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 10px;
+  }
+  .hb-shots {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .hb-shot img {
+    aspect-ratio: 16 / 11;
+  }
+  .hb-timeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hb-cards {
+    grid-template-columns: 1fr;
+  }
+  .hb-section {
+    padding: 56px 0;
+  }
+}

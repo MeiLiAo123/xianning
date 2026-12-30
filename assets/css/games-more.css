@@ -1,0 +1,273 @@
+/* =========================================================
+   小游戏 10–11 · 陆水湖垂钓 / 竹海叠笋
+   assets/css/games-more.css
+   ---------------------------------------------------------
+   两个新玩法的盘面样式，前缀 fm-（钓鱼）/ bb-（叠笋）。
+   整份删掉，两个游戏只是没样式，不影响其它任何区块。
+   ========================================================= */
+
+/* ---------- 共用数据条 ---------- */
+.fm-top,
+.bb-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.fm-stats,
+.bb-stats {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.fm-stat,
+.bb-stat {
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  color: rgba(247, 241, 230, 0.55);
+}
+
+.fm-stat b,
+.bb-stat b {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--serif);
+  font-size: 20px;
+  color: var(--gold-soft);
+}
+
+/* ---------- 陆水湖垂钓 ---------- */
+.fm-lake {
+  position: relative;
+  height: 300px;
+  max-width: 620px;
+  margin: 0 auto;
+  border-radius: 18px;
+  border: 1px solid rgba(247, 241, 230, 0.1);
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(12, 30, 26, 0.9), rgba(9, 22, 26, 0.95)),
+    radial-gradient(420px 200px at 50% 0%, rgba(79, 138, 114, 0.22), transparent 70%);
+}
+
+.fm-sky {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 96px;
+  background:
+    radial-gradient(340px 120px at 50% 100%, rgba(230, 178, 95, 0.16), transparent 70%);
+}
+
+.fm-waterline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 96px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(160, 214, 190, 0.45), transparent);
+}
+
+.fm-float {
+  position: absolute;
+  left: 50%;
+  top: 96px;
+  width: 14px;
+  height: 34px;
+  margin-left: -7px;
+  border-radius: 8px 8px 4px 4px;
+  background: linear-gradient(180deg, #f2d59a 0 46%, #c8492f 46% 100%);
+  box-shadow: 0 0 18px -4px rgba(230, 178, 95, 0.8);
+  transform: translateY(-26px);
+  transition: transform 0.16s ease-out;
+}
+
+.fm-float.is-bite {
+  transform: translateY(8px);
+}
+
+.fm-ripple {
+  position: absolute;
+  left: 50%;
+  top: 96px;
+  width: 120px;
+  height: 26px;
+  margin-left: -60px;
+  border-radius: 50%;
+  border: 1px solid rgba(160, 214, 190, 0.28);
+  opacity: 0;
+}
+
+.fm-ripple.is-on {
+  animation: fmRipple 0.9s ease-out;
+}
+
+@keyframes fmRipple {
+  from { opacity: 0.85; transform: scale(0.4); }
+  to { opacity: 0; transform: scale(1.15); }
+}
+
+.fm-tip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 74px;
+  margin: 0;
+  text-align: center;
+  font-family: var(--serif);
+  font-size: clamp(16px, 2vw, 20px);
+  letter-spacing: 0.08em;
+  color: rgba(247, 241, 230, 0.8);
+}
+
+.fm-tip.is-bite {
+  color: var(--gold);
+  animation: fmPulse 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes fmPulse {
+  from { opacity: 0.72; }
+  to { opacity: 1; }
+}
+
+.fm-window {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  width: min(360px, 82%);
+  height: 6px;
+  transform: translateX(-50%);
+  border-radius: 99px;
+  overflow: hidden;
+  background: rgba(247, 241, 230, 0.12);
+}
+
+.fm-window i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--gold-soft), var(--gold));
+  transition: width 0.06s linear;
+}
+
+.fm-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.fm-result {
+  margin: 14px auto 0;
+  max-width: 460px;
+  text-align: center;
+  font-size: 13.5px;
+  line-height: 1.9;
+  color: var(--gold-soft);
+}
+
+.fm-result[hidden] {
+  display: none;
+}
+
+/* ---------- 竹海叠笋 ---------- */
+.bb-field {
+  position: relative;
+  width: min(420px, 100%);
+  height: 380px;
+  margin: 0 auto;
+  border-radius: 18px;
+  border: 1px solid rgba(247, 241, 230, 0.1);
+  overflow: hidden;
+  background:
+    radial-gradient(320px 200px at 50% 0%, rgba(79, 138, 114, 0.16), transparent 72%),
+    rgba(6, 14, 11, 0.7);
+  cursor: pointer;
+}
+
+.bb-stack {
+  position: absolute;
+  inset: 0;
+}
+
+.bb-piece {
+  position: absolute;
+  height: 24px;
+  border-radius: 5px;
+  border: 1px solid rgba(230, 178, 95, 0.28);
+  background: linear-gradient(180deg, #2f5a45, #1d3d30);
+  box-shadow: 0 4px 10px -6px rgba(0, 0, 0, 0.9);
+}
+
+.bb-piece.is-moving {
+  border-color: rgba(230, 178, 95, 0.75);
+  background: linear-gradient(180deg, #4d7f63, #2c5643);
+  box-shadow: 0 0 22px -8px rgba(230, 178, 95, 0.8);
+}
+
+.bb-piece.is-perfect {
+  border-color: var(--gold);
+  background: linear-gradient(180deg, #d8b06a, #a8823f);
+}
+
+.bb-ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(230, 178, 95, 0.4), transparent);
+}
+
+.bb-msg {
+  position: absolute;
+  inset: auto 0 50% 0;
+  margin: 0;
+  text-align: center;
+  font-family: var(--serif);
+  font-size: clamp(17px, 2vw, 22px);
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.bb-msg.is-on {
+  opacity: 1;
+}
+
+.bb-hint {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 12.5px;
+  line-height: 1.9;
+  color: rgba(247, 241, 230, 0.52);
+}
+
+.bb-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 720px) {
+  .fm-lake {
+    height: 260px;
+  }
+
+  .fm-window {
+    width: 86%;
+  }
+
+  .bb-field {
+    height: 320px;
+  }
+}

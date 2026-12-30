@@ -1,0 +1,672 @@
+/* =========================================================
+   咸宁 · 详情总览页样式
+   assets/css/details.css —— 只服务 details.html（类名前缀 dt-）
+   删掉这一份，页面会退化成普通长文，不影响其他页。
+   ========================================================= */
+
+/* ---------- 头部 ---------- */
+.dt-hero {
+  padding: 122px 0 34px;
+}
+
+.dt-eyebrow {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  color: rgba(230, 178, 95, 0.85);
+}
+
+.dt-hero h1 {
+  margin: 14px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(32px, 4.4vw, 52px);
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: 0.03em;
+}
+
+.dt-hero h1 em {
+  font-style: normal;
+  color: var(--gold);
+}
+
+.dt-lead {
+  margin: 16px 0 0;
+  max-width: 620px;
+  font-size: 14px;
+  line-height: 1.95;
+  color: rgba(247, 241, 230, 0.66);
+}
+
+/* ---------- 吸顶工具条 ---------- */
+.dt-bar {
+  position: sticky;
+  top: 78px;
+  z-index: 30;
+  margin-top: 26px;
+  border-top: 1px solid rgba(247, 241, 230, 0.08);
+  border-bottom: 1px solid rgba(247, 241, 230, 0.1);
+  background: rgba(9, 16, 13, 0.9);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.dt-bar-inner {
+  display: flex;
+  align-items: center;
+  gap: 18px 24px;
+  min-height: 66px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.dt-select-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.dt-select-label {
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: rgba(230, 178, 95, 0.85);
+}
+
+#dtSelect {
+  appearance: none;
+  -webkit-appearance: none;
+  min-width: 208px;
+  padding: 10px 38px 10px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(230, 178, 95, 0.42);
+  background: rgba(230, 178, 95, 0.1);
+  color: var(--cream);
+  font-family: var(--serif);
+  font-size: 14.5px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: border-color 0.25s, background 0.25s;
+}
+
+#dtSelect:hover,
+#dtSelect:focus {
+  border-color: rgba(230, 178, 95, 0.8);
+  background: rgba(230, 178, 95, 0.16);
+  outline: none;
+}
+
+#dtSelect option,
+#dtSelect optgroup {
+  background: #101916;
+  color: var(--cream);
+}
+
+.dt-caret {
+  position: absolute;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  color: rgba(230, 178, 95, 0.9);
+  pointer-events: none;
+}
+
+.dt-caret svg {
+  width: 16px;
+  height: 16px;
+}
+
+.dt-current {
+  margin: 0;
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  color: rgba(247, 241, 230, 0.55);
+}
+
+.dt-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.dt-jump-btn {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(247, 241, 230, 0.16);
+  background: rgba(247, 241, 230, 0.03);
+  color: rgba(247, 241, 230, 0.75);
+  cursor: pointer;
+  transition: border-color 0.25s, color 0.25s, background 0.25s;
+}
+
+.dt-jump-btn:hover {
+  border-color: rgba(230, 178, 95, 0.7);
+  color: var(--gold-soft);
+  background: rgba(230, 178, 95, 0.12);
+}
+
+.dt-jump-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.dt-count {
+  min-width: 56px;
+  text-align: center;
+  font-family: var(--serif);
+  font-size: 12.5px;
+  color: rgba(247, 241, 230, 0.55);
+}
+
+.dt-progress {
+  height: 2px;
+  background: rgba(247, 241, 230, 0.08);
+}
+
+.dt-progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(230, 178, 95, 0.5), var(--gold));
+  transition: width 0.15s linear;
+}
+
+/* ---------- 列表 ---------- */
+.dt-list {
+  padding-bottom: 20px;
+}
+
+.dt-group {
+  padding-top: 46px;
+}
+
+.dt-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(247, 241, 230, 0.1);
+}
+
+.dt-group-head h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--cream);
+}
+
+.dt-group-head p {
+  margin: 0;
+  font-size: 12.5px;
+  color: rgba(247, 241, 230, 0.45);
+}
+
+/* ---------- 单条详情 ---------- */
+.dt-item {
+  scroll-margin-top: 156px;
+  padding: 42px 0 46px;
+  border-bottom: 1px solid rgba(247, 241, 230, 0.08);
+}
+
+.dt-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.dt-no {
+  flex: 0 0 auto;
+  min-width: 44px;
+  font-family: var(--serif);
+  font-size: 26px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: rgba(230, 178, 95, 0.55);
+}
+
+.dt-no-char {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  border: 1px solid rgba(230, 178, 95, 0.3);
+  background: rgba(230, 178, 95, 0.1);
+  font-size: 20px;
+  color: var(--gold-soft);
+}
+
+.dt-head-txt {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.dt-head h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(23px, 2.6vw, 30px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--cream);
+}
+
+.dt-head h2 small {
+  margin-left: 10px;
+  font-family: var(--sans);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  font-weight: 400;
+  color: rgba(247, 241, 230, 0.36);
+}
+
+.dt-tagline {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: rgba(230, 178, 95, 0.82);
+}
+
+.dt-pill {
+  flex: 0 0 auto;
+  padding: 5px 13px;
+  border-radius: 99px;
+  border: 1px solid rgba(247, 241, 230, 0.16);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: rgba(247, 241, 230, 0.6);
+}
+
+/* 图片 */
+.dt-figure {
+  position: relative;
+  margin: 22px 0 0;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(247, 241, 230, 0.1);
+  background: #0a1310;
+}
+
+.dt-figure img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 6.4;
+  max-height: 420px;
+  object-fit: cover;
+}
+
+.dt-figure-food img {
+  aspect-ratio: 16 / 6.6;
+  max-height: 400px;
+}
+
+.dt-figure figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 14px 20px;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: rgba(247, 241, 230, 0.8);
+  background: linear-gradient(180deg, rgba(6, 12, 10, 0), rgba(6, 12, 10, 0.85));
+}
+
+/* 正文 */
+.dt-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 292px;
+  gap: 34px;
+  margin-top: 26px;
+}
+
+.dt-main h3 {
+  position: relative;
+  margin: 26px 0 10px;
+  padding-left: 14px;
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--gold-soft);
+}
+
+.dt-main h3::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 1px;
+  background: rgba(230, 178, 95, 0.7);
+}
+
+.dt-main h3:first-child {
+  margin-top: 0;
+}
+
+.dt-main p {
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  line-height: 2;
+  color: rgba(247, 241, 230, 0.72);
+}
+
+/* 值得看 */
+.dt-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.dt-card {
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(247, 241, 230, 0.1);
+  background: rgba(247, 241, 230, 0.02);
+}
+
+.dt-card b {
+  display: block;
+  font-family: var(--serif);
+  font-size: 13.5px;
+  letter-spacing: 0.04em;
+  color: var(--cream);
+}
+
+.dt-card span {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.8;
+  color: rgba(247, 241, 230, 0.56);
+}
+
+/* 步骤（景点动线 / 美食做法） */
+.dt-steps {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.dt-steps li {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: 12px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  border-left: 2px solid rgba(230, 178, 95, 0.45);
+  background: rgba(230, 178, 95, 0.05);
+}
+
+.dt-steps em {
+  font-style: normal;
+  font-family: var(--serif);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: rgba(230, 178, 95, 0.9);
+}
+
+.dt-steps b {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--cream);
+}
+
+.dt-steps span {
+  display: block;
+  grid-column: 2;
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.85;
+  color: rgba(247, 241, 230, 0.58);
+}
+
+/* 引文 */
+.dt-quote {
+  margin: 22px 0 0;
+  padding: 16px 20px;
+  border-radius: 12px;
+  border-left: 2px solid rgba(230, 178, 95, 0.6);
+  background: rgba(247, 241, 230, 0.03);
+  font-family: var(--serif);
+  font-size: 14px;
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+  color: rgba(247, 241, 230, 0.8);
+}
+
+/* 看闻尝 */
+.dt-taste {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.dt-taste li {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 10px;
+  font-size: 12.5px;
+  line-height: 1.85;
+}
+
+.dt-taste b {
+  display: grid;
+  place-items: center;
+  height: 26px;
+  border-radius: 8px;
+  border: 1px solid rgba(247, 241, 230, 0.14);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--gold-soft);
+}
+
+.dt-taste span {
+  color: rgba(247, 241, 230, 0.62);
+}
+
+/* 去哪儿吃 / 小提示 */
+.dt-where,
+.dt-tips {
+  margin: 4px 0 0;
+  padding: 0 0 0 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 12.5px;
+  line-height: 1.85;
+  color: rgba(247, 241, 230, 0.62);
+}
+
+.dt-where li::marker {
+  color: rgba(230, 178, 95, 0.7);
+}
+
+.dt-tips li::marker {
+  color: rgba(143, 198, 177, 0.8);
+}
+
+.dt-pair {
+  margin: 16px 0 0 !important;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(143, 198, 177, 0.08);
+  border: 1px solid rgba(143, 198, 177, 0.2);
+  font-size: 12.5px !important;
+  color: rgba(191, 230, 208, 0.95) !important;
+}
+
+/* 侧栏 */
+.dt-side {
+  align-self: start;
+  position: sticky;
+  top: 168px;
+  padding: 20px 22px;
+  border-radius: 16px;
+  border: 1px solid rgba(247, 241, 230, 0.12);
+  background:
+    radial-gradient(280px 180px at 100% 0%, rgba(var(--dt-tint, 230, 178, 95), 0.12), transparent 66%),
+    rgba(247, 241, 230, 0.03);
+}
+
+.dt-info {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.dt-info div {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  gap: 10px;
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.dt-info dt {
+  color: rgba(247, 241, 230, 0.42);
+}
+
+.dt-info dd {
+  margin: 0;
+  color: rgba(247, 241, 230, 0.8);
+}
+
+.dt-open {
+  width: 100%;
+  justify-content: center;
+  margin-top: 18px;
+  font-size: 13px;
+}
+
+/* 当前条目高亮 */
+.dt-item.is-now .dt-head h2 {
+  color: var(--gold-soft);
+}
+
+.dt-item.is-now .dt-no,
+.dt-item.is-now .dt-no-char {
+  border-color: rgba(230, 178, 95, 0.75);
+  color: var(--gold);
+}
+
+/* 页尾 */
+.dt-foot {
+  padding: 46px 0 80px;
+  text-align: center;
+}
+
+.dt-foot p {
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  color: rgba(247, 241, 230, 0.55);
+}
+
+.dt-foot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 1080px) {
+  .dt-body {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .dt-side {
+    position: static;
+  }
+
+  .dt-info {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 22px;
+  }
+}
+
+@media (max-width: 760px) {
+  .dt-hero {
+    padding-top: 98px;
+  }
+
+  .dt-bar {
+    top: 64px;
+  }
+
+  .dt-bar-inner {
+    gap: 10px 14px;
+  }
+
+  #dtSelect {
+    min-width: 0;
+    width: 100%;
+    font-size: 13.5px;
+  }
+
+  .dt-select-wrap {
+    width: 100%;
+  }
+
+  .dt-current {
+    order: 3;
+    width: 100%;
+  }
+
+  .dt-jump {
+    margin-left: auto;
+  }
+
+  .dt-item {
+    scroll-margin-top: 180px;
+    padding: 32px 0 36px;
+  }
+
+  .dt-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .dt-figure img,
+  .dt-figure-food img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .dt-info {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== 美食条目：与山水条目同构，只做暖色区分（可整段删除） ===== */
+.dt-item-food .dt-no-char {
+  border-color: rgba(200, 73, 47, 0.34);
+  background: rgba(200, 73, 47, 0.12);
+  color: #f0b27a;
+}
+
+.dt-item-food .dt-pill {
+  border-color: rgba(200, 73, 47, 0.34);
+  color: rgba(240, 178, 122, 0.9);
+}
+
+.dt-item-food .dt-quote,
+.dt-item-food .dt-pair {
+  border-left-color: rgba(200, 73, 47, 0.5);
+}

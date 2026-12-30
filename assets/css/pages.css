@@ -1,0 +1,335 @@
+/* =========================================================
+   咸宁 · 子页面样式（景点列表 / 关于咸宁）
+   ========================================================= */
+
+/* ---------- 子页面头部 ---------- */
+.page-hero {
+  position: relative;
+  padding: 176px 0 84px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.page-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(900px 560px at 82% 8%, rgba(230, 178, 95, 0.16), transparent 62%),
+    radial-gradient(760px 520px at 8% 82%, rgba(79, 138, 114, 0.16), transparent 64%),
+    linear-gradient(180deg, #0a120f 0%, #0d1a16 58%, #0c1512 100%);
+}
+
+.page-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(247, 241, 230, 0.08) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55), transparent 78%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55), transparent 78%);
+}
+
+.page-hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 780px;
+}
+
+.page-title {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(40px, 6vw, 72px);
+  line-height: 1.18;
+  letter-spacing: 0.02em;
+}
+
+.page-title em {
+  font-style: normal;
+  color: var(--gold);
+}
+
+.page-sub {
+  margin-top: 24px;
+  max-width: 620px;
+  font-size: 16px;
+  color: var(--cream-dim);
+}
+
+.page-hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.page-hero-tags li {
+  padding: 8px 18px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: rgba(247, 241, 230, 0.03);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--cream-dim);
+}
+
+/* ---------- 景点列表页 ---------- */
+.spots-page .spots {
+  padding-top: 24px;
+}
+
+.spot-film-tag {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 99px;
+  border: 1px solid rgba(247, 241, 230, 0.18);
+  background: rgba(8, 14, 12, 0.62);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--gold-soft);
+}
+
+.spot-film-tag svg {
+  width: 13px;
+  height: 13px;
+}
+
+.spots-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  margin-top: 72px;
+  padding: 36px 40px;
+  border-radius: 26px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(520px 260px at 88% 20%, rgba(230, 178, 95, 0.16), transparent 70%),
+    rgba(247, 241, 230, 0.04);
+}
+
+.spots-cta h3 {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.spots-cta p {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--cream-dim);
+}
+
+/* ---------- 关于咸宁页 ---------- */
+.about-page-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.about-shot {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  border: 1px solid var(--line);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+}
+
+.about-shot img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.about-shot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 52%, rgba(8, 14, 12, 0.82));
+}
+
+.about-shot-tag {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  padding: 6px 12px;
+  border-radius: 99px;
+  border: 1px solid rgba(247, 241, 230, 0.24);
+  background: rgba(8, 14, 12, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--cream-dim);
+}
+
+.about-shot-cap {
+  position: absolute;
+  left: 26px;
+  bottom: 22px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.about-shot-cap span {
+  font-size: 11px;
+  letter-spacing: 0.34em;
+  color: var(--gold);
+}
+
+.about-shot-cap strong {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.about-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 44px;
+}
+
+.about-fact {
+  padding: 26px 24px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: rgba(247, 241, 230, 0.03);
+}
+
+.about-fact strong {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--gold-soft);
+}
+
+.about-fact span {
+  display: block;
+  margin-top: 10px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--cream-faint);
+}
+
+.about-page .timeline {
+  position: relative;
+  max-width: 780px;
+  margin: 0 auto;
+  padding-left: 30px;
+  border-left: 1px solid var(--line);
+}
+
+.about-page .timeline li {
+  position: relative;
+  padding: 0 0 44px 30px;
+}
+
+.about-page .timeline li:last-child {
+  padding-bottom: 0;
+}
+
+.about-page .timeline li::before {
+  content: "";
+  position: absolute;
+  left: -38px;
+  top: 9px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 5px rgba(230, 178, 95, 0.14);
+}
+
+.about-page .timeline-year {
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  color: var(--gold);
+}
+
+.about-page .timeline h3 {
+  margin: 8px 0 10px;
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.about-page .timeline p {
+  font-size: 15px;
+  color: var(--cream-dim);
+}
+
+.about-note {
+  margin-top: 56px;
+  padding: 34px 38px;
+  border-radius: 24px;
+  border: 1px dashed rgba(230, 178, 95, 0.35);
+  background: rgba(230, 178, 95, 0.05);
+  font-size: 14px;
+  color: var(--cream-dim);
+}
+
+.about-note strong {
+  color: var(--gold-soft);
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 900px) {
+  .page-hero {
+    padding: 148px 0 64px;
+  }
+
+  .about-page-grid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+
+  .about-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 44px;
+  }
+
+  .spots-cta {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 28px 26px;
+  }
+}
+
+@media (max-width: 560px) {
+  .page-title {
+    font-size: clamp(32px, 9vw, 44px);
+  }
+
+  .page-sub {
+    font-size: 15px;
+  }
+
+  .about-fact {
+    padding: 20px 18px;
+  }
+
+  .about-fact strong {
+    font-size: 24px;
+  }
+
+  .about-note {
+    padding: 26px 22px;
+  }
+}

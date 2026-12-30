@@ -1,0 +1,114 @@
+/* =========================================================
+   咸宁 · 桂花飘落氛围层
+   assets/css/petals.css —— 功能 1
+   ---------------------------------------------------------
+   一层固定的花瓣画布 + 左下角一枚开关。
+   画布不吃鼠标事件（pointer-events:none），层级在正文之上、
+   导航之下，相当于给整站加一层风。
+   ========================================================= */
+
+.xn-petals {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.7s var(--ease);
+}
+
+.xn-petals.is-on {
+  opacity: 1;
+}
+
+/* ---------- 开关 ---------- */
+.xn-petals-toggle {
+  position: fixed;
+  left: 26px;
+  bottom: 100px;
+  z-index: 150;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 46px;
+  padding: 0 16px 0 14px;
+  border-radius: 99px;
+  border: 1px solid rgba(230, 178, 95, 0.36);
+  background: rgba(12, 21, 18, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--cream-dim);
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background 0.3s, border-color 0.3s, color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+.xn-petals-toggle:hover {
+  background: rgba(22, 37, 30, 0.95);
+  border-color: var(--gold);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+.xn-petals-toggle svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  color: var(--gold);
+  transition: color 0.3s, transform 0.5s var(--ease);
+}
+
+.xn-petals-toggle[aria-pressed="true"] {
+  color: var(--gold-soft);
+  border-color: rgba(230, 178, 95, 0.6);
+}
+
+.xn-petals-toggle[aria-pressed="true"] svg {
+  transform: rotate(72deg) scale(1.06);
+}
+
+.xn-petals-toggle span {
+  white-space: nowrap;
+}
+
+/* 状态点：亮起＝正在飘 */
+.xn-petals-state {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1px solid rgba(247, 241, 230, 0.34);
+  transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.xn-petals-toggle[aria-pressed="true"] .xn-petals-state {
+  background: var(--gold);
+  border-color: var(--gold);
+  box-shadow: 0 0 9px rgba(230, 178, 95, 0.8);
+}
+
+/* ---------- 小屏 ---------- */
+@media (max-width: 620px) {
+  .xn-petals-toggle {
+    left: 16px;
+    bottom: 66px;
+    height: 42px;
+    padding: 0 13px 0 11px;
+    font-size: 11px;
+    gap: 7px;
+  }
+
+  .xn-petals-toggle svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+@media print {
+  .xn-petals,
+  .xn-petals-toggle {
+    display: none !important;
+  }
+}

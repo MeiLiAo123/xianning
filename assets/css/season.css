@@ -1,0 +1,288 @@
+/* =========================================================
+   咸宁 · 四季色调层
+   assets/css/season.css —— 功能 2：季节主题切换
+   ---------------------------------------------------------
+   只在 <html> 上切换 data-season 属性，整页配色跟着变：
+   春 · 新绿 / 夏 · 竹青 / 秋 · 桂金（默认）/ 冬 · 雪蓝
+   这一层是独立增量，删掉本文件与 season.js 即回到原版。
+   ========================================================= */
+
+/* ---------- 1. 四季调色板（覆盖 --gold 系，全站按钮/描边跟着走） ---------- */
+
+/* 春 · 新绿 */
+html[data-season="spring"] {
+  --gold: #93c39a;
+  --gold-soft: #d9ecd2;
+  --gold-deep: #5d8b64;
+  --season-a: #93c39a;
+  --season-b: #cfa4b0;
+  --season-glow: rgba(147, 195, 154, 0.2);
+}
+
+/* 夏 · 竹青 */
+html[data-season="summer"] {
+  --gold: #6fb3a3;
+  --gold-soft: #c6e6da;
+  --gold-deep: #3d7a6c;
+  --season-a: #6fb3a3;
+  --season-b: #9fc07a;
+  --season-glow: rgba(111, 179, 163, 0.22);
+}
+
+/* 秋 · 桂金（默认） */
+html[data-season="autumn"] {
+  --gold: #e6b25f;
+  --gold-soft: #f2d59a;
+  --gold-deep: #b9822f;
+  --season-a: #e6b25f;
+  --season-b: #c8492f;
+  --season-glow: rgba(230, 178, 95, 0.2);
+}
+
+/* 冬 · 雪蓝 */
+html[data-season="winter"] {
+  --gold: #a3c4dc;
+  --gold-soft: #e2eef8;
+  --gold-deep: #6489a6;
+  --season-a: #a3c4dc;
+  --season-b: #8fa9bd;
+  --season-glow: rgba(163, 196, 220, 0.2);
+}
+
+/* ---------- 2. 整页底色随季节换气 ---------- */
+html[data-season="spring"] body:not(.login-page) {
+  background-image:
+    radial-gradient(62vw 46vw at 4% -10%, rgba(147, 195, 154, 0.2), transparent 62%),
+    radial-gradient(58vw 44vw at 102% -2%, rgba(207, 164, 176, 0.15), transparent 64%),
+    radial-gradient(78vw 58vw at 46% 38%, rgba(24, 50, 36, 0.52), transparent 72%),
+    radial-gradient(46vw 38vw at 94% 100%, rgba(147, 195, 154, 0.1), transparent 66%),
+    linear-gradient(180deg, #0a1511 0%, #0a1410 44%, #07110d 100%);
+}
+
+html[data-season="summer"] body:not(.login-page) {
+  background-image:
+    radial-gradient(62vw 46vw at 4% -10%, rgba(111, 179, 163, 0.22), transparent 62%),
+    radial-gradient(58vw 44vw at 102% -2%, rgba(79, 138, 114, 0.24), transparent 64%),
+    radial-gradient(78vw 58vw at 46% 38%, rgba(20, 48, 42, 0.55), transparent 72%),
+    radial-gradient(46vw 38vw at 94% 100%, rgba(111, 179, 163, 0.11), transparent 66%),
+    linear-gradient(180deg, #08130f 0%, #091411 44%, #06100d 100%);
+}
+
+html[data-season="winter"] body:not(.login-page) {
+  background-image:
+    radial-gradient(62vw 46vw at 4% -10%, rgba(163, 196, 220, 0.2), transparent 62%),
+    radial-gradient(58vw 44vw at 102% -2%, rgba(120, 150, 175, 0.22), transparent 64%),
+    radial-gradient(78vw 58vw at 46% 38%, rgba(22, 38, 52, 0.55), transparent 72%),
+    radial-gradient(46vw 38vw at 94% 100%, rgba(163, 196, 220, 0.1), transparent 66%),
+    linear-gradient(180deg, #08121a 0%, #08131a 44%, #060f15 100%);
+}
+
+/* 呼吸光也跟着换色 */
+html[data-season="spring"] body:not(.login-page)::after {
+  background:
+    radial-gradient(30vw 26vw at 24% 20%, rgba(147, 195, 154, 0.11), transparent 70%),
+    radial-gradient(28vw 24vw at 76% 74%, rgba(207, 164, 176, 0.1), transparent 70%);
+}
+
+html[data-season="summer"] body:not(.login-page)::after {
+  background:
+    radial-gradient(30vw 26vw at 24% 20%, rgba(111, 179, 163, 0.12), transparent 70%),
+    radial-gradient(28vw 24vw at 76% 74%, rgba(79, 138, 114, 0.13), transparent 70%);
+}
+
+html[data-season="winter"] body:not(.login-page)::after {
+  background:
+    radial-gradient(30vw 26vw at 24% 20%, rgba(163, 196, 220, 0.1), transparent 70%),
+    radial-gradient(28vw 24vw at 76% 74%, rgba(120, 150, 175, 0.12), transparent 70%);
+}
+
+/* ---------- 3. 一层极淡的季节蒙色（软光叠加，不压暗图片） ---------- */
+.xn-wash {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 1;
+  mix-blend-mode: soft-light;
+  transition: background 0.8s var(--ease), opacity 0.8s var(--ease);
+  background: linear-gradient(170deg, rgba(230, 178, 95, 0.15), rgba(200, 73, 47, 0.07) 46%, rgba(79, 138, 114, 0.11));
+}
+
+html[data-season="spring"] .xn-wash {
+  background: linear-gradient(170deg, rgba(147, 195, 154, 0.21), rgba(207, 164, 176, 0.1) 46%, rgba(147, 195, 154, 0.14));
+}
+
+html[data-season="summer"] .xn-wash {
+  background: linear-gradient(170deg, rgba(111, 179, 163, 0.2), rgba(159, 192, 122, 0.09) 46%, rgba(79, 138, 114, 0.14));
+}
+
+html[data-season="winter"] .xn-wash {
+  background: linear-gradient(170deg, rgba(163, 196, 220, 0.19), rgba(143, 169, 189, 0.09) 46%, rgba(120, 150, 175, 0.13));
+}
+
+/* ---------- 4. 切换控件 ---------- */
+.xn-season {
+  position: fixed;
+  right: 26px;
+  bottom: 148px;
+  z-index: 150;
+  font-family: var(--sans);
+}
+
+.xn-season-btn {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(230, 178, 95, 0.4);
+  background: rgba(12, 21, 18, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--gold-soft);
+  cursor: pointer;
+  transition: background 0.3s, border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+
+.xn-season-btn:hover,
+.xn-season.is-open .xn-season-btn {
+  background: rgba(22, 37, 30, 0.95);
+  border-color: var(--gold);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  transform: translateY(-2px);
+}
+
+.xn-season-btn .xn-season-glyph {
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.xn-season-btn .xn-season-dot {
+  position: absolute;
+  top: 6px;
+  right: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--season-a, var(--gold));
+  box-shadow: 0 0 0 2px rgba(12, 21, 18, 0.9);
+  transition: background 0.4s;
+}
+
+.xn-season-panel {
+  position: absolute;
+  right: 58px;
+  bottom: -4px;
+  width: 172px;
+  padding: 12px 10px 10px;
+  border-radius: 16px;
+  border: 1px solid rgba(247, 241, 230, 0.14);
+  background: rgba(11, 20, 17, 0.97);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px) scale(0.98);
+  transform-origin: bottom right;
+  white-space: nowrap;
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease), visibility 0.3s;
+}
+
+.xn-season.is-open .xn-season-panel {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.xn-season-panel p {
+  padding: 0 8px 8px;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--cream-faint);
+}
+
+.xn-season-opt {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 9px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--cream-dim);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s;
+}
+
+.xn-season-opt:hover {
+  background: rgba(247, 241, 230, 0.07);
+  color: var(--cream);
+}
+
+.xn-season-opt i {
+  flex-shrink: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid rgba(247, 241, 230, 0.2);
+}
+
+.xn-season-opt[data-season="spring"] i { background: #93c39a; }
+.xn-season-opt[data-season="summer"] i { background: #6fb3a3; }
+.xn-season-opt[data-season="autumn"] i { background: #e6b25f; }
+.xn-season-opt[data-season="winter"] i { background: #a3c4dc; }
+
+.xn-season-opt span {
+  flex: 1 1 auto;
+}
+
+.xn-season-opt[aria-checked="true"] {
+  background: rgba(247, 241, 230, 0.07);
+  color: var(--cream);
+}
+
+/* 选中项右侧的小勾 */
+.xn-season-opt[aria-checked="true"]::after {
+  content: "";
+  width: 5px;
+  height: 9px;
+  margin-left: 2px;
+  border-right: 1.5px solid var(--gold-soft);
+  border-bottom: 1.5px solid var(--gold-soft);
+  transform: translateY(-2px) rotate(42deg);
+}
+
+/* ---------- 5. 小屏 ---------- */
+@media (max-width: 620px) {
+  .xn-season {
+    right: 16px;
+    bottom: 138px;
+  }
+
+  .xn-season-btn {
+    width: 42px;
+    height: 42px;
+  }
+
+  .xn-season-panel {
+    width: 160px;
+    right: 50px;
+  }
+}
+
+/* ---------- 6. 打印时隐藏 ---------- */
+@media print {
+  .xn-season,
+  .xn-wash {
+    display: none !important;
+  }
+}

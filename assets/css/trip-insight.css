@@ -1,0 +1,183 @@
+/* =========================================================
+   行程规划 · 行程体检（耗时环形图 + 够不够玩）
+   assets/css/trip-insight.css
+   ---------------------------------------------------------
+   生成行程后，在摘要下面补一条：路上多少、玩多少、吃多少，
+   再给一句「宽松 / 刚好 / 有点赶」的结论。
+   删掉本文件 + trip-insight.js 两行引用，摘要恢复原样。
+   ========================================================= */
+
+.ti {
+  margin: 18px 0 30px;
+  padding: 24px 24px 20px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background:
+    radial-gradient(520px 220px at 88% -30%, rgba(230, 178, 95, 0.14), transparent 70%),
+    linear-gradient(180deg, rgba(22, 37, 30, 0.9), rgba(12, 21, 18, 0.92));
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 26px;
+  align-items: center;
+}
+
+.ti-ring {
+  position: relative;
+  width: 190px;
+  height: 190px;
+}
+
+.ti-ring canvas {
+  display: block;
+  width: 190px;
+  height: 190px;
+}
+
+.ti-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  pointer-events: none;
+  text-align: center;
+}
+
+.ti-ring-center strong {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--cream);
+  line-height: 1;
+}
+
+.ti-ring-center strong em {
+  font-style: normal;
+  font-size: 13px;
+  color: var(--cream-dim);
+  margin-left: 2px;
+}
+
+.ti-ring-center span {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--cream-faint);
+}
+
+.ti-body h3 {
+  margin: 0 0 4px;
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ti-verdict {
+  font-family: var(--sans);
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  padding: 3px 10px;
+  border-radius: 99px;
+  border: 1px solid rgba(247, 241, 230, 0.22);
+  color: var(--cream-dim);
+}
+
+.ti-verdict.is-easy {
+  border-color: rgba(79, 138, 114, 0.6);
+  color: #9ecdb9;
+}
+
+.ti-verdict.is-ok {
+  border-color: rgba(230, 178, 95, 0.6);
+  color: var(--gold-soft);
+}
+
+.ti-verdict.is-tight {
+  border-color: rgba(200, 73, 47, 0.65);
+  color: #f0a08d;
+}
+
+.ti-body > p {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: var(--cream-dim);
+}
+
+/* ---------- 图例 ---------- */
+.ti-legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.ti-legend li {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: rgba(247, 241, 230, 0.04);
+  font-size: 12.5px;
+  color: var(--cream-dim);
+  cursor: default;
+  transition: border-color 0.16s var(--ease), background 0.16s var(--ease);
+}
+
+.ti-legend li.is-hot {
+  border-color: rgba(247, 241, 230, 0.28);
+  background: rgba(247, 241, 230, 0.09);
+}
+
+.ti-legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  flex: none;
+  transform: translateY(-1px);
+}
+
+.ti-legend b {
+  color: var(--cream);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ti-sug {
+  margin: 0;
+  padding: 12px 14px;
+  border-left: 2px solid var(--gold);
+  border-radius: 0 10px 10px 0;
+  background: rgba(230, 178, 95, 0.08);
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--cream);
+}
+
+.ti-sug em {
+  font-style: normal;
+  color: var(--gold-soft);
+}
+
+@media (max-width: 720px) {
+  .ti {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: left;
+    padding: 20px 16px 18px;
+    gap: 16px;
+  }
+  .ti-body {
+    width: 100%;
+  }
+}

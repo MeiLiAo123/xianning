@@ -1,0 +1,160 @@
+/* =========================================================
+   关于咸宁 · 二十条冷知识抽卡
+   assets/css/facts.css
+   ========================================================= */
+
+.fc-sec {
+  padding-top: 0;
+}
+
+.fc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 22px;
+  align-items: stretch;
+}
+
+.fc-card {
+  position: relative;
+  overflow: hidden;
+  padding: 28px 30px 26px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background:
+    radial-gradient(480px 220px at 92% -30%, rgba(230, 178, 95, 0.16), transparent 70%),
+    linear-gradient(180deg, rgba(22, 37, 30, 0.9), rgba(12, 21, 18, 0.94));
+  min-height: 208px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+
+.fc-no {
+  font-family: var(--serif);
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+}
+
+.fc-no em {
+  font-style: normal;
+  color: var(--cream-faint);
+  letter-spacing: 0.08em;
+}
+
+.fc-text {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(17px, 2vw, 21px);
+  line-height: 1.75;
+  color: var(--cream);
+  letter-spacing: 0.01em;
+}
+
+.fc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.fc-tag {
+  padding: 2px 9px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--cream-faint);
+}
+
+.fc-left {
+  font-size: 11.5px;
+  color: var(--cream-faint);
+  letter-spacing: 0.06em;
+}
+
+.fc-deck {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: center;
+}
+
+.fc-btn {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(247, 241, 230, 0.05);
+  color: var(--cream);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background 0.18s var(--ease), border-color 0.18s var(--ease), transform 0.18s var(--ease);
+}
+
+.fc-btn:hover {
+  border-color: var(--gold-soft);
+  background: rgba(230, 178, 95, 0.12);
+  transform: translateY(-1px);
+}
+
+.fc-btn.is-main {
+  border-color: rgba(230, 178, 95, 0.5);
+  background: rgba(230, 178, 95, 0.16);
+  color: var(--gold-soft);
+}
+
+.fc-btn small {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--cream-faint);
+}
+
+.fc-flip {
+  animation: fcFlip 0.42s var(--ease);
+}
+
+@keyframes fcFlip {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+[data-theme="light"] .fc-card {
+  background:
+    radial-gradient(480px 220px at 92% -30%, rgba(185, 130, 47, 0.18), transparent 70%),
+    linear-gradient(180deg, #fffdf8, #f5efe2);
+  border-color: rgba(30, 27, 22, 0.12);
+}
+
+[data-theme="light"] .fc-text {
+  color: #1e1b16;
+}
+
+[data-theme="light"] .fc-btn {
+  color: #1e1b16;
+  border-color: rgba(30, 27, 22, 0.14);
+  background: rgba(30, 27, 22, 0.04);
+}
+
+@media (max-width: 700px) {
+  .fc {
+    grid-template-columns: 1fr;
+  }
+  .fc-card {
+    padding: 22px 20px;
+  }
+  .fc-deck {
+    flex-direction: row;
+  }
+}

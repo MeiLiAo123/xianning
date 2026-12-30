@@ -1,0 +1,215 @@
+/* =========================================================
+   关于咸宁 · 万里茶道动画路线
+   assets/css/tearoad-route.css
+   ---------------------------------------------------------
+   一条 SVG 虚线从羊楼洞走到恰克图，点节点停在那一段。
+   删掉本文件 + tearoad-route.js，茶道那一节回到原来的节点时间线。
+   ========================================================= */
+
+.tr {
+  margin: 0 0 26px;
+  padding: 20px 22px 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background:
+    radial-gradient(560px 200px at 12% -30%, rgba(79, 138, 114, 0.18), transparent 70%),
+    linear-gradient(180deg, rgba(22, 37, 30, 0.88), rgba(12, 21, 18, 0.92));
+}
+
+.tr-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.tr-head h4 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 16.5px;
+  font-weight: 500;
+  color: var(--cream);
+}
+
+.tr-head p {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--cream-faint);
+}
+
+.tr-stage {
+  position: relative;
+}
+
+.tr-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.tr-base {
+  fill: none;
+  stroke: rgba(247, 241, 230, 0.14);
+  stroke-width: 2;
+  stroke-dasharray: 5 7;
+  stroke-linecap: round;
+}
+
+.tr-run {
+  fill: none;
+  stroke: url(#trGrad);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px rgba(230, 178, 95, 0.5));
+}
+
+.tr-node {
+  cursor: pointer;
+}
+
+.tr-node circle {
+  fill: var(--ink);
+  stroke: rgba(247, 241, 230, 0.34);
+  stroke-width: 1.4;
+  transition: stroke 0.25s var(--ease), fill 0.25s var(--ease), r 0.25s var(--ease);
+}
+
+.tr-node.is-on circle {
+  fill: var(--gold-soft);
+  stroke: var(--gold-soft);
+  filter: drop-shadow(0 0 8px rgba(230, 178, 95, 0.55));
+}
+
+.tr-node.is-pick circle {
+  fill: var(--red);
+  stroke: var(--cream);
+  r: 6.4;
+}
+
+.tr-node text {
+  fill: var(--cream-faint);
+  font-family: var(--sans);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  transition: fill 0.25s var(--ease);
+}
+
+.tr-node.is-on text {
+  fill: var(--cream);
+}
+
+.tr-node .tr-en {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  fill: rgba(247, 241, 230, 0.34);
+}
+
+.tr-node:focus {
+  outline: none;
+}
+
+.tr-node:focus circle {
+  stroke: var(--gold-soft);
+}
+
+.tr-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.tr-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 99px;
+  border: 1px solid rgba(230, 178, 95, 0.42);
+  background: rgba(230, 178, 95, 0.1);
+  color: var(--gold-soft);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background 0.18s var(--ease), border-color 0.18s var(--ease);
+}
+
+.tr-play:hover {
+  background: rgba(230, 178, 95, 0.2);
+  border-color: var(--gold-soft);
+}
+
+.tr-meter {
+  flex: 1;
+  min-width: 120px;
+  height: 2px;
+  border-radius: 99px;
+  background: rgba(247, 241, 230, 0.12);
+  overflow: hidden;
+}
+
+.tr-meter i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--jade), var(--gold-soft));
+  transition: width 0.1s linear;
+}
+
+.tr-caption {
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  border-left: 2px solid var(--gold);
+  border-radius: 0 10px 10px 0;
+  background: rgba(230, 178, 95, 0.07);
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--cream-dim);
+  min-height: 60px;
+}
+
+.tr-caption b {
+  display: block;
+  margin-bottom: 3px;
+  font-family: var(--serif);
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--cream);
+}
+
+[data-theme="light"] .tr {
+  background: linear-gradient(180deg, #fffdf8, #f4eee0);
+  border-color: rgba(30, 27, 22, 0.12);
+}
+
+[data-theme="light"] .tr-head h4,
+[data-theme="light"] .tr-caption b,
+[data-theme="light"] .tr-node.is-on text {
+  color: #1e1b16;
+  fill: #1e1b16;
+}
+
+[data-theme="light"] .tr-caption {
+  color: rgba(30, 27, 22, 0.7);
+  background: rgba(185, 130, 47, 0.09);
+}
+
+[data-theme="light"] .tr-node circle {
+  fill: #fffdf8;
+  stroke: rgba(30, 27, 22, 0.35);
+}
+
+@media (max-width: 640px) {
+  .tr {
+    padding: 16px 14px 12px;
+  }
+  .tr-node text {
+    font-size: 10px;
+  }
+}

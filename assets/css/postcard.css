@@ -1,0 +1,361 @@
+/* =========================================================
+   咸宁 · 明信片工坊（自定义页）
+   assets/css/postcard.css
+   ========================================================= */
+
+.pc-hero {
+  padding: 112px 0 30px;
+  display: grid;
+  gap: 22px;
+}
+
+.pc-hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(32px, 4.4vw, 50px);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.24;
+  margin: 0;
+}
+
+.pc-hero h1 em {
+  font-style: normal;
+  color: var(--gold);
+}
+
+.pc-hero p {
+  margin: 0;
+  max-width: 560px;
+  font-size: 14px;
+  line-height: 1.9;
+  color: rgba(247, 241, 230, 0.7);
+}
+
+.pc-studio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 32px;
+  align-items: start;
+  padding: 26px 0 80px;
+}
+
+/* ---------- 预览 ---------- */
+.pc-preview {
+  position: relative;
+  max-width: 560px;
+  justify-self: center;
+  padding: 18px;
+  border-radius: 22px;
+  border: 1px solid rgba(247, 241, 230, 0.12);
+  background:
+    radial-gradient(560px 320px at 50% 0%, rgba(230, 178, 95, 0.08), transparent 66%),
+    rgba(247, 241, 230, 0.02);
+}
+
+.pc-canvas-wrap {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.45);
+  background: #0a1512;
+}
+
+.pc-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+}
+
+.pc-preview-note {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: rgba(247, 241, 230, 0.4);
+}
+
+/* ---------- 控制面板 ---------- */
+.pc-panel {
+  display: grid;
+  gap: 18px;
+  padding: 24px 22px 22px;
+  border-radius: 20px;
+  border: 1px solid rgba(247, 241, 230, 0.12);
+  background:
+    radial-gradient(360px 200px at 100% 0%, rgba(79, 138, 114, 0.12), transparent 62%),
+    rgba(247, 241, 230, 0.03);
+  position: sticky;
+  top: 96px;
+}
+
+.pc-field {
+  display: grid;
+  gap: 8px;
+}
+
+.pc-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  color: rgba(247, 241, 230, 0.55);
+}
+
+.pc-label span {
+  letter-spacing: 0.02em;
+  color: rgba(230, 178, 95, 0.8);
+  font-variant-numeric: tabular-nums;
+}
+
+.pc-pics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.pc-pic {
+  padding: 0;
+  border: 1px solid rgba(247, 241, 230, 0.14);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0a1512;
+  cursor: pointer;
+  transition: border-color 0.25s, transform 0.25s;
+}
+
+.pc-pic img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  opacity: 0.6;
+  transition: opacity 0.25s;
+}
+
+.pc-pic:hover img,
+.pc-pic.is-on img {
+  opacity: 1;
+}
+
+.pc-pic.is-on {
+  border-color: rgba(230, 178, 95, 0.75);
+  transform: translateY(-2px);
+}
+
+.pc-textarea,
+.pc-input {
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: 10px;
+  border: 1px solid rgba(247, 241, 230, 0.16);
+  background: rgba(6, 16, 13, 0.6);
+  color: var(--cream);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  line-height: 1.8;
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.pc-textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+.pc-textarea:focus,
+.pc-input:focus {
+  border-color: rgba(230, 178, 95, 0.6);
+  box-shadow: 0 0 0 3px rgba(230, 178, 95, 0.12);
+}
+
+.pc-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.pc-colors {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.pc-color {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid rgba(247, 241, 230, 0.28);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.pc-color.is-on {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 2px rgba(230, 178, 95, 0.55);
+}
+
+.pc-sizes {
+  display: inline-flex;
+  border-radius: 99px;
+  overflow: hidden;
+  border: 1px solid rgba(247, 241, 230, 0.16);
+}
+
+.pc-size {
+  padding: 5px 12px;
+  border: 0;
+  background: transparent;
+  color: rgba(247, 241, 230, 0.6);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s;
+}
+
+.pc-size.is-on {
+  background: rgba(230, 178, 95, 0.9);
+  color: #20160a;
+}
+
+.pc-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: rgba(247, 241, 230, 0.62);
+  cursor: pointer;
+}
+
+.pc-switch input {
+  accent-color: #e6b25f;
+  width: 15px;
+  height: 15px;
+}
+
+.pc-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.pc-actions .btn {
+  width: 100%;
+  text-align: center;
+}
+
+.pc-hint {
+  font-size: 11px;
+  line-height: 1.7;
+  color: rgba(247, 241, 230, 0.4);
+}
+
+/* ---------- 说明 ---------- */
+.pc-notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding: 0 0 96px;
+}
+
+.pc-note {
+  padding: 20px 22px;
+  border-radius: 16px;
+  border: 1px solid rgba(247, 241, 230, 0.1);
+  background: rgba(247, 241, 230, 0.02);
+}
+
+.pc-note h3 {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-size: 15px;
+  letter-spacing: 0.05em;
+  color: var(--gold-soft);
+}
+
+.pc-note p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.85;
+  color: rgba(247, 241, 230, 0.52);
+}
+
+@media (max-width: 1020px) {
+  .pc-studio {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .pc-panel {
+    position: static;
+  }
+  .pc-notes {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .pc-hero {
+    padding-top: 92px;
+  }
+  .pc-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== 并入「我的游记」后的排版微调（原独立页用不到这一块） ===== */
+.journal-postcard {
+  border-top: 1px solid rgba(247, 241, 230, 0.08);
+  background: radial-gradient(720px 320px at 18% 0%, rgba(230, 178, 95, 0.05), transparent 70%);
+}
+
+.journal-postcard .section-head {
+  margin-bottom: 10px;
+}
+
+.journal-postcard .pc-studio {
+  padding-top: 12px;
+  padding-bottom: 34px;
+  border-radius: 22px;
+}
+
+.journal-postcard .pc-notes {
+  padding-bottom: 22px;
+}
+
+.journal-postcard-back {
+  margin: 4px 0 0;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+.journal-postcard-back a {
+  color: rgba(230, 178, 95, 0.88);
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(230, 178, 95, 0.38);
+  padding-bottom: 2px;
+}
+
+.journal-postcard-back a:hover {
+  color: var(--gold);
+  border-bottom-color: rgba(230, 178, 95, 0.8);
+}
+
+@media (max-width: 1024px) {
+  .journal-postcard .pc-studio {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .journal-postcard .pc-preview {
+    max-width: 100%;
+  }
+
+  .journal-postcard .pc-notes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

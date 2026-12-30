@@ -1,0 +1,145 @@
+/* =========================================================
+   打印样式（游记 / 行程 / 详情都能用）
+   assets/css/print.css
+   ---------------------------------------------------------
+   只在 window.print() 时生效：
+   去掉导航、浮动按钮、表单编辑器、页脚装饰，正文转成黑字白纸。
+   ========================================================= */
+
+@media print {
+  @page {
+    margin: 16mm 14mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #1a1a1a !important;
+    font-size: 11.5pt;
+  }
+
+  /* ---------- 一概不打印 ---------- */
+  .nav,
+  .xn-fab,
+  .xn-fav,
+  .xn-fav-mask,
+  .xn-lb,
+  .xnk,
+  .to-top,
+  .toast,
+  .ai-launcher,
+  .ai-panel,
+  .xn-season-btn,
+  .xn-season-panel,
+  .xn-petals-toggle,
+  .gx-bar,
+  .dt-bar,
+  .compare-bar,
+  .compare-modal,
+  .journal-editor,
+  .journal-hero-actions,
+  .journal-toolbar,
+  .plan-panel,
+  .plan-utilities,
+  .plan-saved,
+  .page-hero-tags,
+  .scroll-hint,
+  .postcard-tools,
+  video,
+  canvas.xn-skip-print {
+    display: none !important;
+  }
+
+  /* ---------- 正文 ---------- */
+  a {
+    color: #1a1a1a !important;
+    text-decoration: none !important;
+    border: 0 !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    color: #111 !important;
+    page-break-after: avoid;
+  }
+
+  p,
+  li,
+  span,
+  em,
+  strong,
+  small {
+    color: #222 !important;
+  }
+
+  .section,
+  .container,
+  .journal-section,
+  .plan-section {
+    background: #fff !important;
+    padding: 0 0 10mm !important;
+    margin: 0 !important;
+    max-width: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .page-hero {
+    background: #fff !important;
+    color: #111 !important;
+    padding: 0 0 8mm !important;
+    min-height: auto !important;
+  }
+
+  .page-hero::before,
+  .page-hero::after,
+  .hero-slides,
+  .hero-shade,
+  .petal,
+  .xn-petal {
+    display: none !important;
+  }
+
+  /* 卡片改成细线框，别浪费墨 */
+  .journal-card,
+  .journal-entry,
+  .food-card,
+  .spot-card,
+  .game-card,
+  .scene-card,
+  .plan-day,
+  .info-card,
+  .dt-item {
+    background: #fff !important;
+    border: 1px solid #d8d2c4 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* 图片：别撑破页宽 */
+  img {
+    max-width: 100% !important;
+    height: auto !important;
+    filter: none !important;
+    opacity: 1 !important;
+    animation: none !important;
+  }
+
+  /* 游记正文好读一点 */
+  .journal-text,
+  .journal-entry-body {
+    line-height: 1.85 !important;
+    font-size: 11pt !important;
+  }
+
+  /* 链接后面补个地址，纸上也能找 */
+  .print-show-url a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+    color: #666;
+  }
+}

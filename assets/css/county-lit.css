@@ -1,0 +1,191 @@
+/* =========================================================
+   首页 · 六县打卡点亮
+   assets/css/county-lit.css
+   ---------------------------------------------------------
+   去过哪个县，地图上那块就点成金色；六个都亮，给一枚印章。
+   删掉本文件 + county-lit.js，地图回到只读状态。
+   ========================================================= */
+
+.cl {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(22, 37, 30, 0.55);
+}
+
+.cl-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.cl-head b {
+  font-family: var(--serif);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--cream);
+  letter-spacing: 0.02em;
+}
+
+.cl-count {
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.cl-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.cl-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: rgba(247, 241, 230, 0.04);
+  color: var(--cream-dim);
+  font-family: var(--sans);
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 0.18s var(--ease), background 0.18s var(--ease), color 0.18s var(--ease);
+}
+
+.cl-chip:hover {
+  border-color: var(--gold-soft);
+  color: var(--cream);
+}
+
+.cl-chip i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid rgba(247, 241, 230, 0.34);
+  background: transparent;
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.cl-chip.is-lit {
+  border-color: rgba(230, 178, 95, 0.55);
+  background: rgba(230, 178, 95, 0.14);
+  color: var(--gold-soft);
+}
+
+.cl-chip.is-lit i {
+  background: var(--gold-soft);
+  border-color: var(--gold-soft);
+  box-shadow: 0 0 8px rgba(230, 178, 95, 0.7);
+}
+
+.cl-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.cl-tip {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--cream-faint);
+}
+
+.cl-reset {
+  flex: none;
+  padding: 3px 10px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--cream-faint);
+  font-family: var(--sans);
+  font-size: 11px;
+  cursor: pointer;
+  transition: color 0.18s var(--ease), border-color 0.18s var(--ease);
+}
+
+.cl-reset:hover {
+  color: var(--red);
+  border-color: rgba(200, 73, 47, 0.5);
+}
+
+/* ---------- 地图上的点亮态 ---------- */
+.county-map .county-shape.is-lit path {
+  fill: rgba(230, 178, 95, 0.26);
+  stroke: rgba(230, 178, 95, 0.92);
+}
+
+.county-map .county-shape.is-lit text {
+  fill: #f7f1e6;
+}
+
+.county-map .county-shape.is-lit text.en {
+  fill: rgba(247, 241, 230, 0.6);
+}
+
+/* ---------- 印章 ---------- */
+.cl-stamp {
+  position: absolute;
+  right: 8px;
+  bottom: 34px;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 2px solid rgba(230, 178, 95, 0.75);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: var(--gold-soft);
+  font-family: var(--serif);
+  font-size: 12.5px;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  background: rgba(12, 21, 18, 0.72);
+  transform: scale(0.7) rotate(-12deg);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+}
+
+.cl-stamp.is-on {
+  opacity: 1;
+  transform: scale(1) rotate(-12deg);
+  animation: clStamp 0.6s var(--ease);
+}
+
+@keyframes clStamp {
+  0% {
+    transform: scale(1.5) rotate(-24deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(0.94) rotate(-10deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(-12deg);
+  }
+}
+
+[data-theme="light"] .cl {
+  background: #fffdf8;
+  border-color: rgba(30, 27, 22, 0.12);
+}
+
+[data-theme="light"] .cl-head b {
+  color: #1e1b16;
+}
+
+[data-theme="light"] .cl-chip {
+  color: rgba(30, 27, 22, 0.7);
+  border-color: rgba(30, 27, 22, 0.14);
+  background: rgba(30, 27, 22, 0.03);
+}

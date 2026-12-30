@@ -1,0 +1,176 @@
+/* ===========================================================
+   paper-mode.css · 纸质阅读模式
+   html.paper-mode 时整站换成米色纸 + 墨字，关掉装饰与动效
+   =========================================================== */
+
+html.paper-mode {
+  --paper: #f4eddc;
+  --paper-2: #efe6d2;
+  --inkp: #23201a;
+  --inkp-2: #4a443a;
+  --line-p: #d8cbb2;
+  --gold-p: #8a6520;
+}
+
+html.paper-mode body {
+  background: var(--paper) !important;
+  color: var(--inkp) !important;
+  font-family: "Songti SC", "Source Han Serif SC", "Noto Serif SC", "SimSun", serif !important;
+}
+
+/* 顶部导航：纸上的细横线 */
+html.paper-mode .nav,
+html.paper-mode header.nav {
+  background: rgba(244, 237, 220, 0.96) !important;
+  border-bottom: 1px solid var(--line-p) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+html.paper-mode .nav a,
+html.paper-mode .brand,
+html.paper-mode .nav-links a {
+  color: var(--inkp) !important;
+}
+
+html.paper-mode .nav-links a.active,
+html.paper-mode .nav a:hover {
+  color: var(--gold-p) !important;
+}
+
+/* 首屏：去掉暗色渐变图，改成纸面 */
+html.paper-mode .page-hero,
+html.paper-mode .hero,
+html.paper-mode .hs-hero,
+html.paper-mode .sm-hero {
+  background: var(--paper-2) !important;
+  color: var(--inkp) !important;
+  min-height: auto !important;
+  padding-top: 56px !important;
+  padding-bottom: 40px !important;
+}
+
+html.paper-mode .page-hero *,
+html.paper-mode .hero * {
+  color: var(--inkp) !important;
+  text-shadow: none !important;
+}
+
+html.paper-mode .page-hero img,
+html.paper-mode .hero img,
+html.paper-mode .hero video {
+  display: none !important;
+}
+
+/* 卡片：细边、无阴影、几乎无圆角 */
+html.paper-mode .season-card,
+html.paper-mode .dt-card,
+html.paper-mode .fd-card,
+html.paper-mode .journal-card,
+html.paper-mode .gx-tile,
+html.paper-mode .spot-card,
+html.paper-mode .plan-day,
+html.paper-mode .sm-col,
+html.paper-mode .hs-card {
+  background: #fbf6e9 !important;
+  border: 1px solid var(--line-p) !important;
+  box-shadow: none !important;
+  border-radius: 2px !important;
+  transform: none !important;
+}
+
+html.paper-mode .season-card:hover,
+html.paper-mode .dt-card:hover,
+html.paper-mode .fd-card:hover,
+html.paper-mode .gx-tile:hover {
+  transform: none !important;
+}
+
+html.paper-mode h1,
+html.paper-mode h2,
+html.paper-mode h3,
+html.paper-mode h4 {
+  color: var(--inkp) !important;
+}
+
+html.paper-mode em,
+html.paper-mode .gold,
+html.paper-mode .eyebrow {
+  color: var(--gold-p) !important;
+}
+
+html.paper-mode p,
+html.paper-mode li,
+html.paper-mode td,
+html.paper-mode span {
+  color: var(--inkp-2) !important;
+}
+
+html.paper-mode a {
+  color: #6b4f18 !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 关掉一切动效与视差，读起来安静 */
+html.paper-mode *,
+html.paper-mode *::before,
+html.paper-mode *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* 正文更宽一点、行距更松 */
+html.paper-mode .section p,
+html.paper-mode .dt-body p {
+  font-size: 16.5px;
+  line-height: 2.05;
+  letter-spacing: 0.01em;
+}
+
+/* 按钮变成纸上的印章感 */
+html.paper-mode .btn {
+  background: transparent !important;
+  border: 1px solid var(--gold-p) !important;
+  color: var(--gold-p) !important;
+  border-radius: 2px !important;
+}
+
+/* 浮动件收敛 */
+html.paper-mode .ai-panel,
+html.paper-mode .compare-bar,
+html.paper-mode .xn-fab {
+  display: none !important;
+}
+
+html.paper-mode .footer {
+  background: var(--paper-2) !important;
+  border-top: 1px solid var(--line-p) !important;
+}
+
+html.paper-mode .footer * {
+  color: var(--inkp-2) !important;
+}
+
+/* 回到纸质模式的小提示 */
+.paper-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%) translateY(10px);
+  z-index: 1500;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(12, 21, 18, 0.92);
+  border: 1px solid rgba(230, 178, 95, 0.4);
+  color: #f2d59a;
+  font: 13px/1.5 "PingFang SC", "Microsoft YaHei", sans-serif;
+  opacity: 0;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+
+.paper-toast.is-on {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}

@@ -1,0 +1,188 @@
+/* =========================================================
+   全站快捷键表 · 浮层样式
+   assets/css/shortcuts.css
+   ========================================================= */
+
+.sc-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 940;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(4, 8, 7, 0.72);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s var(--ease);
+}
+
+.sc-overlay.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sc-panel {
+  width: min(560px, 100%);
+  max-height: min(80vh, 620px);
+  overflow: auto;
+  padding: 26px 26px 20px;
+  border-radius: 18px;
+  border: 1px solid rgba(247, 241, 230, 0.16);
+  background:
+    radial-gradient(420px 200px at 90% -20%, rgba(230, 178, 95, 0.16), transparent 70%),
+    linear-gradient(180deg, #16251e, #0c1512);
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.9);
+  transform: translateY(12px) scale(0.985);
+  transition: transform 0.24s var(--ease);
+}
+
+.sc-overlay.is-open .sc-panel {
+  transform: none;
+}
+
+.sc-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 6px;
+}
+
+.sc-head h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 500;
+  color: var(--cream);
+}
+
+.sc-head p {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  color: var(--cream-faint);
+}
+
+.sc-close {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(247, 241, 230, 0.18);
+  background: transparent;
+  color: var(--cream-dim);
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.16s var(--ease), color 0.16s var(--ease), transform 0.16s var(--ease);
+}
+
+.sc-close:hover {
+  border-color: var(--gold-soft);
+  color: var(--gold-soft);
+  transform: rotate(90deg);
+}
+
+.sc-table {
+  width: 100%;
+  margin-top: 14px;
+  border-collapse: collapse;
+}
+
+.sc-table tr {
+  border-bottom: 1px solid rgba(247, 241, 230, 0.08);
+}
+
+.sc-table tr:last-child {
+  border-bottom: 0;
+}
+
+.sc-table th {
+  width: 152px;
+  padding: 11px 12px 11px 0;
+  text-align: left;
+  vertical-align: middle;
+  font-weight: 400;
+}
+
+.sc-table td {
+  padding: 11px 0;
+  font-size: 13px;
+  color: var(--cream-dim);
+  line-height: 1.6;
+}
+
+.sc-keys {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.sc-keys kbd {
+  display: inline-block;
+  min-width: 24px;
+  padding: 3px 7px;
+  border-radius: 6px;
+  border: 1px solid rgba(247, 241, 230, 0.2);
+  border-bottom-width: 2px;
+  background: rgba(247, 241, 230, 0.06);
+  color: var(--cream);
+  font-family: var(--sans);
+  font-size: 11.5px;
+  line-height: 1.35;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+.sc-foot {
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(247, 241, 230, 0.12);
+  font-size: 12px;
+  color: var(--cream-faint);
+  line-height: 1.75;
+}
+
+/* 浅色主题下的浮层也跟着变浅 */
+[data-theme="light"] .sc-panel {
+  background:
+    radial-gradient(420px 200px at 90% -20%, rgba(185, 130, 47, 0.16), transparent 70%),
+    linear-gradient(180deg, #fffdf8, #f4eee0);
+  border-color: rgba(30, 27, 22, 0.14);
+}
+
+[data-theme="light"] .sc-head h2,
+[data-theme="light"] .sc-table td,
+[data-theme="light"] .sc-keys kbd,
+[data-theme="light"] .sc-close {
+  color: #1e1b16;
+}
+
+[data-theme="light"] .sc-head p,
+[data-theme="light"] .sc-foot {
+  color: rgba(30, 27, 22, 0.55);
+}
+
+[data-theme="light"] .sc-table tr {
+  border-bottom-color: rgba(30, 27, 22, 0.1);
+}
+
+[data-theme="light"] .sc-keys kbd {
+  border-color: rgba(30, 27, 22, 0.18);
+  background: rgba(30, 27, 22, 0.05);
+}
+
+@media (max-width: 560px) {
+  .sc-panel {
+    padding: 20px 18px 16px;
+  }
+  .sc-table th {
+    width: 108px;
+  }
+  .sc-keys kbd {
+    font-size: 10.5px;
+    padding: 2px 6px;
+  }
+}

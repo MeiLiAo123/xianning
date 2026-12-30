@@ -1,0 +1,143 @@
+/* ===========================================================
+   polish.css · 排版打磨层（第十六层，可整份删除）
+   -----------------------------------------------------------
+   它只做「加法」：不改任何既有类名的颜色与布局，只补三类东西
+   1) 变好读：标题断行、行高、行宽、等宽数字、选中色
+   2) 变稳：锚点不被吸顶导航挡住、表格窄屏可横滚、网格不被长串撑破
+   3) 变友好：焦点环、减少动效偏好、滚动条、图片不可拖
+   删掉这一行 <link> 与 assets/css/polish.css，站点回到上一层的样子。
+   =========================================================== */
+
+:root {
+  --xn-nav-h: 84px;      /* 吸顶导航高度，锚点跳转让位用 */
+  --xn-measure: 40em;    /* 正文最舒服的行宽，约 38~42 个汉字 */
+}
+
+/* 1 · 锚点跳转不要被吸顶导航吃掉标题 ------------------------- */
+/* 站点导航是 position:fixed，点 index#food 这类锚点时标题会钻到导航后面 */
+[id] {
+  scroll-margin-top: calc(var(--xn-nav-h) + 18px);
+}
+
+/* 2 · 标题断行平衡、正文避免孤字 ----------------------------- */
+h1, h2, h3,
+.section-title,
+.hero-title,
+.page-title {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+
+/* 3 · 正文更好读：行高 / 行宽 / 长串断行 ---------------------- */
+.section p,
+.prose p,
+.note p,
+.lead,
+.card p {
+  line-height: 1.9;
+}
+.prose p,
+.note p,
+.lead {
+  max-width: var(--xn-measure);
+}
+.prose a,
+.note a,
+a[href^="http"] {
+  overflow-wrap: anywhere;
+}
+li {
+  line-height: 1.85;
+}
+
+/* 4 · 数字对齐：统计数字跳动时不左右抖 ------------------------ */
+.stats b,
+.stat-num,
+.stat strong,
+.hm-legend span,
+[data-count] {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* 5 · 选中文字用品牌金 --------------------------------------- */
+::selection {
+  background: rgba(230, 178, 95, 0.3);
+  color: var(--cream);
+}
+
+/* 6 · 键盘焦点看得见（无障碍） -------------------------------- */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--gold-soft);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* 7 · 网格不被长单词 / 长链接撑破 ----------------------------- */
+:where(.grid, .cards, .card-grid, .gx-grid, .list, .hubei-grid, .food-grid) > * {
+  min-width: 0;
+}
+
+/* 8 · 图片不被误拖出、不被框选 -------------------------------- */
+.card img,
+figure img,
+.hero img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* 9 · 尊重「减少动效」系统设置 -------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 10 · 表格在窄屏可横滚，不把页面撑宽 ------------------------- */
+@media (max-width: 720px) {
+  :root { --xn-nav-h: 74px; }
+
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+  }
+  table::-webkit-scrollbar { height: 6px; }
+}
+
+/* 11 · 滚动条低调一点（Chromium / Safari） --------------------- */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.18);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(230, 178, 95, 0.28);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(230, 178, 95, 0.45);
+}
+
+/* 12 · 打印时把排版收紧一档 ----------------------------------- */
+@media print {
+  p, li { line-height: 1.6; }
+  .section { padding: 18px 0 !important; }
+}

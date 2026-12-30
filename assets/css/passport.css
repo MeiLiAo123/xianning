@@ -1,0 +1,287 @@
+/* =========================================================
+   打卡护照（从 games.html 搬进 journal.html 时抽出来的样式）
+   assets/css/passport.css
+   ---------------------------------------------------------
+   只包含护照卡片、六枚印章、证书和它用到的小按钮。
+   整份删掉，页面只是少一块护照；不影响其它任何页面。
+   ========================================================= */
+
+/* ---------- 小按钮（护照里用到） ---------- */
+.g-btn {
+  height: 38px;
+  padding: 0 20px;
+  border-radius: 99px;
+  border: 1px solid rgba(230, 178, 95, 0.5);
+  background: transparent;
+  color: var(--gold-soft);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: background 0.28s, color 0.28s, border-color 0.28s, box-shadow 0.28s;
+}
+
+.g-btn:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #20160a;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.g-btn-solid {
+  background: linear-gradient(120deg, var(--gold-soft), var(--gold));
+  border-color: transparent;
+  color: #20160a;
+  font-weight: 600;
+}
+
+.g-btn-solid:hover {
+  color: #20160a;
+  filter: brightness(1.06);
+}
+
+.g-btn-ghost {
+  border-color: rgba(247, 241, 230, 0.2);
+  color: var(--cream-dim);
+}
+
+.g-btn-ghost:hover {
+  background: rgba(247, 241, 230, 0.1);
+  border-color: rgba(247, 241, 230, 0.34);
+  color: var(--cream);
+}
+
+/* ---------- 护照卡片 ---------- */
+.passport {
+  padding: 26px clamp(18px, 2.4vw, 32px) 28px;
+  border-radius: 24px;
+  border: 1px solid rgba(230, 178, 95, 0.22);
+  background:
+    radial-gradient(640px 320px at 8% 0%, rgba(230, 178, 95, 0.12), transparent 60%),
+    radial-gradient(520px 300px at 96% 100%, rgba(79, 138, 114, 0.12), transparent 62%),
+    linear-gradient(168deg, rgba(247, 241, 230, 0.04), rgba(247, 241, 230, 0.008) 60%);
+}
+
+.passport-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.passport-head h3 {
+  font-family: var(--serif);
+  font-size: clamp(20px, 2.2vw, 26px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.passport-head p {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--cream-faint);
+}
+
+.passport-count {
+  font-family: var(--serif);
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  color: var(--cream-dim);
+}
+
+.passport-count b {
+  font-size: 26px;
+  color: var(--gold-soft);
+  margin-right: 2px;
+}
+
+/* ---------- 六枚印章 ---------- */
+.stamp-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.stamp {
+  position: relative;
+  display: grid;
+  place-items: center;
+  gap: 6px;
+  aspect-ratio: 1 / 1;
+  padding: 10px 6px;
+  border-radius: 16px;
+  border: 1px dashed rgba(247, 241, 230, 0.16);
+  background: rgba(247, 241, 230, 0.02);
+  text-align: center;
+  transition: border-color 0.3s, background 0.3s, transform 0.3s;
+}
+
+.stamp-glyph {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(247, 241, 230, 0.16);
+  font-family: var(--serif);
+  font-size: 17px;
+  color: rgba(247, 241, 230, 0.34);
+}
+
+.stamp-name {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  color: rgba(247, 241, 230, 0.34);
+}
+
+.stamp.is-on {
+  border-style: solid;
+  border-color: rgba(230, 178, 95, 0.55);
+  background: radial-gradient(120px 90px at 50% 0%, rgba(230, 178, 95, 0.18), transparent 70%);
+}
+
+.stamp.is-on .stamp-glyph {
+  border-color: rgba(230, 178, 95, 0.7);
+  color: #2a1c08;
+  background: linear-gradient(140deg, var(--gold-soft), var(--gold));
+  box-shadow: 0 8px 20px rgba(230, 178, 95, 0.26);
+}
+
+.stamp.is-on .stamp-name {
+  color: var(--gold-soft);
+}
+
+.stamp.is-new {
+  animation: stampPop 0.5s ease;
+}
+
+@keyframes stampPop {
+  from { transform: scale(0.86); opacity: 0.4; }
+  to { transform: none; opacity: 1; }
+}
+
+.passport-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.passport-hint {
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--cream-faint);
+}
+
+.passport-hint a {
+  color: var(--gold-soft);
+  border-bottom: 1px solid rgba(230, 178, 95, 0.4);
+}
+
+/* ---------- 证书 ---------- */
+.cert {
+  position: relative;
+  margin-top: 22px;
+  padding: 28px clamp(20px, 3vw, 44px);
+  border-radius: 18px;
+  border: 1px solid rgba(230, 178, 95, 0.42);
+  background:
+    radial-gradient(420px 220px at 50% 0%, rgba(230, 178, 95, 0.16), transparent 70%),
+    linear-gradient(160deg, rgba(30, 24, 12, 0.6), rgba(12, 21, 18, 0.6));
+  text-align: center;
+}
+
+.cert[hidden] {
+  display: none;
+}
+
+.cert-kicker {
+  font-size: 10.5px;
+  letter-spacing: 0.3em;
+  color: rgba(230, 178, 95, 0.9);
+}
+
+.cert h4 {
+  margin: 10px 0 12px;
+  font-family: var(--serif);
+  font-size: clamp(22px, 2.6vw, 30px);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--gold-soft);
+}
+
+.cert p {
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--cream-dim);
+}
+
+.cert-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 26px;
+  margin-top: 18px;
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  color: var(--cream-faint);
+}
+
+.cert-seal {
+  display: inline-grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  margin-top: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(200, 73, 47, 0.6);
+  color: #e08d76;
+  font-family: var(--serif);
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  transform: rotate(-7deg);
+}
+
+/* ---------- 小屏 ---------- */
+@media (max-width: 900px) {
+  .stamp-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .passport {
+    padding: 22px 16px;
+  }
+
+  .stamp-glyph {
+    width: 36px;
+    height: 36px;
+    font-size: 15px;
+  }
+
+  .stamp-name {
+    font-size: 10px;
+  }
+}
+
+/* ---------- 在「我的游记」里的排版 ---------- */
+.journal-passport {
+  border-top: 1px solid rgba(247, 241, 230, 0.08);
+  background: radial-gradient(640px 300px at 82% 0%, rgba(230, 178, 95, 0.05), transparent 70%);
+}
+
+.journal-passport .section-head {
+  margin-bottom: 26px;
+}
+
+/* 顶部导航是固定条，锚点跳转时留出位置 */
+.journal-passport,
+.journal-postcard {
+  scroll-margin-top: 96px;
+}

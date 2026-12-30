@@ -1,0 +1,60 @@
+/* ===========================================================
+   round-img.css · 全站照片圆角
+   一句话：所有 img / video 都带圆角，随屏幕宽度微调
+   删掉本文件即恢复直角
+   =========================================================== */
+
+img,
+video {
+  border-radius: clamp(10px, 1.3vw, 18px);
+}
+
+/* 小图标、头像这类不要过度圆角，否则会看出「药丸」形 */
+img[width="24"],
+img[width="32"],
+img[width="40"],
+img[height="24"],
+img[height="32"],
+img[height="40"],
+.nav img,
+.nav-logo img {
+  border-radius: 8px;
+}
+
+/* 已经是圆形容器的（头像 / 数字圆牌），别被上面那条压扁 */
+img.is-round,
+.round img,
+.avatar img {
+  border-radius: 999px;
+}
+
+/* 大图 / 灯箱图圆角稍大一点，和卡片一致 */
+.hero img,
+.fd-art-img,
+.spot-hero img,
+.xn-lb-img,
+.xn-lb img {
+  border-radius: clamp(14px, 1.6vw, 22px);
+}
+
+/* 图片所在的相框本身也别留直角 */
+figure,
+.season-photo,
+.card-media,
+.gx-thumb {
+  border-radius: clamp(14px, 1.6vw, 22px);
+}
+
+/* 配合图片的遮罩：相框裁切，圆角才干净 */
+figure,
+.season-photo {
+  overflow: hidden;
+}
+
+@media print {
+  img,
+  video,
+  figure {
+    border-radius: 6px;
+  }
+}

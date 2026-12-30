@@ -1,0 +1,190 @@
+/* =========================================================
+   浅色主题（暖白纸）
+   assets/css/theme-light.css
+   ---------------------------------------------------------
+   站点本身是「墨绿 + 米黄」的深色底。这份文件把底翻成纸白，
+   变量一套 + 几十个写死深色的容器单独覆盖。
+   想恢复原样：删掉 <html> 上的 data-theme，或整份删掉本文件。
+   ========================================================= */
+
+html[data-theme="light"] {
+  --ink: #f6f0e2;
+  --ink-2: #efe7d6;
+  --ink-3: #e7dcc5;
+  --cream: #201a12;
+  --cream-dim: rgba(32, 26, 18, 0.72);
+  --cream-faint: rgba(32, 26, 18, 0.48);
+  --gold: #a9772c;
+  --gold-soft: #c39a52;
+  --gold-deep: #7d5717;
+  --red: #b23c25;
+  --jade: #3f7360;
+  --line: rgba(32, 26, 18, 0.14);
+  color-scheme: light;
+}
+
+html[data-theme="light"] body {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+/* ---------- 导航 ---------- */
+html[data-theme="light"] .nav {
+  background: rgba(246, 240, 226, 0.82);
+  border-bottom-color: var(--line);
+}
+
+html[data-theme="light"] .nav.scrolled,
+html[data-theme="light"] .nav.nav-open {
+  background: rgba(246, 240, 226, 0.96);
+}
+
+html[data-theme="light"] .nav-links {
+  background: rgba(246, 240, 226, 0.98);
+}
+
+html[data-theme="light"] .nav-links a {
+  color: rgba(32, 26, 18, 0.78);
+}
+
+/* ---------- 英雄区：保留实景照片，只把遮罩换成浅色薄纱 ---------- */
+html[data-theme="light"] .hero::before {
+  background:
+    radial-gradient(1100px 700px at 78% 18%, rgba(200, 120, 73, 0.1), transparent 60%),
+    linear-gradient(180deg, #efe7d6 0%, #f6f0e2 52%, #efe7d6 100%);
+}
+
+html[data-theme="light"] .hero-slides {
+  background: #efe7d6;
+  opacity: 0.42;
+}
+
+html[data-theme="light"] .hero-shade {
+  background: linear-gradient(180deg, rgba(246, 240, 226, 0.82) 0%, rgba(246, 240, 226, 0.58) 40%, rgba(246, 240, 226, 0.9) 100%);
+}
+
+/* ---------- 版块底色 ---------- */
+html[data-theme="light"] .stats,
+html[data-theme="light"] .about {
+  background: linear-gradient(180deg, #f6f0e2 0%, #f1e9d8 100%);
+}
+
+html[data-theme="light"] .footer {
+  background: #eee5d2;
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- 各类卡片容器 ---------- */
+html[data-theme="light"] .scene-card,
+html[data-theme="light"] .scene-stamp,
+html[data-theme="light"] .food-visual,
+html[data-theme="light"] .spot-visual,
+html[data-theme="light"] .spot-art,
+html[data-theme="light"] .gx-bar,
+html[data-theme="light"] .dt-bar,
+html[data-theme="light"] .toast,
+html[data-theme="light"] .to-top,
+html[data-theme="light"] .compare-bar,
+html[data-theme="light"] .ai-panel,
+html[data-theme="light"] .ai-launcher,
+html[data-theme="light"] .xn-season-panel,
+html[data-theme="light"] .xn-season-btn,
+html[data-theme="light"] .xn-petals-toggle,
+html[data-theme="light"] .login-back,
+html[data-theme="light"] .cert,
+html[data-theme="light"] .fd-art,
+html[data-theme="light"] .fm-lake,
+html[data-theme="light"] .os-stage,
+html[data-theme="light"] .xr-tip,
+html[data-theme="light"] .login-visual {
+  background: #fffdf7;
+  border-color: var(--line);
+  color: var(--cream);
+}
+
+/* 站点里那些真正有照片的区块：保持深底 + 米黄字 */
+html[data-theme="light"] .hero,
+html[data-theme="light"] .spot-hero,
+html[data-theme="light"] .fd-hero,
+html[data-theme="light"] .page-hero {
+  --cream: #f7f1e6;
+  --cream-dim: rgba(247, 241, 230, 0.78);
+  --cream-faint: rgba(247, 241, 230, 0.5);
+  --line: rgba(247, 241, 230, 0.18);
+  --gold: #e6b25f;
+  --gold-soft: #f2d59a;
+}
+
+html[data-theme="light"] .hero,
+html[data-theme="light"] .page-hero {
+  --cream: #201a12;
+  --cream-dim: rgba(32, 26, 18, 0.72);
+  --cream-faint: rgba(32, 26, 18, 0.46);
+  --line: rgba(32, 26, 18, 0.14);
+  --gold: #a9772c;
+  --gold-soft: #c39a52;
+}
+
+/* 视频框保持深色，画面才不刺眼 */
+html[data-theme="light"] .film-frame,
+html[data-theme="light"] .film-frame video {
+  background: #16211c;
+  border-color: rgba(32, 26, 18, 0.2);
+}
+
+/* ---------- 表单与下拉 ---------- */
+html[data-theme="light"] input,
+html[data-theme="light"] textarea,
+html[data-theme="light"] select {
+  background: #fffdf7;
+  color: #201a12;
+  border-color: rgba(32, 26, 18, 0.18);
+}
+
+html[data-theme="light"] #dtSelect option,
+html[data-theme="light"] #dtSelect optgroup {
+  background: #fffdf7;
+  color: #201a12;
+}
+
+/* ---------- 滚动条 ---------- */
+html[data-theme="light"] ::-webkit-scrollbar-track {
+  background: #eee5d2;
+}
+
+/* ---------- 过渡别太生硬 ---------- */
+html[data-theme="light"] body,
+html[data-theme="light"] .nav,
+html[data-theme="light"] .footer,
+html[data-theme="light"] .stats,
+html[data-theme="light"] .about {
+  transition: background-color 0.34s ease, color 0.34s ease;
+}
+
+/* 主题切换时先禁掉所有动画，避免满屏乱闪 */
+html.xn-theme-switching *,
+html.xn-theme-switching *::before,
+html.xn-theme-switching *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* ---------- 内页页头：把深色渐变换成暖白 ---------- */
+html[data-theme="light"] .page-hero::before {
+  background:
+    radial-gradient(900px 560px at 82% 8%, rgba(230, 178, 95, 0.22), transparent 62%),
+    radial-gradient(760px 520px at 8% 82%, rgba(79, 138, 114, 0.14), transparent 64%),
+    linear-gradient(180deg, #f6f0e2 0%, #f1e9d8 58%, #efe7d6 100%);
+}
+
+html[data-theme="light"] .page-title,
+html[data-theme="light"] .page-sub,
+html[data-theme="light"] .eyebrow {
+  color: inherit;
+}
+
+/* 页头里的小标签 */
+html[data-theme="light"] .page-hero-tags li {
+  border-color: rgba(32, 26, 18, 0.16);
+  color: rgba(32, 26, 18, 0.62);
+}

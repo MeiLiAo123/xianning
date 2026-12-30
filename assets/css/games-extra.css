@@ -1,0 +1,543 @@
+/* =========================================================
+   闲趣 · 第二批小游戏样式
+   assets/css/games-extra.css
+   ---------------------------------------------------------
+   只服务 games.html 的四个新游戏：
+   借东风 / 桂花三兄弟 / 温泉温度计 / 羊楼洞压砖
+   整份删掉只会让这四张卡片失去外观，前三个游戏不受影响。
+   ========================================================= */
+
+/* ---------- 通用舞台 ---------- */
+.fx-stage {
+  position: relative;
+  border-radius: 18px;
+  border: 1px solid rgba(247, 241, 230, 0.1);
+  overflow: hidden;
+  background:
+    radial-gradient(560px 300px at 50% 0%, rgba(79, 138, 114, 0.16), transparent 66%),
+    linear-gradient(180deg, #0d201a, #08130e);
+}
+
+.fx-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 16px;
+  margin-bottom: 14px;
+}
+
+.fx-readout b {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--gold-soft);
+  letter-spacing: 0.02em;
+}
+
+.fx-readout span {
+  font-size: 12.5px;
+  color: var(--cream-faint);
+  letter-spacing: 0.06em;
+}
+
+/* =========================================================
+   01 借东风
+   ========================================================= */
+.wind-stage {
+  height: 392px;
+  display: grid;
+  place-items: center;
+}
+
+/* 江面 */
+.wind-water {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 62%;
+  background: linear-gradient(180deg, rgba(18, 64, 60, 0.55), rgba(6, 18, 15, 0.95));
+}
+
+.wind-water::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(180deg, rgba(150, 196, 180, 0.09) 0 1px, transparent 1px 18px);
+  mask-image: linear-gradient(180deg, transparent, #000 40%);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 40%);
+}
+
+/* 三艘连环船 */
+.wind-fleet {
+  position: absolute;
+  left: 50%;
+  bottom: 78px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.wind-ship {
+  position: relative;
+  width: 92px;
+  height: 66px;
+  transition: filter 0.4s;
+}
+
+.wind-ship i {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 26px;
+  background: linear-gradient(180deg, #3a3020, #221a11);
+  clip-path: polygon(0 0, 100% 0, 86% 100%, 14% 100%);
+}
+
+.wind-ship s {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  width: 2px;
+  height: 34px;
+  background: rgba(201, 166, 102, 0.7);
+  transform: translateX(-50%);
+}
+
+.wind-ship u {
+  position: absolute;
+  left: calc(50% + 2px);
+  bottom: 34px;
+  width: 34px;
+  height: 22px;
+  background: rgba(233, 226, 208, 0.55);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.wind-ship.is-burning i {
+  background: linear-gradient(180deg, #b4552f, #5d2313);
+  box-shadow: 0 0 26px rgba(220, 110, 60, 0.5);
+}
+
+.wind-ship.is-burning u {
+  background: rgba(240, 160, 90, 0.75);
+}
+
+/* 风盘 */
+.wind-dial {
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  border: 1px solid rgba(247, 241, 230, 0.16);
+  background: conic-gradient(
+    from -90deg,
+    transparent 0 var(--zs, 45%),
+    rgba(120, 200, 150, 0.3) var(--zs, 45%) var(--ze, 55%),
+    transparent var(--ze, 55%) 100%
+  );
+  backdrop-filter: blur(2px);
+}
+
+.wind-dial::after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  border: 1px dashed rgba(247, 241, 230, 0.14);
+}
+
+.wind-needle {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  width: 2px;
+  height: 42px;
+  background: linear-gradient(180deg, var(--gold-soft), rgba(230, 178, 95, 0.2));
+  transform-origin: 50% 100%;
+  transform: translateX(-50%) rotate(0deg);
+  border-radius: 2px;
+}
+
+.wind-needle::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -5px;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 10px rgba(230, 178, 95, 0.8);
+}
+
+.wind-label {
+  position: absolute;
+  top: 32px;
+  left: 24px;
+  font-size: 10.5px;
+  letter-spacing: 0.24em;
+  color: rgba(230, 178, 95, 0.85);
+}
+
+.wind-fire {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.wind-tip {
+  position: absolute;
+  left: 24px;
+  bottom: 26px;
+  max-width: 210px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--cream-faint);
+}
+
+/* =========================================================
+   02 桂花三兄弟
+   ========================================================= */
+.os-stage {
+  position: relative;
+  height: 330px;
+  border-radius: 18px 18px 0 0;
+  border: 1px solid rgba(247, 241, 230, 0.1);
+  border-bottom: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(420px 240px at 50% 0%, rgba(230, 178, 95, 0.14), transparent 68%),
+    linear-gradient(180deg, #122a20, #0a1712);
+}
+
+.os-flower {
+  position: absolute;
+  left: 50%;
+  top: -64px;
+  width: 54px;
+  height: 54px;
+  margin-left: -27px;
+  animation: osFall 2.6s linear forwards;
+}
+
+.os-flower svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+}
+
+@keyframes osFall {
+  from { transform: translateY(0) rotate(0deg); }
+  to { transform: translateY(360px) rotate(210deg); }
+}
+
+.os-baskets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid rgba(247, 241, 230, 0.1);
+  border-radius: 0 0 18px 18px;
+  border-top: 0;
+  background: rgba(247, 241, 230, 0.02);
+}
+
+.os-basket {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(247, 241, 230, 0.14);
+  background: rgba(247, 241, 230, 0.03);
+  color: var(--cream);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: border-color 0.25s, background 0.25s, transform 0.2s;
+}
+
+.os-basket:hover {
+  border-color: rgba(230, 178, 95, 0.55);
+  background: rgba(247, 241, 230, 0.07);
+  transform: translateY(-1px);
+}
+
+.os-basket .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.os-basket.is-right {
+  border-color: rgba(120, 200, 150, 0.7);
+  background: rgba(96, 182, 132, 0.16);
+}
+
+.os-basket.is-wrong {
+  border-color: rgba(200, 73, 47, 0.7);
+  background: rgba(200, 73, 47, 0.16);
+}
+
+.os-float {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  transform: translate(-50%, -50%);
+  font-family: var(--serif);
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  color: var(--gold-soft);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.os-float.show {
+  animation: osFloat 0.8s ease-out forwards;
+}
+
+@keyframes osFloat {
+  0% { opacity: 0; transform: translate(-50%, -40%); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -80%); }
+}
+
+.os-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 14px;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--cream-faint);
+}
+
+/* =========================================================
+   03 温泉温度计
+   ========================================================= */
+.on-stage {
+  padding: 24px clamp(16px, 2.4vw, 28px) 26px;
+}
+
+.on-pool {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 16px;
+  border-bottom: 1px dashed rgba(247, 241, 230, 0.14);
+}
+
+.on-pool h4 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.on-pool small {
+  display: block;
+  margin-top: 4px;
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  color: var(--cream-faint);
+}
+
+.on-temp {
+  font-family: var(--serif);
+  font-size: 40px;
+  line-height: 1;
+  color: var(--gold-soft);
+  letter-spacing: 0.02em;
+}
+
+.on-temp i {
+  font-size: 18px;
+  font-style: normal;
+  margin-left: 2px;
+  color: rgba(230, 178, 95, 0.7);
+}
+
+.on-slider {
+  width: 100%;
+  margin: 22px 0 6px;
+  accent-color: #e6b25f;
+  height: 26px;
+  cursor: pointer;
+}
+
+.on-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: rgba(244, 239, 228, 0.36);
+}
+
+.on-hold {
+  margin-top: 18px;
+  height: 8px;
+  border-radius: 99px;
+  background: rgba(247, 241, 230, 0.1);
+  overflow: hidden;
+}
+
+.on-hold i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, rgba(120, 200, 150, 0.7), #9fd8b6);
+  transition: width 0.12s linear;
+}
+
+.on-status {
+  margin-top: 10px;
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  color: var(--cream-faint);
+  min-height: 1.6em;
+}
+
+.on-status.is-ok { color: #9fd8b6; }
+.on-status.is-bad { color: #e6a196; }
+
+/* =========================================================
+   04 羊楼洞压砖
+   ========================================================= */
+.bt-stage {
+  padding: 22px clamp(16px, 2.4vw, 28px) 24px;
+}
+
+.bt-slab {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.bt-slab-shape {
+  position: relative;
+  width: 96px;
+  height: 54px;
+  border-radius: 5px;
+  background: linear-gradient(160deg, #4a3b26, #2a2114);
+  border: 1px solid rgba(201, 166, 102, 0.4);
+  display: grid;
+  place-items: center;
+  font-family: var(--serif);
+  font-size: 15px;
+  letter-spacing: 0.16em;
+  color: rgba(242, 213, 154, 0.5);
+  transition: box-shadow 0.3s, color 0.3s;
+}
+
+.bt-slab-shape.done {
+  color: #f2d59a;
+  box-shadow: 0 0 22px rgba(230, 178, 95, 0.28), inset 0 0 18px rgba(230, 178, 95, 0.12);
+}
+
+.bt-slab-shape.cracked {
+  border-color: rgba(200, 73, 47, 0.6);
+  color: #e08d76;
+}
+
+.bt-slab-meta {
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--cream-faint);
+}
+
+.bt-slab-meta b {
+  font-family: var(--serif);
+  font-size: 15px;
+  color: var(--gold-soft);
+  font-weight: 600;
+}
+
+.bt-track {
+  position: relative;
+  height: 62px;
+  border-radius: 12px;
+  border: 1px solid rgba(247, 241, 230, 0.1);
+  background: rgba(247, 241, 230, 0.03);
+  overflow: hidden;
+}
+
+.bt-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: rgba(230, 178, 95, 0.12);
+}
+
+.bt-zone.perfect {
+  background: rgba(230, 178, 95, 0.34);
+}
+
+.bt-marker {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  margin-left: -1.5px;
+  border-radius: 3px;
+  background: var(--cream);
+  box-shadow: 0 0 12px rgba(244, 239, 228, 0.6);
+}
+
+.bt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.bt-tip {
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  color: var(--cream-faint);
+}
+
+.bt-tip.is-perfect { color: #f2d59a; }
+.bt-tip.is-good { color: #9fd8b6; }
+.bt-tip.is-bad { color: #e6a196; }
+
+/* 未开始 / 已结束时，藏掉舞台里的操作按钮，避免两层按钮叠在一起 */
+.wind-stage .wind-fire,
+.bt-stage .bt-actions {
+  transition: opacity 0.3s;
+}
+
+.wind-stage.is-idle .wind-fire,
+.bt-stage.is-idle .bt-actions {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 720px) {
+  .wind-stage { height: 340px; }
+  .wind-fleet { gap: 8px; bottom: 96px; }
+  .wind-ship { width: 66px; height: 54px; }
+  .wind-dial { width: 92px; height: 92px; right: 14px; top: 14px; }
+  .wind-needle { height: 32px; }
+  .wind-tip { display: none; }
+  .os-stage { height: 270px; }
+  .os-flower { width: 46px; height: 46px; margin-left: -23px; }
+  .on-temp { font-size: 32px; }
+  .bt-slab-shape { width: 78px; height: 46px; }
+}
