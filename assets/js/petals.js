@@ -129,6 +129,10 @@
   }
 
   function build() {
+    /* 若四季实景层（season-scene.js）在，飘落效果交给它，按季节换粒子，
+       这里就不再叠一层桂花，避免两种花瓣同时飘 */
+    if (window.XNScene) return;
+
     canvas = document.createElement("canvas");
     canvas.className = "xn-petals";
     canvas.setAttribute("aria-hidden", "true");

@@ -1,0 +1,132 @@
+/* =========================================================
+   咸宁 · 紧凑排版（第 24 波）
+   assets/css/tight.css
+   ---------------------------------------------------------
+   问题：首屏占满一整屏、区块之间空得能"只看背景"。
+   做法：首屏收到 76svh 左右并让数据条露出；标题降一档；
+         区块上下留白 72 → 56；网格间距略收。
+   本文件只调尺寸，不改颜色与结构，删掉即回到上一版间距。
+   ========================================================= */
+
+/* ---------- 1. 首屏：不再占满整屏，下面露一截数据条 ---------- */
+.hero {
+  min-height: 0;
+  padding: 112px 0 88px;
+}
+
+.hero-kicker {
+  margin-bottom: 12px;
+}
+
+.hero-title {
+  font-size: clamp(42px, 6.2vw, 92px);
+  line-height: 1.04;
+  letter-spacing: 0.04em;
+  margin-bottom: 16px;
+}
+
+.hero-sub {
+  margin-bottom: 22px;
+  line-height: 1.82;
+  max-width: 48ch;
+}
+
+.hero-actions {
+  margin-bottom: 22px;
+}
+
+.hero-tags {
+  margin-bottom: 0;
+}
+
+.hero-mountains {
+  height: clamp(120px, 17vh, 200px);
+}
+
+.scroll-hint {
+  bottom: 18px;
+}
+
+.scroll-hint span {
+  height: 32px;
+}
+
+/* 窄屏还是让首屏撑住，别把文字挤到一起 */
+@media (max-width: 760px) {
+  .hero {
+    min-height: 82svh;
+    padding: 104px 0 86px;
+  }
+
+  .hero-title {
+    font-size: clamp(38px, 11vw, 56px);
+  }
+}
+
+/* ---------- 2. 区块留白：72 → 56 ---------- */
+.section {
+  padding: 56px 0;
+}
+
+#spots,
+#food {
+  padding-top: 62px;
+  padding-bottom: 62px;
+}
+
+#about {
+  padding-top: 62px;
+  padding-bottom: 62px;
+}
+
+#film {
+  padding-top: 54px;
+  padding-bottom: 54px;
+}
+
+.section-head {
+  margin-bottom: 30px;
+  gap: 28px;
+}
+
+.section-head.center {
+  margin-bottom: 28px;
+}
+
+.section-title {
+  line-height: 1.22;
+}
+
+/* ---------- 3. 数据条、页脚收一收 ---------- */
+.stats-grid {
+  padding: 34px 0;
+}
+
+.footer-grid {
+  gap: 36px;
+  padding-bottom: 38px;
+}
+
+/* ---------- 4. 内页头部 ---------- */
+.page-hero {
+  padding: 106px 0 40px;
+}
+
+.spot-hero,
+.fd-hero {
+  padding: 102px 0 44px;
+}
+
+/* ---------- 5. 网格间距略收 ---------- */
+.spots-grid { gap: 18px; }
+.food-grid { gap: 14px; }
+.seasons-grid { gap: 14px; }
+.about-grid { gap: clamp(32px, 4.6vw, 64px); }
+.footer-grid { gap: 32px; }
+
+/* 小屏恢复原本的节奏，别挤成一条 */
+@media (max-width: 620px) {
+  .section { padding: 44px 0; }
+  #spots, #food, #about { padding-top: 48px; padding-bottom: 48px; }
+  .section-head { margin-bottom: 24px; gap: 16px; }
+}

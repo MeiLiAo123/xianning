@@ -46,6 +46,12 @@
   function paint(id) {
     current = isValid(id) ? id : DEFAULT_SEASON;
     root.setAttribute("data-season", current);
+    /* 广播一次，让四季实景层（season-scene.js）跟着换天气 */
+    try {
+      document.dispatchEvent(
+        new CustomEvent("xn:season", { detail: { id: current } })
+      );
+    } catch (e) {}
   }
 
   /* 支持用链接指定季节，例如 index.html?season=winter，方便分享某一季 */
@@ -149,6 +155,35 @@
 
     sync();
   }
+
+  /* 对外接口：印章、其它脚本都能用它换季 */
+  window.XNSeason = {
+    get: function () {
+      return current;
+    },
+    set: function (id) {
+      if (!isValid(id)) return;
+      paint(id);
+      write(id);
+      var wrap = document.querySelector(".xn-season");
+      if (wrap) {
+        var glyph = wrap.querySelector(".xn-season-glyph");
+        if (glyph) glyph.textContent = metaOf(id).glyph;
+        Array.prototype.forEach.call(
+          wrap.querySelectorAll(".xn-season-opt"),
+          function (opt) {
+            opt.setAttribute(
+              "aria-checked",
+              opt.getAttribute("data-season") === id ? "true" : "false"
+            );
+          }
+        );
+      }
+    },
+    meta: function (id) {
+      return metaOf(id || current);
+    }
+  };
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", build);

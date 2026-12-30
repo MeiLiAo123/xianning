@@ -1,34 +1,89 @@
 /* =========================================================
-   咸宁 · 滚动叙事
-   assets/js/scroll-story.js —— 第 23 波功能 3
+   咸宁 · 滚动叙事（第 24 波重做）
+   assets/js/scroll-story.js
    ---------------------------------------------------------
-   让"往下滑"变成"往下读"：
-   · 右侧章节光点：当前读到第几章，一眼看得见
-   · 章节序号 01 / 02 / 03，顶部一条金色细线随进入展开
-   · 内容分层进入：标题收紧字距、网格逐张升起、图文左右错位
-   · 首屏随滚动缓缓退出，给下一屏让出舞台
-   删掉本文件与 scroll-story.css 即回到原来的整体淡入。
+   1. 首屏/模块的出现动画：带"自救"——任何 .reveal 只要进了视口
+      就一定显形，脚本后加的元素（美食卡、版权栏等）也一样，
+      不会再出现「内容永远透明、只剩一大片背景」。
+   2. 右侧章节光点：滚动点亮，点击跳转。
+   3. 章节序号 + 顶部金线；标题字距收紧；网格逐张错峰。
+   4. 首屏随滚动轻微退场。
    ========================================================= */
 (function () {
   "use strict";
 
+  var root = document.documentElement;
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* =========================================================
+     1. 出现动画的兜底（这一版最重要的修复）
+     ========================================================= */
+
+  var scanQueued = false;
+
+  function revealInView() {
+    scanQueued = false;
+    if (reduced) return;
+    var vh = window.innerHeight || root.clientHeight || 800;
+    var list = document.querySelectorAll(".reveal:not(.in-view)");
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i];
+      var r = el.getBoundingClientRect();
+      if (!r.width && !r.height) continue; /* 还没排版，等一下一轮 */
+      /* 视口上方（已经滚过去）或视口内的，都直接显形 */
+      if (r.top < vh * 0.94) el.classList.add("in-view");
+    }
+  }
+
+  function queueScan() {
+    if (scanQueued) return;
+    scanQueued = true;
+    window.requestAnimationFrame(revealInView);
+  }
+
+  window.addEventListener("scroll", queueScan, { passive: true });
+  window.addEventListener("resize", queueScan);
+  window.addEventListener("load", function () {
+    queueScan();
+    window.setTimeout(revealInView, 400);
+  });
+
+  /* 有些卡片是脚本后插进来的（比如美食卡外层、页脚），
+     多扫几轮，新来的也照样认 */
+  var ticks = 0;
+  var timer = window.setInterval(function () {
+    revealInView();
+    ticks++;
+    if (ticks > 40) window.clearInterval(timer); /* 约 20 秒后收工，滚动时仍会继续兜底 */
+  }, 500);
+
+  if ("MutationObserver" in window) {
+    var mo = new MutationObserver(function () {
+      queueScan();
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+  }
+
+  /* 先把首屏、已经进视口的处理掉 */
+  revealInView();
+
+  /* =========================================================
+     2. 章节导航
+     ========================================================= */
+
   var sections = [];
   var railItems = [];
-  var current = 0;
-  var raf = null;
+  var current = -1;
 
   function textOf(el) {
     if (!el) return "";
     return (el.textContent || "").replace(/\s+/g, " ").trim();
   }
 
-  /* 不是章节的锚点（浮层、工具面板等）不进章节导航 */
-  var SKIP = { aiPanel: 1, compare: 0 };
+  /* 不是章节的锚点（浮层、工具面板）不进章节导航 */
+  var SKIP = { aiPanel: 1 };
   /* 没有标题的章节，用一句人话兜底，别露出 id */
   var FALLBACK = { compare: "春秋对照", county: "一城六县", today: "今天去哪儿", film: "城市影像" };
-
-  /* ---------------- 1. 章节 ---------------- */
 
   function collectSections() {
     var nodes = document.querySelectorAll("main section[id], section[id]");
@@ -64,7 +119,7 @@
       btn.setAttribute("aria-label", "跳到第 " + (i + 1) + " 章：" + (item.title || item.id));
       btn.innerHTML = '<i aria-hidden="true"></i><span>' + (item.title || item.id) + "</span>";
       btn.addEventListener("click", function () {
-        var top = item.el.getBoundingClientRect().top + window.pageYOffset - 84;
+        var top = item.el.getBoundingClientRect().top + window.pageYOffset - 78;
         window.scrollTo({ top: top, behavior: reduced ? "auto" : "smooth" });
       });
       li.appendChild(btn);
@@ -80,15 +135,16 @@
         entries.forEach(function (entry) {
           if (!entry.isIntersecting) return;
           var idx = -1;
-          for (var i = 0; i < sections.length; i++) if (sections[i].el === entry.target) idx = i;
+          for (var k = 0; k < sections.length; k++) {
+            if (sections[k].el === entry.target) { idx = k; break; }
+          }
           if (idx >= 0) setActive(idx);
         });
       },
       { rootMargin: "-46% 0px -46% 0px", threshold: 0 }
     );
-    sections.forEach(function (item) {
-      obs.observe(item.el);
-    });
+    sections.forEach(function (item) { obs.observe(item.el); });
+    setActive(0);
   }
 
   function setActive(idx) {
@@ -100,127 +156,112 @@
     });
   }
 
-  /* ---------------- 2. 章节序号与金线 ---------------- */
+  /* =========================================================
+     3. 章节序号 + 金线
+     ========================================================= */
 
-  function markChapters() {
+  function decorateChapters() {
     sections.forEach(function (item, i) {
-      var el = item.el;
-      if (el.classList.contains("hero")) return;
-      el.classList.add("xn-chap");
-      el.setAttribute("data-xn-chap", ("0" + (i + 1)).slice(-2));
+      if (item.el.classList.contains("hero") || item.el.classList.contains("film")) return;
+      item.el.classList.add("xn-chap");
+      var n = i + 1;
+      item.el.setAttribute("data-xn-chap", n < 10 ? "0" + n : String(n));
     });
 
-    if (!("IntersectionObserver" in window) || reduced) {
-      sections.forEach(function (item) {
-        item.el.classList.add("is-seen");
-      });
-      return;
+    if ("IntersectionObserver" in window) {
+      var seenObs = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) entry.target.classList.add("is-seen");
+          });
+        },
+        { threshold: 0.08 }
+      );
+      sections.forEach(function (item) { seenObs.observe(item.el); });
+    } else {
+      sections.forEach(function (item) { item.el.classList.add("is-seen"); });
     }
-
-    var obs = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-seen");
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: "0px 0px -12% 0px", threshold: 0.06 }
-    );
-    sections.forEach(function (item) {
-      obs.observe(item.el);
-    });
   }
 
-  /* ---------------- 3. 分层进入 ---------------- */
+  /* =========================================================
+     4. 出现动画的变体（只是加个位移方向，可见性仍由 .in-view 决定）
+     ========================================================= */
 
-  var GRIDS = [".spots-grid", ".food-grid", ".seasons-grid", ".stats-grid", ".about-grid", ".footer-grid", ".features", ".county-grid"];
+  var GRIDS = [".spots-grid", ".food-grid", ".seasons-grid", ".stats-grid", ".about-grid", ".footer-grid"];
 
   function decorateReveals() {
     if (reduced) return;
-
     var hero = document.querySelector(".hero");
+    var decorated = [];
 
     /* 标题：字距从松到紧 */
     Array.prototype.forEach.call(document.querySelectorAll(".section-title.reveal"), function (el) {
       if (hero && hero.contains(el)) return;
       el.classList.add("rv-title");
+      decorated.push(el);
     });
 
-    /* 网格子项：逐张升起 */
+    /* 网格子项：逐张升起，每张多等 70ms */
     GRIDS.forEach(function (sel) {
       Array.prototype.forEach.call(document.querySelectorAll(sel), function (grid) {
-        var kids = grid.children;
-        for (var i = 0; i < kids.length; i++) {
-          var kid = kids[i];
-          if (!kid.classList.contains("reveal")) kid.classList.add("reveal");
-          kid.classList.add("rv-up");
-          kid.style.setProperty("--rv-delay", Math.min(i, 6) * 70 + "ms");
-        }
+        Array.prototype.forEach.call(grid.children, function (child, i) {
+          if (!child.classList || !child.classList.contains("reveal")) return;
+          if (child.classList.contains("rv-up")) return;
+          child.classList.add("rv-up");
+          child.style.setProperty("--rv-delay", Math.min(i, 6) * 70 + "ms");
+          decorated.push(child);
+        });
       });
     });
-
-    /* 其余块：左右轻微错位，避免全是同一个方向 */
-    var count = 0;
-    Array.prototype.forEach.call(document.querySelectorAll(".reveal"), function (el) {
-      if (hero && hero.contains(el)) return;
-      if (el.classList.contains("section-title") || el.classList.contains("rv-up")) return;
-      el.classList.add(count % 2 ? "rv-left" : "rv-right");
-      count++;
-    });
   }
 
-  /* ---------------- 4. 首屏随滚动退出 ---------------- */
+  /* =========================================================
+     5. 首屏随滚动退场
+     ========================================================= */
 
-  var hero = null;
   var heroContent = null;
   var heroSlides = null;
-  var lastY = -1;
+  var pRaf = null;
 
-  function heroExit() {
+  function parallax() {
+    pRaf = null;
     if (!heroContent) return;
-    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
-    if (y === lastY) return;
-    lastY = y;
-    if (y > (hero ? hero.offsetHeight : 700)) return;
-    var k = Math.min(1, y / (hero ? hero.offsetHeight * 0.75 : 600));
-    heroContent.style.transform = "translate3d(0," + (k * 44).toFixed(1) + "px,0)";
-    heroContent.style.opacity = String(Math.max(0.15, 1 - k * 0.82));
-    if (heroSlides) heroSlides.style.transform = "translate3d(0," + (k * 26).toFixed(1) + "px,0)";
+    var y = window.scrollY || window.pageYOffset || 0;
+    var vh = window.innerHeight || 800;
+    var p = Math.min(1, Math.max(0, y / (vh * 0.9)));
+    heroContent.style.transform = "translate3d(0," + (p * 34).toFixed(1) + "px,0)";
+    heroContent.style.opacity = String(1 - p * 0.85);
+    if (heroSlides) heroSlides.style.transform = "translate3d(0," + (p * 22).toFixed(1) + "px,0)";
   }
 
-  function onScroll() {
-    if (raf) return;
-    raf = window.requestAnimationFrame(function () {
-      raf = null;
-      heroExit();
-    });
+  function onScrollParallax() {
+    if (pRaf) return;
+    pRaf = window.requestAnimationFrame(parallax);
   }
 
-  /* ---------------- 启动 ---------------- */
+  /* =========================================================
+     启动
+     ========================================================= */
 
-  function boot() {
-    hero = document.querySelector(".hero");
-    heroContent = document.querySelector(".hero .hero-content");
-    heroSlides = document.querySelector(".hero-strikes, .hero-slides");
-
+  function init() {
     collectSections();
-    markChapters();
     buildRail();
+    decorateChapters();
     decorateReveals();
 
+    heroContent = document.querySelector(".hero .hero-content");
+    heroSlides = document.querySelector(".xn-season-bg");
     if (heroContent && !reduced) {
-      heroContent.style.willChange = "transform, opacity";
-      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("scroll", onScrollParallax, { passive: true });
+      parallax();
     }
 
-    setActive(0);
+    revealInView();
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", boot);
+    document.addEventListener("DOMContentLoaded", init);
   } else {
-    boot();
+    init();
   }
 })();

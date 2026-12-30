@@ -1,23 +1,22 @@
 /* =========================================================
-   咸宁 · 四季实景氛围
-   assets/js/season-scene.js —— 第 23 波功能 2
+   咸宁 · 四季实景氛围（第 24 波重做）
+   assets/js/season-scene.js
    ---------------------------------------------------------
-   换季不再只是换一点点背景色：整页真的换了一个季节。
-   · 春：嫩绿新叶 + 柳絮，风是软的
-   · 夏：夏夜流萤，光点会呼吸
-   · 秋：桂花成雨（默认）
-   · 冬：落雪无声，雪片有远近虚实
-   另外还有季节光线、季节印章（点一下换季）、首页文案随季改写。
-   删掉本文件与 season-scene.css 即回到「只换色调」的旧版本。
+   换季 = 整页真的换一个季节，不是只挪一点底色：
+   · 首屏背景：春·杜鹃山道 / 夏·竹海溪涧 / 秋·桂花老巷 / 冬·雪中温泉
+   · 飘落物：  春·樱花瓣 + 嫩叶 ｜ 夏·流萤 ｜ 秋·桂花 ｜ 冬·雪
+   · 首页文案、标题渐变、章节强调色、光线色温一起换
+   · 左下角印章点一下换季；旁边开关控制飘落
+   删掉本文件与 season-scene.css → 回到原来的「只换色调」。
    ========================================================= */
 (function () {
   "use strict";
 
   var SEASONS = {
-    spring: { id: "spring", glyph: "春", name: "春 · 新绿", poem: "山樱落进竹影里", kind: "leaf", scene: "春叶飘落" },
-    summer: { id: "summer", glyph: "夏", name: "夏 · 竹青", poem: "溪声盖过整座山", kind: "firefly", scene: "夏夜流萤" },
-    autumn: { id: "autumn", glyph: "秋", name: "秋 · 桂金", poem: "一城桂香，十里温泉", kind: "osmanthus", scene: "桂花飘落" },
-    winter: { id: "winter", glyph: "冬", name: "冬 · 雪蓝", poem: "雪落温泉，白气成云", kind: "snow", scene: "落雪无声" }
+    spring: { glyph: "春", name: "春 · 新绿", poem: "山樱落进竹影里", scene: "樱瓣与新叶", bg: "assets/img/season-spring.jpg" },
+    summer: { glyph: "夏", name: "夏 · 竹青", poem: "溪声盖过整座山", scene: "夏夜流萤", bg: "assets/img/season-summer.jpg" },
+    autumn: { glyph: "秋", name: "秋 · 桂金", poem: "一城桂香，十里温泉", scene: "桂花飘落", bg: "assets/img/season-autumn.jpg" },
+    winter: { glyph: "冬", name: "冬 · 雪蓝", poem: "雪落温泉，白气成云", scene: "落雪无声", bg: "assets/img/season-winter.jpg" }
   };
   var ORDER = ["spring", "summer", "autumn", "winter"];
 
@@ -58,7 +57,6 @@
   var dpr = Math.min(window.devicePixelRatio || 1, 2);
   var raf = null;
   var running = false;
-  var t = 0;
 
   function currentSeason() {
     var id = root.getAttribute("data-season");
@@ -90,85 +88,142 @@
     return arr[Math.floor(Math.random() * arr.length)];
   }
 
-  function makeLeaf(startAnywhere) {
+  /* 春 · 樱花瓣：粉色，五瓣花形，边转边落，被风带着往左飘 */
+  function makePetal(anywhere) {
     return {
-      x: rand(-40, w + 40),
-      y: startAnywhere ? rand(-h * 0.2, h) : rand(-60, -10),
-      r: rand(5.5, 11),
+      kind: "petal",
+      x: rand(-40, w + 80),
+      y: anywhere ? rand(-h * 0.15, h) : rand(-70, -12),
+      r: rand(4.2, 8.6),
       rot: rand(0, Math.PI * 2),
-      rotSpeed: rand(-0.012, 0.012),
-      vy: rand(0.42, 0.95),
-      swing: rand(18, 46),
+      rotSpeed: rand(-0.018, 0.018),
+      vy: rand(0.32, 0.72),
+      drift: rand(-0.42, -0.12),
+      swing: rand(22, 52),
       phase: rand(0, Math.PI * 2),
-      swingSpeed: rand(0.006, 0.014),
-      alpha: rand(0.34, 0.72),
-      squash: rand(0.4, 0.62),
-      color: pick(["147,195,154", "127,178,135", "182,216,171", "168,204,138"])
+      swingSpeed: rand(0.006, 0.013),
+      alpha: rand(0.5, 0.88),
+      color: pick(["250, 205, 216", "247, 183, 200", "255, 228, 234", "243, 170, 190"])
     };
   }
 
-  function makeFirefly(startAnywhere) {
+  /* 春 · 新叶：嫩绿，带一条叶脉 */
+  function makeLeaf(anywhere) {
     return {
-      x: rand(0, w),
-      y: startAnywhere ? rand(0, h) : rand(h * 0.6, h + 30),
-      r: rand(1.1, 2.4),
-      vx: rand(-0.24, 0.24),
-      vy: rand(-0.34, -0.06),
+      kind: "leaf",
+      x: rand(-40, w + 60),
+      y: anywhere ? rand(-h * 0.15, h) : rand(-70, -12),
+      r: rand(5.4, 10),
+      rot: rand(0, Math.PI * 2),
+      rotSpeed: rand(-0.014, 0.014),
+      vy: rand(0.42, 0.9),
+      drift: rand(-0.3, -0.05),
+      swing: rand(18, 44),
       phase: rand(0, Math.PI * 2),
-      pulse: rand(0.012, 0.03),
-      alpha: rand(0.45, 0.95),
-      hue: pick(["214,238,158", "188,226,142", "242,236,168"])
+      swingSpeed: rand(0.006, 0.013),
+      alpha: rand(0.44, 0.8),
+      squash: rand(0.42, 0.6),
+      color: pick(["150, 205, 156", "118, 182, 128", "186, 224, 170", "164, 210, 138"])
     };
   }
 
-  function makeOsmanthus(startAnywhere) {
+  /* 夏 · 流萤：一团会呼吸的光，慢慢往上浮 */
+  function makeFirefly(anywhere) {
     return {
+      kind: "firefly",
       x: rand(0, w),
-      y: startAnywhere ? rand(0, h) : rand(-40, -8),
-      r: rand(2.1, 4.4),
-      vy: rand(0.24, 0.6),
+      y: anywhere ? rand(0, h) : rand(h * 0.55, h + 30),
+      r: rand(1.5, 3.0),
+      vx: rand(-0.3, 0.3),
+      vy: rand(-0.42, -0.1),
+      phase: rand(0, Math.PI * 2),
+      pulse: rand(0.012, 0.032),
+      alpha: rand(0.55, 1),
+      hue: pick(["214, 240, 150", "186, 232, 140", "246, 238, 168"])
+    };
+  }
+
+  /* 秋 · 桂花：细小的金粒，落得慢、飘得轻 */
+  function makeOsmanthus(anywhere) {
+    return {
+      kind: "osmanthus",
+      x: rand(0, w + 40),
+      y: anywhere ? rand(0, h) : rand(-44, -8),
+      r: rand(2.6, 5.2),
+      vy: rand(0.22, 0.56),
+      drift: rand(-0.16, 0.06),
       swing: rand(14, 34),
       phase: rand(0, Math.PI * 2),
       swingSpeed: rand(0.006, 0.013),
       rot: rand(0, Math.PI * 2),
-      rotSpeed: rand(-0.014, 0.014),
-      alpha: rand(0.3, 0.66),
-      color: pick(["242,213,154", "230,178,95", "255,246,226", "226,168,96"])
+      rotSpeed: rand(-0.016, 0.016),
+      alpha: rand(0.38, 0.8),
+      color: pick(["242, 206, 130", "232, 176, 86", "255, 244, 214", "226, 162, 78"])
     };
   }
 
-  function makeSnow(startAnywhere) {
+  /* 冬 · 雪：白色圆片，近大远小，远的带虚化 */
+  function makeSnow(anywhere) {
     return {
+      kind: "snow",
       x: rand(-20, w + 20),
-      y: startAnywhere ? rand(-h * 0.2, h) : rand(-70, -6),
-      r: rand(1.1, 3.4),
-      vy: rand(0.34, 1.15),
+      y: anywhere ? rand(-h * 0.2, h) : rand(-70, -6),
+      r: rand(1.4, 3.8),
+      vy: rand(0.36, 1.15),
+      drift: rand(-0.2, 0.05),
       swing: rand(10, 40),
       phase: rand(0, Math.PI * 2),
       swingSpeed: rand(0.004, 0.011),
-      alpha: rand(0.34, 0.9),
+      alpha: rand(0.45, 0.95),
       blur: rand(0, 3.2)
     };
   }
 
   function make(kind, anywhere) {
+    if (kind === "petal") return makePetal(anywhere);
     if (kind === "leaf") return makeLeaf(anywhere);
     if (kind === "firefly") return makeFirefly(anywhere);
     if (kind === "snow") return makeSnow(anywhere);
     return makeOsmanthus(anywhere);
   }
 
+  /* 每个季节飘的东西、数量都不一样 */
   function seed() {
     if (!w) return;
-    var kind = SEASONS[mode].kind;
-    var base = w < 640 ? 14 : Math.min(40, Math.round(w / 40));
-    var count = kind === "firefly" ? Math.round(base * 0.7) : base;
-    if (kind === "snow") count = Math.round(base * 1.5);
+    var base = w < 700 ? 12 : Math.min(36, Math.round(w / 46));
     parts = [];
-    for (var i = 0; i < count; i++) parts.push(make(kind, true));
+    var i;
+    if (mode === "spring") {
+      var total = base + 6;
+      for (i = 0; i < total; i++) parts.push(make(i % 2 ? "leaf" : "petal", true));
+    } else if (mode === "summer") {
+      for (i = 0; i < Math.round(base * 0.6); i++) parts.push(make("firefly", true));
+    } else if (mode === "winter") {
+      for (i = 0; i < Math.round(base * 1.5); i++) parts.push(make("snow", true));
+    } else {
+      for (i = 0; i < Math.round(base * 1.2); i++) parts.push(make("osmanthus", true));
+    }
   }
 
   /* ---------------- 绘制 ---------------- */
+
+  function drawPetal(p) {
+    ctx.save();
+    ctx.translate(p.x + Math.sin(p.phase) * p.swing, p.y);
+    ctx.rotate(p.rot);
+    ctx.fillStyle = "rgba(" + p.color + "," + p.alpha + ")";
+    /* 一片花瓣：一头圆一头带小缺口 */
+    ctx.beginPath();
+    ctx.moveTo(0, -p.r);
+    ctx.bezierCurveTo(p.r * 0.95, -p.r * 0.7, p.r * 0.85, p.r * 0.55, 0, p.r);
+    ctx.bezierCurveTo(-p.r * 0.85, p.r * 0.55, -p.r * 0.95, -p.r * 0.7, 0, -p.r);
+    ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255," + (p.alpha * 0.28).toFixed(3) + ")";
+    ctx.beginPath();
+    ctx.ellipse(-p.r * 0.18, -p.r * 0.2, p.r * 0.3, p.r * 0.42, 0.4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
 
   function drawLeaf(p) {
     ctx.save();
@@ -180,9 +235,8 @@
     ctx.bezierCurveTo(p.r * p.squash, -p.r * 0.52, p.r * p.squash, p.r * 0.52, 0, p.r);
     ctx.bezierCurveTo(-p.r * p.squash, p.r * 0.52, -p.r * p.squash, -p.r * 0.52, 0, -p.r);
     ctx.fill();
-    /* 一条叶脉，别让它看起来像色块 */
-    ctx.strokeStyle = "rgba(247,255,232," + (p.alpha * 0.5).toFixed(3) + ")";
-    ctx.lineWidth = 0.6;
+    ctx.strokeStyle = "rgba(247,255,232," + (p.alpha * 0.55).toFixed(3) + ")";
+    ctx.lineWidth = 0.7;
     ctx.beginPath();
     ctx.moveTo(0, -p.r * 0.72);
     ctx.lineTo(0, p.r * 0.72);
@@ -193,15 +247,15 @@
   function drawFirefly(p) {
     var glow = p.alpha * (0.55 + 0.45 * Math.sin(p.phase));
     ctx.save();
-    var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 7);
+    var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 8);
     g.addColorStop(0, "rgba(" + p.hue + "," + glow.toFixed(3) + ")");
-    g.addColorStop(0.42, "rgba(" + p.hue + "," + (glow * 0.32).toFixed(3) + ")");
+    g.addColorStop(0.4, "rgba(" + p.hue + "," + (glow * 0.34).toFixed(3) + ")");
     g.addColorStop(1, "rgba(" + p.hue + ",0)");
     ctx.fillStyle = g;
     ctx.beginPath();
-    ctx.arc(p.x, p.y, p.r * 7, 0, Math.PI * 2);
+    ctx.arc(p.x, p.y, p.r * 8, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = "rgba(255,255,238," + Math.min(1, glow * 1.1).toFixed(3) + ")";
+    ctx.fillStyle = "rgba(255,255,236," + Math.min(1, glow * 1.15).toFixed(3) + ")";
     ctx.beginPath();
     ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
     ctx.fill();
@@ -216,7 +270,7 @@
     ctx.beginPath();
     ctx.ellipse(0, 0, p.r, p.r * 0.62, 0, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = "rgba(255,250,238," + (p.alpha * 0.55).toFixed(3) + ")";
+    ctx.fillStyle = "rgba(255,250,238," + (p.alpha * 0.5).toFixed(3) + ")";
     ctx.beginPath();
     ctx.ellipse(-p.r * 0.22, -p.r * 0.14, p.r * 0.34, p.r * 0.24, 0, 0, Math.PI * 2);
     ctx.fill();
@@ -227,9 +281,9 @@
     ctx.save();
     if (p.blur > 0.4) {
       ctx.shadowBlur = p.blur * 3;
-      ctx.shadowColor = "rgba(226,238,248," + (p.alpha * 0.75).toFixed(3) + ")";
+      ctx.shadowColor = "rgba(226,238,248," + (p.alpha * 0.8).toFixed(3) + ")";
     }
-    ctx.fillStyle = "rgba(240,248,255," + p.alpha + ")";
+    ctx.fillStyle = "rgba(242,249,255," + p.alpha + ")";
     ctx.beginPath();
     ctx.arc(p.x + Math.sin(p.phase) * p.swing, p.y, p.r, 0, Math.PI * 2);
     ctx.fill();
@@ -237,34 +291,33 @@
   }
 
   function step(p) {
-    var kind = SEASONS[mode].kind;
-    if (kind === "firefly") {
-      p.x += p.vx + Math.sin(p.phase * 0.7) * 0.2;
+    if (p.kind === "firefly") {
+      p.x += p.vx + Math.sin(p.phase * 0.7) * 0.22;
       p.y += p.vy;
       p.phase += p.pulse;
-      if (p.y < -20 || p.x < -30 || p.x > w + 30) return false;
+      if (p.y < -24 || p.x < -30 || p.x > w + 30) return false;
       return true;
     }
     p.y += p.vy;
+    p.x += p.drift;
     p.phase += p.swingSpeed;
-    if (kind === "osmanthus" || kind === "leaf") p.rot += p.rotSpeed;
-    if (p.y > h + 40) return false;
+    if (p.kind === "petal" || p.kind === "leaf" || p.kind === "osmanthus") p.rot += p.rotSpeed;
+    if (p.y > h + 50) return false;
     return true;
   }
 
   function tick() {
-    t += 1;
     ctx.clearRect(0, 0, w, h);
-    var kind = SEASONS[mode].kind;
     for (var i = 0; i < parts.length; i++) {
       var p = parts[i];
       if (!step(p)) {
-        parts[i] = make(kind, false);
+        parts[i] = make(p.kind, false);
         continue;
       }
-      if (kind === "leaf") drawLeaf(p);
-      else if (kind === "firefly") drawFirefly(p);
-      else if (kind === "snow") drawSnow(p);
+      if (p.kind === "petal") drawPetal(p);
+      else if (p.kind === "leaf") drawLeaf(p);
+      else if (p.kind === "firefly") drawFirefly(p);
+      else if (p.kind === "snow") drawSnow(p);
       else drawOsmanthus(p);
     }
     raf = window.requestAnimationFrame(tick);
@@ -296,6 +349,34 @@
     if (ctx) ctx.clearRect(0, 0, w, h);
   }
 
+  /* ---------------- 首屏背景：一季一张图 ---------------- */
+
+  var bgLayers = {};
+
+  function buildSeasonBg() {
+    var hero = document.querySelector(".hero");
+    if (!hero) return;
+    var box = document.createElement("div");
+    box.className = "xn-season-bg";
+    box.setAttribute("aria-hidden", "true");
+    ORDER.forEach(function (id) {
+      var s = document.createElement("span");
+      s.className = "xn-season-bg-layer";
+      s.setAttribute("data-bg", id);
+      s.style.backgroundImage = "url('" + SEASONS[id].bg + "')";
+      box.appendChild(s);
+      bgLayers[id] = s;
+    });
+    hero.insertBefore(box, hero.firstChild);
+    root.classList.add("xn-has-season-bg");
+  }
+
+  function syncBg() {
+    ORDER.forEach(function (id) {
+      if (bgLayers[id]) bgLayers[id].classList.toggle("is-on", id === mode);
+    });
+  }
+
   /* ---------------- 界面 ---------------- */
 
   var seal = null;
@@ -311,10 +392,8 @@
       seal.querySelector(".xn-insignia-poem").textContent = meta.poem;
       seal.setAttribute("aria-label", "当前 " + meta.name + "，" + meta.poem + "。点此换成下一季");
     }
-    if (toggleLabel) {
-      toggleLabel.textContent = meta.scene;
-      toggle.setAttribute("aria-label", "关闭" + meta.scene + "氛围（当前已开启）");
-    }
+    if (toggleLabel) toggleLabel.textContent = meta.scene;
+    if (toggle) toggle.setAttribute("aria-label", "关闭" + meta.scene + "氛围（当前已开启）");
     document.body.setAttribute("data-xn-scene", mode);
   }
 
@@ -335,12 +414,10 @@
       sub.innerHTML = copy.sub;
     }
 
-    if (immediate || reduced) {
+    if (immediate || reduced || lines[0].textContent === copy.l1) {
       apply();
       return;
     }
-
-    if (lines[0].textContent === copy.l1 && lines[1].textContent === copy.l2) return;
 
     title.classList.add("is-swapping");
     sub.classList.add("is-swapping");
@@ -349,32 +426,32 @@
       apply();
       title.classList.remove("is-swapping");
       sub.classList.remove("is-swapping");
-    }, 260);
+    }, 240);
   }
 
   function flashSeason() {
     if (!flash) return;
     flash.classList.remove("is-firing");
-    /* 强制重排，让动画能重播 */
-    void flash.offsetWidth;
+    void flash.offsetWidth; /* 强制重排，让动画能重播 */
     flash.classList.add("is-firing");
   }
 
   function applySeason(id, animate) {
     mode = SEASONS[id] ? id : "autumn";
-    if (animate) {
+    syncBg();
+    if (animate && !reduced) {
       if (canvas) canvas.classList.add("is-fading");
       window.setTimeout(function () {
         if (ctx) ctx.clearRect(0, 0, w, h);
         seed();
         if (canvas) canvas.classList.remove("is-fading");
-      }, 220);
+      }, 200);
     } else {
       seed();
     }
     syncUI();
     swapHero();
-    if (animate) flashSeason();
+    if (animate && !reduced) flashSeason();
   }
 
   function cycleSeason() {
@@ -389,10 +466,9 @@
   }
 
   function build() {
-    /* 先认准当前季节，再播种，否则会先飘一屏桂花再改 */
     mode = currentSeason();
+    root.classList.add("xn-scene-on");
 
-    /* 画布 */
     canvas = document.createElement("canvas");
     canvas.className = "xn-scene-canvas";
     canvas.setAttribute("aria-hidden", "true");
@@ -405,19 +481,19 @@
     }
     resize();
 
-    /* 季节光线层 */
+    buildSeasonBg();
+    syncBg();
+
     var amb = document.createElement("div");
     amb.className = "xn-scene-amb";
     amb.setAttribute("aria-hidden", "true");
     document.body.appendChild(amb);
 
-    /* 换季时的一下光晕 */
     flash = document.createElement("div");
     flash.className = "xn-scene-flash";
     flash.setAttribute("aria-hidden", "true");
     document.body.appendChild(flash);
 
-    /* 季节印章 */
     seal = document.createElement("button");
     seal.type = "button";
     seal.className = "xn-insignia";
@@ -430,7 +506,6 @@
     seal.addEventListener("click", cycleSeason);
     document.body.appendChild(seal);
 
-    /* 氛围开关 */
     toggle = document.createElement("button");
     toggle.type = "button";
     toggle.className = "xn-scene-toggle";
@@ -459,13 +534,20 @@
       if (toggleLabel) toggleLabel.textContent = SEASONS[mode].scene;
     });
 
-    /* 季节切换（来自右上角控件或印章） */
     document.addEventListener("xn:season", function (e) {
       var id = e && e.detail && e.detail.id ? e.detail.id : currentSeason();
       applySeason(id, true);
     });
 
-    resizeTimer = null;
+    /* 就算旧版 season.js 不发事件，只要 html[data-season] 变了也能跟上 */
+    if (window.MutationObserver) {
+      new MutationObserver(function () {
+        var next = currentSeason();
+        if (next !== mode) applySeason(next, true);
+      }).observe(root, { attributes: true, attributeFilter: ["data-season"] });
+    }
+
+    var resizeTimer = null;
     window.addEventListener("resize", function () {
       window.clearTimeout(resizeTimer);
       resizeTimer = window.setTimeout(resize, 200);
@@ -480,14 +562,10 @@
       }
     });
 
-    mode = currentSeason();
     syncUI();
     syncToggle(readPref());
     swapHero(true);
-    document.body.setAttribute("data-xn-scene", mode);
   }
-
-  var resizeTimer = null;
 
   window.XNScene = {
     refresh: function () {

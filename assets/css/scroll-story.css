@@ -1,6 +1,6 @@
 /* =========================================================
-   咸宁 · 滚动叙事（样式层）
-   assets/css/scroll-story.css —— 第 23 波功能 3
+   咸宁 · 滚动叙事（样式层 · 第 24 波重做）
+   assets/css/scroll-story.css
    ---------------------------------------------------------
    右侧章节光点 / 章节序号 / 分层进入 / 章节金线
    删掉本文件与 scroll-story.js 即回到原来的整体淡入。
@@ -95,7 +95,7 @@
 .xn-chap::before {
   content: attr(data-xn-chap);
   position: absolute;
-  top: 44px;
+  top: 26px;
   left: max(20px, 3.4vw);
   font-family: var(--serif);
   font-size: 11px;
@@ -131,27 +131,27 @@
   display: none;
 }
 
-/* ---------- 3. 分层进入 ---------- */
+/* ---------- 3. 分层进入（只做位移，不改变"能不能看见"） ---------- */
 .reveal.rv-up {
-  transform: translateY(46px);
+  transform: translateY(34px);
 }
 
 .reveal.rv-left {
-  transform: translateX(-38px);
+  transform: translateX(-30px);
 }
 
 .reveal.rv-right {
-  transform: translateX(38px);
+  transform: translateX(30px);
 }
 
 .reveal.rv-title {
-  transform: translateY(28px);
-  letter-spacing: 0.1em;
-  transition: opacity 0.9s var(--ease), transform 0.95s var(--ease), letter-spacing 1.15s var(--ease);
+  transform: translateY(20px);
+  letter-spacing: 0.06em;
+  transition: opacity 0.8s var(--ease), transform 0.85s var(--ease), letter-spacing 0.9s var(--ease);
 }
 
 .reveal.rv-title.in-view {
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
 }
 
 /* 进视口后必须把位移收回去：.reveal.rv-* 写在 .reveal.in-view 之后，
@@ -170,7 +170,7 @@
   transition-delay: var(--rv-delay, 0ms);
 }
 
-/* 首屏内容不参与位移，交给入场幕布 */
+/* 首屏内容不参与位移，交给入场动画 */
 .hero .reveal {
   --rv-delay: 0ms;
 }
@@ -185,7 +185,7 @@
 @media (max-width: 620px) {
   .reveal.rv-left,
   .reveal.rv-right {
-    transform: translateY(32px);
+    transform: translateY(24px);
   }
 
   .xn-chap::before {
@@ -218,13 +218,13 @@
   }
 }
 
-/* ---------------- 5. 首屏可读性补丁 ----------------
-   首屏压在照片上，原本的浅灰小字容易被雪景、云海吃掉；
-   这里只提亮 hero-tags（城市名片），不动其他地方的样式。 */
+/* ---------- 5. 首屏可读性 ----------
+   首屏压在照片上，浅灰小字容易被雪景、云海吃掉，
+   只提亮 hero-tags（城市名片），不动其他地方。 */
 .hero-tags li {
-  color: rgba(255, 248, 232, 0.9);
-  border-color: rgba(247, 241, 230, 0.32);
-  background: rgba(12, 21, 18, 0.3);
+  color: rgba(255, 248, 232, 0.92);
+  border-color: rgba(247, 241, 230, 0.34);
+  background: rgba(12, 21, 18, 0.34);
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
 }
 
