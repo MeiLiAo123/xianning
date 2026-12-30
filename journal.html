@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我的游记 · 咸宁 | 桂花香里温泉城</title>
+  <meta name="theme-color" content="#0c1512" />
+  <meta name="description" content="记录咸宁旅行中的山水、心情与照片。游记仅保存在当前浏览器，支持编辑、删除和按景点筛选。" />
+  <script src="assets/js/auth-guard.js"></script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f2d59a'/%3E%3Cstop offset='1' stop-color='%23c8492f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='%230c1512'/%3E%3Ccircle cx='32' cy='32' r='22' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%230c1512'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20270101" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/journal.css?v=20270106" />
+  <link rel="stylesheet" href="assets/css/passport.css?v=20261257" />
+  <link rel="stylesheet" href="assets/css/postcard.css?v=20261256" />
+  <link rel="stylesheet" href="assets/css/assistant.css?v=20270106" />
+  <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="assets/css/refresh.css?v=20261246" />
+  <!-- 功能层：四季色调 / 桂花氛围（删掉这两行即恢复原色调） -->
+  <link rel="stylesheet" href="assets/css/season.css?v=20261231" />
+  <link rel="stylesheet" href="assets/css/petals.css?v=20261231" />
+  <script src="assets/js/season.js?v=20261231"></script>
+  <link rel="stylesheet" href="assets/css/print.css?v=20270111" />
+  <!-- 工具层：主题 / 搜索 / 灯箱 / 收藏抽屉 / 图片渐显（每份都可单独删） -->
+  <link rel="stylesheet" href="assets/css/toolbar.css?v=20270111" />
+  <link rel="stylesheet" href="assets/css/theme-light.css?v=20270111" />
+  <link rel="stylesheet" href="assets/css/search.css?v=20270111" />
+  <link rel="stylesheet" href="assets/css/lightbox.css?v=20270111" />
+  <link rel="stylesheet" href="assets/css/fav-drawer.css?v=20270111" />
+  <link rel="stylesheet" href="assets/css/lazy.css?v=20270111" />
+  <script src="assets/js/theme.js?v=20270111"></script>
+  <!-- 第二批工具层：音效 / 快捷键（每份都可单独删） -->
+  <link rel="stylesheet" href="assets/css/audio-fx.css?v=20270112" />
+  <link rel="stylesheet" href="assets/css/shortcuts.css?v=20270112" />
+  <!-- 第二批：游记草稿自动保存 -->
+  <link rel="stylesheet" href="assets/css/journal-draft.css?v=20270112" />
+  <!-- 排版打磨层：删掉这一行 + assets/css/polish.css 即撤走 -->
+  <link rel="stylesheet" href="assets/css/polish.css?v=20270130" />
+  <!-- 第二批 · 全站照片圆角（删掉这一行即恢复直角） -->
+  <link rel="stylesheet" href="assets/css/round-img.css?v=20270130" />
+  <!-- 第二批 · 阅读进度条（删掉 css/js 两行即撤走） -->
+  <link rel="stylesheet" href="assets/css/read-progress.css?v=20270130" />
+<link rel="stylesheet" href="assets/css/ui-refine.css?v=20270131">
+<link rel="stylesheet" href="assets/css/footprint.css?v=20270131">
+<script src="assets/js/footprint.js?v=20270131" defer></script>
+<link rel="stylesheet" href="assets/css/cmdk.css?v=20270201">
+<link rel="stylesheet" href="assets/css/paper-mode.css?v=20270201">
+<script src="assets/js/paper-mode.js?v=20270201" defer></script>
+<script src="assets/js/cmdk.js?v=20270201" defer></script>
+<link rel="stylesheet" href="assets/css/a11y.css?v=20270201">
+<script src="assets/js/a11y.js?v=20270201" defer></script>
+</head>
+<body class="journal-page">
+<script>
+/* 样式兜底：如果 css 没跟着页面一起加载（常见于直接双击压缩包里的 html），
+   就在顶部挂一条红条说明正确的打开方式，避免看到"裸页面"却不知道为什么。 */
+(function () {
+  try {
+    var bg = getComputedStyle(document.body).backgroundColor;
+    if (!bg || bg === "rgba(0, 0, 0, 0)" || bg === "transparent") {
+      var bar = document.createElement("div");
+      bar.className = "noguard-bar";
+      bar.setAttribute("role", "alert");
+      bar.style.cssText = "position:fixed;left:0;right:0;top:0;z-index:99999;padding:12px 18px;background:#c8492f;color:#fff;font:14px/1.7 'PingFang SC','Microsoft YaHei',system-ui,sans-serif;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.35)";
+      bar.innerHTML = "样式和图片没有加载：这个页面是<span style='color:#fff3c4'>&nbsp;被单独拿出来打开的&nbsp;</span>。" +
+        "请把整个 <b>咸宁网站-多页版</b> 文件夹解压后，双击里面的 <b>index.html</b>（不要双击压缩包里的文件）。";
+      document.body.insertBefore(bar, document.body.firstChild);
+      document.documentElement.style.paddingTop = "48px";
+    }
+  } catch (e) {}
+})();
+</script>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner container">
+      <a class="brand" href="index.html" aria-label="咸宁首页">
+        <span class="brand-mark">咸</span>
+        <span class="brand-text">咸宁<em>XIANNING</em></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="hubei.html">湖北</a>
+        <a href="spots.html">山水胜境</a>
+        <a href="plan.html">行程规划</a>
+        <a href="journal.html" class="active">我的游记</a>
+        <a href="games.html">闲趣</a>
+        <a href="index.html#food">舌尖风味</a>
+        <a href="details.html" data-compact="1">详情</a>
+        <a href="about.html">关于咸宁</a>
+        <a class="nav-auth" href="login.html" id="navAuth">登录</a>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" aria-label="打开导航菜单" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container page-hero-inner">
+      <p class="eyebrow reveal">我的游记 / MY JOURNAL</p>
+      <h1 class="page-title reveal">把咸宁的山水，<em>写成自己的故事</em></h1>
+      <p class="page-sub reveal">
+        记住竹海的风、温泉的雾，也记住那一刻的心情。写下文字，挑几张照片，
+        把旅途中值得重读的细节留在这里。
+      </p>
+      <ul class="page-hero-tags reveal" aria-label="游记功能">
+        <li>最多 20 篇</li>
+        <li>每篇 1–3 张照片</li>
+        <li>仅本地保存</li>
+      </ul>
+      <div class="journal-hero-actions reveal">
+        <a class="btn btn-gold" href="#journalEditor">写一篇游记</a>
+        <a class="btn btn-ghost" href="#passport">看我的集章护照</a>
+        <a class="btn btn-ghost" href="#postcard">做一张明信片</a>
+        <button type="button" class="btn btn-ghost" data-open-ai>让 AI 小咸找灵感</button>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="section journal-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow reveal">旅行手账 / TRAVEL NOTES</p>
+            <h2 class="section-title reveal">此刻所感，<em>来日重读</em></h2>
+          </div>
+          <p class="section-desc reveal">无需照片也能发布。所有内容都不会上传服务器，清除浏览器数据前请自行备份。</p>
+        </div>
+
+        <div class="journal-workspace">
+          <section class="journal-editor" id="journalEditor" aria-labelledby="journalEditorTitle">
+            <div class="journal-panel-head">
+              <div>
+                <p class="journal-panel-kicker">WRITE A MEMORY</p>
+                <h2 id="journalEditorTitle">写下新游记</h2>
+              </div>
+              <span class="journal-form-status" id="journalFormStatus">新游记</span>
+            </div>
+
+            <p class="journal-privacy">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
+              <span><strong>照片与文字仅保存在当前浏览器</strong>，不会上传服务器；换设备或清除浏览器数据后无法恢复。</span>
+            </p>
+
+            <form id="journalForm" class="journal-form">
+              <div class="journal-form-grid">
+                <div class="journal-field journal-field-full">
+                  <label for="journalTitle">游记标题 <span aria-hidden="true">*</span></label>
+                  <input type="text" id="journalTitle" name="title" required autocomplete="off" placeholder="例如：在九宫山等一场云海" />
+                </div>
+
+                <div class="journal-field">
+                  <label for="journalDate">旅行日期</label>
+                  <input type="date" id="journalDate" name="date" required />
+                </div>
+
+                <div class="journal-field">
+                  <label for="journalSpot">关联景点</label>
+                  <select id="journalSpot" name="spotId">
+                    <option value="chibi">赤壁古战场</option>
+                    <option value="jiugongshan">九宫山</option>
+                    <option value="yinshuidong">隐水洞</option>
+                    <option value="lushuihu">陆水湖</option>
+                    <option value="zhuhai">星星竹海</option>
+                    <option value="wenquan">温泉汤池</option>
+                    <option value="city">城市漫步</option>
+                  </select>
+                </div>
+
+                <fieldset class="journal-field journal-field-full journal-mood-field">
+                  <legend>此刻心情</legend>
+                  <div class="journal-moods">
+                    <label><input type="radio" name="mood" value="开心" checked /><span>开心</span></label>
+                    <label><input type="radio" name="mood" value="放松" /><span>放松</span></label>
+                    <label><input type="radio" name="mood" value="惊艳" /><span>惊艳</span></label>
+                    <label><input type="radio" name="mood" value="治愈" /><span>治愈</span></label>
+                    <label><input type="radio" name="mood" value="充实" /><span>充实</span></label>
+                  </div>
+                </fieldset>
+
+                <div class="journal-field journal-field-full">
+                  <div class="journal-label-row">
+                    <label for="journalText">正文 <span aria-hidden="true">*</span></label>
+                    <span class="journal-char-count" id="journalCharCount">0 / 1000</span>
+                  </div>
+                  <textarea id="journalText" name="text" rows="8" required maxlength="1000" placeholder="今天去了哪里？哪一瞬间最想记住？"></textarea>
+                </div>
+
+                <div class="journal-field journal-field-full">
+                  <label for="journalPhotos">旅行照片 <small>可选，最多 3 张</small></label>
+                  <input type="file" id="journalPhotos" name="photos" accept="image/*" multiple />
+                  <p class="journal-field-help">单张原图超过 8MB 会提示并跳过；选入后压缩为 JPEG，最长边 1200px。</p>
+                  <div class="journal-photo-preview" id="journalPhotoPreview" aria-live="polite"></div>
+                </div>
+              </div>
+
+              <div class="journal-form-actions">
+                <button type="submit" class="btn btn-gold" id="journalSubmit">发布游记</button>
+                <button type="button" class="btn btn-ghost" id="journalCancel">取消 / 清空</button>
+              </div>
+              <p class="journal-form-note">最多保存 20 篇；达到上限后请先删除旧游记。编辑时保留原照片，也可移除或替换。</p>
+            </form>
+          </section>
+
+          <section class="journal-list-panel" aria-labelledby="journalListTitle">
+            <div class="journal-list-head">
+              <div>
+                <p class="journal-panel-kicker">SAVED MEMORIES</p>
+                <h2 id="journalListTitle">我的旅行手账</h2>
+                <p class="journal-count" id="journalCount">共 0 篇 / 最多 20 篇</p>
+              </div>
+              <label class="journal-filter" for="journalFilter">
+                <span>按景点筛选</span>
+                <select id="journalFilter">
+                  <option value="all">全部景点</option>
+                  <option value="chibi">赤壁古战场</option>
+                  <option value="jiugongshan">九宫山</option>
+                  <option value="yinshuidong">隐水洞</option>
+                  <option value="lushuihu">陆水湖</option>
+                  <option value="zhuhai">星星竹海</option>
+                  <option value="wenquan">温泉汤池</option>
+                  <option value="city">城市漫步</option>
+                </select>
+              </label>
+            </div>
+            <div class="journal-list" id="journalList" aria-live="polite"></div>
+          </section>
+        </div>
+
+        <aside class="journal-ai reveal">
+          <div>
+            <p class="journal-panel-kicker">NEED A LITTLE INSPIRATION?</p>
+            <h2>不知道从哪里写起？</h2>
+            <p>先问问 AI 小咸哪处风景适合现在的你，再带着问题出发。</p>
+          </div>
+          <button type="button" class="btn btn-gold" data-open-ai>问问 AI 小咸</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= 打卡护照（从 games.html 搬过来） ================= -->
+    <section class="section journal-passport" id="passport">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow reveal">打卡护照 / SIX STAMPS</p>
+            <h2 class="section-title reveal">一路走过去，<em>把章盖满</em></h2>
+          </div>
+          <p class="section-desc reveal">打开任意一处景点的详情页，就会自动在这里盖一枚章。六枚集齐，解锁一张「桂乡行者」证书。</p>
+        </div>
+
+        <div class="passport reveal" id="passportCard" aria-live="polite">
+          <div class="passport-head">
+            <div>
+              <h3>咸宁打卡护照</h3>
+              <p>足迹只存在你自己的浏览器里，不上传任何服务器。</p>
+            </div>
+            <p class="passport-count"><b id="passportCount">0</b>/ 6 枚</p>
+          </div>
+
+          <div class="stamp-grid" id="stampGrid"></div>
+
+          <div class="passport-foot">
+            <a class="g-btn g-btn-solid" href="spots.html" style="display:inline-flex;align-items:center;text-decoration:none">去收章</a>
+            <button type="button" class="g-btn g-btn-ghost" id="passportReset">清空足迹</button>
+            <span class="passport-hint" id="passportHint">还差 6 枚。点「去收章」，挨个打开六个景点。</span>
+          </div>
+
+          <div class="cert" id="passportCert" hidden>
+            <p class="cert-kicker">XIANNING · SIX STAMPS</p>
+            <h4>桂乡行者</h4>
+            <p>六处山水集齐。你走过的这条线，从长江边的赤壁，一直连到九宫山的云里。</p>
+            <div class="cert-meta">
+              <span>签发 · 咸宁 · 桂花香里温泉城</span>
+              <span id="certDate">日期</span>
+            </div>
+            <div class="cert-seal">咸宁<br />留念</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 明信片工坊（原独立页 custom.html，现并入本页） ================= -->
+    <section class="section journal-postcard" id="postcard">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow reveal">明信片工坊 / POSTCARD STUDIO</p>
+            <h2 class="section-title reveal">写完了，<em>把咸宁寄出去</em></h2>
+          </div>
+          <p class="section-desc reveal">游记留在自己这里，明信片寄给别人。挑一张山水的底子，写一句想说的话，盖上「咸宁」的邮戳，一键下载 PNG。</p>
+        </div>
+
+        <section class="pc-studio">
+          <div class="pc-preview">
+            <div class="pc-canvas-wrap">
+              <canvas id="pcCanvas" class="pc-canvas" width="1080" height="1440" role="img" aria-label="明信片预览"></canvas>
+            </div>
+            <div class="pc-preview-note">
+              <span id="pcState">竖版 1080 × 1440 · PNG</span>
+              <span>所有合成都在浏览器本地完成，不上传任何照片</span>
+            </div>
+          </div>
+
+          <form class="pc-panel" id="pcForm" autocomplete="off">
+            <div class="pc-field">
+              <label class="pc-label" for="pcText">题字 <span id="pcCount">0 / 40</span></label>
+              <textarea class="pc-textarea" id="pcText" maxlength="40" placeholder="例如：山在雾里，人在路上。"></textarea>
+            </div>
+
+            <div class="pc-field">
+              <label class="pc-label" for="pcSign">落款</label>
+              <input class="pc-input" id="pcSign" type="text" maxlength="12" placeholder="例如：小桂 / 咸宁 · 2026" />
+            </div>
+
+            <div class="pc-field">
+              <span class="pc-label">底图</span>
+              <div class="pc-pics" id="pcPics" role="group" aria-label="选择明信片底图"></div>
+            </div>
+
+            <div class="pc-field">
+              <span class="pc-label">字色</span>
+              <div class="pc-row">
+                <div class="pc-colors" id="pcColors" role="group" aria-label="选择字色"></div>
+                <div class="pc-sizes" id="pcSizes" role="group" aria-label="选择字号">
+                  <button type="button" class="pc-size" data-size="s">小</button>
+                  <button type="button" class="pc-size is-on" data-size="m">中</button>
+                  <button type="button" class="pc-size" data-size="l">大</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="pc-field">
+              <label class="pc-switch">
+                <input type="checkbox" id="pcStamp" checked />
+                盖上「咸宁」邮戳
+              </label>
+            </div>
+
+            <div class="pc-actions">
+              <button type="button" class="btn btn-gold" id="pcDownload">下载 PNG</button>
+              <button type="button" class="btn" id="pcRandom">换一句</button>
+            </div>
+            <p class="pc-hint" id="pcHint">草稿会自动记在这台设备上，下次打开还在。</p>
+          </form>
+        </section>
+
+        <div class="pc-notes">
+          <article class="pc-note">
+            <h3>三步就好</h3>
+            <p>先选底图，再写题字和落款，最后点「下载 PNG」。手机上也能用，图是按 1080 × 1440 的竖版比例输出的。</p>
+          </article>
+          <article class="pc-note">
+            <h3>这一块在演示什么</h3>
+            <p>Canvas 2D 绘图与文字自动换行、图片按比例裁切铺满（cover）、高分屏适配、toDataURL / toBlob 导出、localStorage 草稿保存——都是前端课上讲过的原生 API，没有依赖任何框架。</p>
+          </article>
+          <article class="pc-note">
+            <h3>关于底图</h3>
+            <p>除美食与少数实拍外，站内风景图为按「暗青 + 暖金、晨雾暮色」统一生成的咸宁意象图，作者栏已注明，不作真实照片使用。</p>
+          </article>
+        </div>
+
+        <p class="journal-postcard-back"><a href="#journalEditor">← 回到上面写游记</a></p>
+      </div>
+    </section>
+  <section class="section fp" id="footprint" aria-labelledby="fpTitle">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow">我的足迹 / MY FOOTPRINT</p>
+        <h2 class="section-title" id="fpTitle">这台电脑上，你走过<em>多少咸宁</em></h2>
+      </div>
+      <p class="fp-note">正在读取本地记录…</p>
+    </div>
+  </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">咸</span>
+          <span class="brand-text">咸宁<em>XIANNING</em></span>
+        </a>
+        <p>桂花香里温泉城<br />一座被山水温柔包裹的城市</p>
+        <ul class="footer-chips" aria-label="城市名片">
+          <li>桂花之乡</li>
+          <li>温泉之城</li>
+          <li>楠竹之乡</li>
+          <li>赤壁故里</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>探索</h4>
+        <a href="hubei.html">湖北概览</a>
+        <a href="details.html">详情总览</a>
+        <a href="index.html#about">城市印象</a>
+        <a href="spots.html">山水胜境</a>
+        <a href="detail.html">九宫山详情</a>
+        <a href="plan.html">行程规划</a>
+        <a href="journal.html">我的游记</a>
+        <a href="index.html#film">城市影像</a>
+        <a href="index.html#food">舌尖风味</a>
+        <a href="about.html">关于咸宁</a>
+        <a href="history.html">咸宁大事记</a>
+        <a href="sitemap.html">站点地图</a>
+        <a href="journal.html#postcard">明信片工坊</a>
+      </div>
+      <div class="footer-col">
+        <h4>出行与说明</h4>
+        <span>高铁：咸宁北站 / 赤壁北站</span>
+        <span>机场：武汉天河机场</span>
+        <span>最佳季节：春 · 秋</span>
+        <span>HTML 结课作业 · 家乡主题网页设计</span>
+        <a href="login.html" id="footerAuth">登录 / 注册</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 咸宁 · 桂花香里温泉城</p>
+      <p>用代码，写给家乡的一封情书</p>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5" /><path d="m5 12 7-7 7 7" /></svg>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/spots-data.js?v=20270105"></script>
+  <script src="assets/js/xn-store.js?v=20270105"></script>
+  <script src="assets/js/journal.js?v=20270106"></script>
+  <script src="assets/js/passport.js?v=20261257"></script>
+  <script src="assets/js/postcard.js?v=20261256"></script>
+  <script src="assets/js/journal-export.js?v=20270111"></script>
+  <script src="assets/js/share-card.js?v=20270111"></script>
+  <script src="assets/js/main.js?v=20270101"></script>
+  <script src="assets/js/assistant.js?v=20270106"></script>
+  <script src="assets/js/petals.js?v=20261231"></script>
+  <script src="assets/js/lazy.js?v=20270111"></script>
+  <script src="assets/js/search.js?v=20270111"></script>
+  <script src="assets/js/lightbox.js?v=20270111"></script>
+  <script src="assets/js/fav-drawer.js?v=20270111"></script>
+  <script src="assets/js/audio-fx.js?v=20270112"></script>
+  <script src="assets/js/shortcuts.js?v=20270112"></script>
+  <script src="assets/js/journal-draft.js?v=20270112"></script>
+  <script src="assets/js/read-progress.js?v=20270130"></script>
+</body>
+</html>

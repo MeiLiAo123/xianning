@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>行程规划 · 咸宁 | 桂花香里温泉城</title>
+  <meta name="theme-color" content="#0c1512" />
+  <meta name="description" content="按天数、偏好与到达站点，生成一条可以保存和打印的咸宁行程，附景点之间的自驾车程。" />
+  <script src="assets/js/auth-guard.js"></script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f2d59a'/%3E%3Cstop offset='1' stop-color='%23c8492f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='%230c1512'/%3E%3Ccircle cx='32' cy='32' r='22' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%230c1512'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20270101" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/tools.css?v=20270105" />
+  <link rel="stylesheet" href="assets/css/plan.css?v=20270106" />
+  <link rel="stylesheet" href="assets/css/insights.css?v=20261233" />
+  <link rel="stylesheet" href="assets/css/assistant.css?v=20270106" />
+  <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="assets/css/refresh.css?v=20261246" />
+  <!-- 功能层：四季色调 / 桂花氛围（删掉这两行即恢复原色调） -->
+  <link rel="stylesheet" href="assets/css/season.css?v=20261231" />
+  <link rel="stylesheet" href="assets/css/petals.css?v=20261231" />
+  <link rel="stylesheet" href="assets/css/route-map.css?v=20261231" />
+  <script src="assets/js/season.js?v=20261231"></script>
+  <link rel="stylesheet" href="assets/css/transport.css?v=20270111" />
+  <!-- 工具层：主题 / 搜索 / 灯箱 / 收藏抽屉 / 图片渐显（每份都可单独删） -->
+  <link rel="stylesheet" href="assets/css/toolbar.css?v=20270111" />
+  <link rel="stylesheet" href="assets/css/theme-light.css?v=20270111" />
+  <link rel="stylesheet" href="assets/css/search.css?v=20270111" />
+  <link rel="stylesheet" href="assets/css/lightbox.css?v=20270111" />
+  <link rel="stylesheet" href="assets/css/fav-drawer.css?v=20270111" />
+  <link rel="stylesheet" href="assets/css/lazy.css?v=20270111" />
+  <script src="assets/js/theme.js?v=20270111"></script>
+  <!-- 第二批工具层：音效 / 快捷键（每份都可单独删） -->
+  <link rel="stylesheet" href="assets/css/audio-fx.css?v=20270112" />
+  <link rel="stylesheet" href="assets/css/shortcuts.css?v=20270112" />
+  <!-- 第二批：车程热力矩阵 / 行程体检（各自独立，可单删） -->
+  <link rel="stylesheet" href="assets/css/heatmap.css?v=20270112" />
+  <link rel="stylesheet" href="assets/css/trip-insight.css?v=20270112" />
+  <!-- 排版打磨层：删掉这一行 + assets/css/polish.css 即撤走 -->
+  <link rel="stylesheet" href="assets/css/polish.css?v=20270130" />
+  <!-- 第二批 · 全站照片圆角（删掉这一行即恢复直角） -->
+  <link rel="stylesheet" href="assets/css/round-img.css?v=20270130" />
+  <!-- 第二批 · 阅读进度条（删掉 css/js 两行即撤走） -->
+  <link rel="stylesheet" href="assets/css/read-progress.css?v=20270130" />
+  <!-- 第二批 · 行程分享链接（删掉 css/js 即撤走） -->
+  <link rel="stylesheet" href="assets/css/trip-share.css?v=20270130" />
+<link rel="stylesheet" href="assets/css/ui-refine.css?v=20270131">
+<link rel="stylesheet" href="assets/css/cmdk.css?v=20270201">
+<link rel="stylesheet" href="assets/css/paper-mode.css?v=20270201">
+<script src="assets/js/paper-mode.js?v=20270201" defer></script>
+<script src="assets/js/cmdk.js?v=20270201" defer></script>
+<link rel="stylesheet" href="assets/css/poster.css?v=20270201">
+<script src="assets/js/poster.js?v=20270201" defer></script>
+<link rel="stylesheet" href="assets/css/a11y.css?v=20270201">
+<script src="assets/js/a11y.js?v=20270201" defer></script>
+</head>
+<body class="plan-page">
+<script>
+/* 样式兜底：如果 css 没跟着页面一起加载（常见于直接双击压缩包里的 html），
+   就在顶部挂一条红条说明正确的打开方式，避免看到"裸页面"却不知道为什么。 */
+(function () {
+  try {
+    var bg = getComputedStyle(document.body).backgroundColor;
+    if (!bg || bg === "rgba(0, 0, 0, 0)" || bg === "transparent") {
+      var bar = document.createElement("div");
+      bar.className = "noguard-bar";
+      bar.setAttribute("role", "alert");
+      bar.style.cssText = "position:fixed;left:0;right:0;top:0;z-index:99999;padding:12px 18px;background:#c8492f;color:#fff;font:14px/1.7 'PingFang SC','Microsoft YaHei',system-ui,sans-serif;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.35)";
+      bar.innerHTML = "样式和图片没有加载：这个页面是<span style='color:#fff3c4'>&nbsp;被单独拿出来打开的&nbsp;</span>。" +
+        "请把整个 <b>咸宁网站-多页版</b> 文件夹解压后，双击里面的 <b>index.html</b>（不要双击压缩包里的文件）。";
+      document.body.insertBefore(bar, document.body.firstChild);
+      document.documentElement.style.paddingTop = "48px";
+    }
+  } catch (e) {}
+})();
+</script>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner container">
+      <a class="brand" href="index.html" aria-label="咸宁首页">
+        <span class="brand-mark">咸</span>
+        <span class="brand-text">咸宁<em>XIANNING</em></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="hubei.html">湖北</a>
+        <a href="spots.html">山水胜境</a>
+        <a href="plan.html" class="active">行程规划</a>
+        <a href="journal.html">我的游记</a>
+        <a href="games.html">闲趣</a>
+        <a href="index.html#food">舌尖风味</a>
+        <a href="details.html" data-compact="1">详情</a>
+        <a href="about.html">关于咸宁</a>
+        <a class="nav-auth" href="login.html" id="navAuth">登录</a>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" aria-label="打开导航菜单" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container page-hero-inner">
+      <p class="eyebrow reveal">行程规划 / MY ITINERARY</p>
+      <h1 class="page-title reveal">把你的咸宁，<em>排成一条线</em></h1>
+      <p class="page-sub reveal">
+        咸宁的景点比较分散，赤壁、通山、咸安各成一片。选好天数、偏好和到达站点，
+        这里会给出不赶路的走法，并算好每段车程，最后可以保存、打印带走。
+      </p>
+      <ul class="page-hero-tags reveal" aria-label="规划维度">
+        <li>1–3 日</li>
+        <li>7 种偏好</li>
+        <li>车程估算</li>
+        <li>可保存打印</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= 怎么来：交通攻略 ================= -->
+  <section class="section" id="transport">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow reveal">怎么来 / GETTING HERE</p>
+          <h2 class="section-title reveal">从武汉出发，<em>三种走法</em></h2>
+        </div>
+        <p class="section-desc reveal">咸宁离武汉很近，高铁半小时就到；开车走京港澳也顺；预算紧可以坐大巴。下表按「武汉市区 → 咸宁市区」估算，价格与班次以当天为准。</p>
+      </div>
+
+      <div class="tp-table-wrap reveal">
+        <table class="tp-table">
+          <caption>武汉 → 咸宁 交通对比（单程 / 单人）</caption>
+          <thead>
+            <tr>
+              <th scope="col">方式</th>
+              <th scope="col">用时</th>
+              <th scope="col">花费</th>
+              <th scope="col">到哪儿下车</th>
+              <th scope="col">适合谁</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">高铁</th>
+              <td data-k="用时" class="tp-time">约 30–50 分钟</td>
+              <td data-k="花费" class="tp-price">二等座 40–60 元</td>
+              <td data-k="下车">咸宁北站（离市区约 8 公里，打车 15 分钟）</td>
+              <td data-k="适合">当天往返、只玩一两处</td>
+            </tr>
+            <tr>
+              <th scope="row">城际 / 动车</th>
+              <td data-k="用时" class="tp-time">约 50–70 分钟</td>
+              <td data-k="花费" class="tp-price">30–50 元</td>
+              <td data-k="下车">咸宁站（就在市区，出站能直接坐公交）</td>
+              <td data-k="适合">住市区、慢慢逛</td>
+            </tr>
+            <tr>
+              <th scope="row">自驾</th>
+              <td data-k="用时" class="tp-time">约 1.5 小时</td>
+              <td data-k="花费" class="tp-price">油费 + 过路费 约 90–120 元</td>
+              <td data-k="下车">京港澳高速 / 武深高速，咸宁北或咸宁南下</td>
+              <td data-k="适合">两三天、要跑赤壁与通山</td>
+            </tr>
+            <tr>
+              <th scope="row">长途大巴</th>
+              <td data-k="用时" class="tp-time">约 2 小时</td>
+              <td data-k="花费" class="tp-price">约 40 元</td>
+              <td data-k="下车">傅家坡 / 宏基客运站发车，到咸宁温泉客运站</td>
+              <td data-k="适合">预算优先、不赶时间</td>
+            </tr>
+            <tr>
+              <th scope="row">飞机转乘</th>
+              <td data-k="用时" class="tp-time">约 2.5 小时起</td>
+              <td data-k="花费" class="tp-price">看机票</td>
+              <td data-k="下车">武汉天河机场 → 汉口站转高铁到咸宁北</td>
+              <td data-k="适合">外省直飞过来</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tp-note reveal">园区之间车程差别大：咸宁市区到赤壁约 50 分钟，到通山九宫山约 1.5 小时，到隐水洞约 1 小时。站内「车程表」有逐段估算，实际以导航为准。</p>
+    </div>
+  </section>
+
+    <!-- ================= 什么时候来 ================= -->
+  <section class="section" id="when">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow reveal">什么时候来 / WHEN TO COME</p>
+          <h2 class="section-title reveal">十二个月，<em>挑一个月来</em></h2>
+        </div>
+        <p class="section-desc reveal">桂花、云海、温泉、竹海各有自己的时段。点月份看当月一句提示，再往下排行程。</p>
+      </div>
+      <div class="cal reveal" id="seasonCalendar"></div>
+    </div>
+  </section>
+
+  <!-- ================= 规划器 ================= -->
+  <section class="section plan-section">
+    <div class="container">
+      <div class="plan-panel reveal">
+        <div class="plan-field">
+          <p class="plan-label">玩几天</p>
+          <div class="plan-seg" id="planDays" role="group" aria-label="游玩天数">
+            <button type="button" class="is-active" data-days="1">1 天</button>
+            <button type="button" data-days="2">2 天</button>
+            <button type="button" data-days="3">3 天</button>
+          </div>
+        </div>
+
+        <div class="plan-field">
+          <p class="plan-label">想玩什么</p>
+          <div class="plan-chips" id="planPrefs" role="group" aria-label="行程偏好"></div>
+        </div>
+
+        <div class="plan-field plan-field-inline">
+          <p class="plan-label">怎么到咸宁</p>
+          <label class="plan-select">
+            <select id="planHub" aria-label="到达站点"></select>
+          </label>
+        </div>
+
+        <div class="plan-actions">
+          <button type="button" class="btn btn-gold" id="planBuild">生成行程</button>
+          <button type="button" class="btn btn-ghost" id="planShuffle">换一条走法</button>
+          <button type="button" class="btn btn-ghost" id="planPrint">打印 / 存为 PDF</button>
+        </div>
+        <p class="plan-tip">生成后可以保存到本机，下次打开还在；车程为自驾估算，实际以导航为准。</p>
+      </div>
+
+      <div id="planResult" class="plan-result" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ================= 天气与预算 ================= -->
+  <section class="section plan-utilities" id="utilities">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow reveal">出行助手 / TRAVEL TOOLS</p>
+          <h2 class="section-title reveal">天气和预算，<em>提前有数</em></h2>
+        </div>
+        <p class="section-desc reveal">天气来自 Open-Meteo 实时数据；预算随当前行程中的景点数量自动变化。</p>
+      </div>
+
+      <div class="utility-grid">
+        <article class="weather-card reveal" id="weatherCard">
+          <div class="utility-card-head">
+            <div><span>XIANNING WEATHER</span><h3>咸宁实时天气</h3></div>
+            <button type="button" id="weatherRefresh" aria-label="刷新天气">刷新</button>
+          </div>
+          <div id="weatherBody" class="weather-body">
+            <p class="utility-loading">正在获取天气…</p>
+          </div>
+        </article>
+
+        <article class="budget-card reveal" id="budgetCard">
+          <div class="utility-card-head">
+            <div><span>TRIP BUDGET</span><h3>旅行预算估算</h3></div>
+            <strong id="budgetTotal">¥0</strong>
+          </div>
+          <form id="budgetForm" class="budget-form">
+            <label>人数<input id="budgetPeople" type="number" min="1" max="20" value="2" /></label>
+            <label>天数<input id="budgetDays" type="number" min="1" max="3" value="2" /></label>
+            <label>住宿
+              <select id="budgetHotel">
+                <option value="120">经济型 · 120 元/间夜</option>
+                <option value="260" selected>舒适型 · 260 元/间夜</option>
+                <option value="480">度假型 · 480 元/间夜</option>
+              </select>
+            </label>
+            <label>市内交通
+              <select id="budgetTransport">
+                <option value="self">自驾 · 180 元/车/天</option>
+                <option value="train">高铁往返 + 市内包车</option>
+                <option value="public">公共交通 · 40 元/人/天</option>
+              </select>
+            </label>
+            <label>餐饮标准
+              <select id="budgetMeals">
+                <option value="60">尝本地小吃 · 60 元/人/天</option>
+                <option value="100" selected>正常下馆子 · 100 元/人/天</option>
+                <option value="160">特色菜为主 · 160 元/人/天</option>
+              </select>
+            </label>
+          </form>
+          <div id="budgetResult" class="budget-result" aria-live="polite"></div>
+          <p class="budget-note">按两人一间房估算；门票为参考价，高铁按武汉往返估算，实际以当日公示和购票页为准。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 车程表 ================= -->
+  <section class="section plan-distance">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow reveal">车程参考 / DRIVE TIME</p>
+          <h2 class="section-title reveal">景点之间，<em>到底多远</em></h2>
+        </div>
+        <p class="section-desc reveal">自驾估算时间，单位分钟。赤壁与通山一西一东，别把两地排在同一个半天里。</p>
+      </div>
+
+      <div class="distance-wrap reveal">
+        <table class="distance-table" id="distanceTable">
+          <caption>咸宁六处景点自驾车程（分钟）</caption>
+        </table>
+      </div>
+
+      <div class="hub-grid" id="hubGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= 已保存 ================= -->
+  <section class="section plan-saved">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow reveal">我的行程 / SAVED</p>
+          <h2 class="section-title reveal">存在这台设备上的<em>行程单</em></h2>
+        </div>
+        <p class="section-desc reveal">最多保存 8 条，点开可以继续查看或打印。</p>
+      </div>
+      <div id="savedTrips" class="saved-list"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">咸</span>
+          <span class="brand-text">咸宁<em>XIANNING</em></span>
+        </a>
+        <p>桂花香里温泉城<br />一座被山水温柔包裹的城市</p>
+        <ul class="footer-chips" aria-label="城市名片">
+          <li>桂花之乡</li>
+          <li>温泉之城</li>
+          <li>楠竹之乡</li>
+          <li>赤壁故里</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>探索</h4>
+        <a href="hubei.html">湖北概览</a>
+        <a href="details.html">详情总览</a>
+        <a href="index.html#about">城市印象</a>
+        <a href="spots.html">山水胜境</a>
+        <a href="detail.html">九宫山详情</a>
+        <a href="plan.html">行程规划</a>
+        <a href="journal.html">我的游记</a>
+        <a href="index.html#film">城市影像</a>
+        <a href="index.html#food">舌尖风味</a>
+        <a href="about.html">关于咸宁</a>
+        <a href="history.html">咸宁大事记</a>
+        <a href="sitemap.html">站点地图</a>
+        <a href="journal.html#postcard">明信片工坊</a>
+      </div>
+      <div class="footer-col">
+        <h4>出行与说明</h4>
+        <span>高铁：咸宁北站 / 赤壁北站</span>
+        <span>机场：武汉天河机场</span>
+        <span>最佳季节：春 · 秋</span>
+        <span>HTML 结课作业 · 家乡主题网页设计</span>
+        <a href="login.html" id="footerAuth">登录 / 注册</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 咸宁 · 桂花香里温泉城</p>
+      <p>用代码，写给家乡的一封情书</p>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5" /><path d="m5 12 7-7 7 7" /></svg>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/spots-data.js?v=20270105"></script>
+  <script src="assets/js/trip-data.js?v=20270105"></script>
+  <script src="assets/js/foods-data.js?v=20270105"></script>
+  <script src="assets/js/xn-store.js?v=20270105"></script>
+  <script src="assets/js/plan-ics.js?v=20270111"></script>
+  <script src="assets/js/plan.js?v=20270106"></script>
+  <script src="assets/js/main.js?v=20270101"></script>
+  <script src="assets/js/assistant.js?v=20270106"></script>
+  <script src="assets/js/petals.js?v=20261231"></script>
+  <script src="assets/js/route-map.js?v=20261231"></script>
+  <script src="assets/js/season-calendar.js?v=20261233"></script>
+  <script src="assets/js/lazy.js?v=20270111"></script>
+  <script src="assets/js/search.js?v=20270111"></script>
+  <script src="assets/js/lightbox.js?v=20270111"></script>
+  <script src="assets/js/fav-drawer.js?v=20270111"></script>
+  <script src="assets/js/audio-fx.js?v=20270112"></script>
+  <script src="assets/js/shortcuts.js?v=20270112"></script>
+  <script src="assets/js/heatmap.js?v=20270112"></script>
+  <script src="assets/js/trip-insight.js?v=20270112"></script>
+  <script src="assets/js/read-progress.js?v=20270130"></script>
+  <script src="assets/js/trip-share.js?v=20270130"></script>
+</body>
+</html>

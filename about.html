@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>关于咸宁 · 咸宁 | 桂花香里温泉城</title>
+  <meta name="theme-color" content="#0c1512" />
+  <meta name="description" content="关于咸宁：湖北南大门，桂花之乡、温泉之城、赤壁故里。城市故事、历史脉络、四季风景与舌尖风味。" />
+  <script src="assets/js/auth-guard.js"></script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f2d59a'/%3E%3Cstop offset='1' stop-color='%23c8492f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='%230c1512'/%3E%3Ccircle cx='32' cy='32' r='22' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%230c1512'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20270101" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/assistant.css?v=20270106" />
+  <link rel="stylesheet" href="assets/css/insights.css?v=20261233" />
+  <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="assets/css/refresh.css?v=20261246" />
+  <!-- 功能层：四季色调 / 桂花氛围（删掉这两行即恢复原色调） -->
+  <link rel="stylesheet" href="assets/css/season.css?v=20261231" />
+  <link rel="stylesheet" href="assets/css/petals.css?v=20261231" />
+  <script src="assets/js/season.js?v=20261231"></script>
+  <link rel="stylesheet" href="assets/css/year-timeline.css?v=20270111" />
+  <link rel="stylesheet" href="assets/css/dialect.css?v=20270111" />
+  <!-- 工具层：主题 / 搜索 / 灯箱 / 收藏抽屉 / 图片渐显（每份都可单独删） -->
+  <link rel="stylesheet" href="assets/css/toolbar.css?v=20270111" />
+  <link rel="stylesheet" href="assets/css/theme-light.css?v=20270111" />
+  <link rel="stylesheet" href="assets/css/search.css?v=20270111" />
+  <link rel="stylesheet" href="assets/css/lightbox.css?v=20270111" />
+  <link rel="stylesheet" href="assets/css/fav-drawer.css?v=20270111" />
+  <link rel="stylesheet" href="assets/css/lazy.css?v=20270111" />
+  <script src="assets/js/theme.js?v=20270111"></script>
+
+  <!-- 第二批工具层：音效 / 快捷键（每份都可单独删） -->
+  <link rel="stylesheet" href="assets/css/audio-fx.css?v=20270112" />
+  <link rel="stylesheet" href="assets/css/shortcuts.css?v=20270112" />
+  <!-- 第二批：茶道动画 / 冷知识抽卡 / 方言听力小测（各自独立） -->
+  <link rel="stylesheet" href="assets/css/tearoad-route.css?v=20270112" />
+  <link rel="stylesheet" href="assets/css/facts.css?v=20270112" />
+  <link rel="stylesheet" href="assets/css/dialect-quiz.css?v=20270112" />
+  <!-- 排版打磨层：删掉这一行 + assets/css/polish.css 即撤走 -->
+  <link rel="stylesheet" href="assets/css/polish.css?v=20270130" />
+  <!-- 第二批 · 全站照片圆角（删掉这一行即恢复直角） -->
+  <link rel="stylesheet" href="assets/css/round-img.css?v=20270130" />
+  <!-- 第二批 · 阅读进度条（删掉 css/js 两行即撤走） -->
+  <link rel="stylesheet" href="assets/css/read-progress.css?v=20270130" />
+<link rel="stylesheet" href="assets/css/ui-refine.css?v=20270131">
+<link rel="stylesheet" href="assets/css/cmdk.css?v=20270201">
+<link rel="stylesheet" href="assets/css/paper-mode.css?v=20270201">
+<script src="assets/js/paper-mode.js?v=20270201" defer></script>
+<script src="assets/js/cmdk.js?v=20270201" defer></script>
+<link rel="stylesheet" href="assets/css/voice-guide.css?v=20270201">
+<script src="assets/js/voice-guide.js?v=20270201" defer></script>
+<link rel="stylesheet" href="assets/css/a11y.css?v=20270201">
+<script src="assets/js/a11y.js?v=20270201" defer></script>
+</head>
+<body class="about-page">
+<script>
+/* 样式兜底：如果 css 没跟着页面一起加载（常见于直接双击压缩包里的 html），
+   就在顶部挂一条红条说明正确的打开方式，避免看到"裸页面"却不知道为什么。 */
+(function () {
+  try {
+    var bg = getComputedStyle(document.body).backgroundColor;
+    if (!bg || bg === "rgba(0, 0, 0, 0)" || bg === "transparent") {
+      var bar = document.createElement("div");
+      bar.className = "noguard-bar";
+      bar.setAttribute("role", "alert");
+      bar.style.cssText = "position:fixed;left:0;right:0;top:0;z-index:99999;padding:12px 18px;background:#c8492f;color:#fff;font:14px/1.7 'PingFang SC','Microsoft YaHei',system-ui,sans-serif;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.35)";
+      bar.innerHTML = "样式和图片没有加载：这个页面是<span style='color:#fff3c4'>&nbsp;被单独拿出来打开的&nbsp;</span>。" +
+        "请把整个 <b>咸宁网站-多页版</b> 文件夹解压后，双击里面的 <b>index.html</b>（不要双击压缩包里的文件）。";
+      document.body.insertBefore(bar, document.body.firstChild);
+      document.documentElement.style.paddingTop = "48px";
+    }
+  } catch (e) {}
+})();
+</script>
+
+  <!-- ================= 导航 ================= -->
+  <header class="nav" id="nav">
+    <div class="nav-inner container">
+      <a class="brand" href="index.html" aria-label="咸宁首页">
+        <span class="brand-mark">咸</span>
+        <span class="brand-text">咸宁<em>XIANNING</em></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="hubei.html">湖北</a>
+        <a href="spots.html">山水胜境</a>
+        <a href="plan.html">行程规划</a>
+        <a href="journal.html">我的游记</a>
+        <a href="games.html">闲趣</a>
+        <a href="index.html#food">舌尖风味</a>
+        <a href="details.html" data-compact="1">详情</a>
+        <a href="about.html" class="active">关于咸宁</a>
+        <a class="nav-auth" href="login.html" id="navAuth">登录</a>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" aria-label="打开导航菜单" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= 页面头部 ================= -->
+  <section class="page-hero">
+    <div class="container page-hero-inner">
+      <p class="eyebrow reveal">关于咸宁 / ABOUT XIANNING</p>
+      <h1 class="page-title reveal">把山水与桂香，<em>写进日常</em></h1>
+      <p class="page-sub reveal">
+        咸宁，湖北南大门，长江中游南岸的一座小城。她有赤壁的千年涛声，也有温泉的暖雾与桂花的甜香；
+        在这里，风景不是远方，而是生活本来的样子。
+      </p>
+      <ul class="page-hero-tags reveal" aria-label="城市名片">
+        <li>桂花之乡</li>
+        <li>温泉之城</li>
+        <li>楠竹之乡</li>
+        <li>赤壁故里</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= 城市简介 ================= -->
+  <section class="section">
+    <div class="container about-page-grid">
+      <div class="about-copy">
+        <p class="eyebrow reveal">城市故事 / THE CITY</p>
+        <h2 class="section-title reveal">一座小城，<br /><em>四季都有去处</em></h2>
+        <p class="about-text reveal">
+          咸宁位于湖北省东南部，素有“湖北南大门”之称。这里群山叠翠、温泉汩汩，
+          桂花香漫过街巷，赤壁的涛声在千年之后依然清晰。
+        </p>
+        <p class="about-text reveal">
+          她既有三国风云的豪迈，也有小城慢生活的温柔。春天去九宫山看杜鹃与云海，
+          夏天躲进星星竹海听风，秋天在满城桂香里散步，冬天把身体交给一池热汤——
+          咸宁的好，需要慢慢走、慢慢品。
+        </p>
+        <div class="about-facts">
+          <div class="about-fact reveal"><strong>9861</strong><span>平方公里 · 区域面积</span></div>
+          <div class="about-fact reveal"><strong>54.9%</strong><span>森林覆盖率</span></div>
+          <div class="about-fact reveal"><strong>20 万亩</strong><span>桂花种植</span></div>
+          <div class="about-fact reveal"><strong>6 处</strong><span>山水胜境</span></div>
+        </div>
+      </div>
+
+      <div class="about-shot reveal">
+        <img src="assets/img/film-poster.jpg?v=20261229" alt="咸宁山城全景 · 意境图" loading="lazy" / decoding="async" width="1600" height="900" fetchpriority="low">
+        <span class="about-shot-tag">意境图</span>
+        <div class="about-shot-cap">
+          <span>XIANNING · HUBEI</span>
+          <strong>桂花香里温泉城</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 历史脉络 ================= -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow reveal">历史脉络 / TIMELINE</p>
+        <h2 class="section-title reveal">从赤壁烽烟，<em>到今日慢城</em></h2>
+      </div>
+
+      <ol class="timeline">
+        <li class="reveal">
+          <span class="timeline-year">公元 208 年</span>
+          <h3>赤壁之战</h3>
+          <p>孙刘联军与曹军鏖战于赤壁江面，临江摩崖上的“赤壁”二字，成为千年不褪的注脚。</p>
+        </li>
+        <li class="reveal">
+          <span class="timeline-year">唐宋</span>
+          <h3>汤泉闻名</h3>
+          <p>咸宁温泉早有记载，山间汤池热气氤氲，“温泉之城”的名字由此传开。</p>
+        </li>
+        <li class="reveal">
+          <span class="timeline-year">明清</span>
+          <h3>桂花成林</h3>
+          <p>咸宁人自古爱桂、种桂。每到秋天，满城桂香，桂花糕与桂花酒也成了待客的心意。</p>
+        </li>
+        <li class="reveal">
+          <span class="timeline-year">今天</span>
+          <h3>湖北南大门</h3>
+          <p>高铁穿城而过，九宫山、隐水洞、陆水湖与星星竹海连成一条山水长廊，等待更多人来走一走。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= 万里茶道 ================= -->
+  <section class="section" id="tearoad">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow reveal">万里茶道 / THE TEA ROAD</p>
+          <h2 class="section-title reveal">一块青砖，<em>走了一万里</em></h2>
+        </div>
+        <p class="section-desc reveal">从赤壁羊楼洞压出第一块砖，到汉口集散、北上恰克图。点一站看这一段，再往下走。</p>
+      </div>
+      <div class="tea reveal" id="teaRoad"></div>
+    </div>
+  </section>
+
+  <!-- ================= 四季 ================= -->
+  <section class="section seasons">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow reveal">四季咸宁 / FOUR SEASONS</p>
+        <h2 class="section-title reveal">把四季，<em>过成四种浪漫</em></h2>
+      </div>
+
+      <div class="seasons-grid">
+        <article class="season-card reveal" style="--season: 79, 138, 114;">
+          <figure class="season-photo"><img src="assets/img/season-spring.jpg?v=20261229" alt="九宫山春日杜鹃" loading="lazy" / decoding="async" width="1100" height="825" fetchpriority="low"></figure>
+          <span class="season-no">01</span>
+          <h3>春 <em>山花烂漫</em></h3>
+          <p>九宫山的杜鹃开了，云雾在山谷间写诗，风里都是新叶的味道。</p>
+          <span class="season-word">春</span>
+        </article>
+        <article class="season-card reveal" style="--season: 59, 108, 145;">
+          <figure class="season-photo"><img src="assets/img/season-summer.jpg?v=20261229" alt="星星竹海夏日竹林" loading="lazy" / decoding="async" width="1100" height="825" fetchpriority="low"></figure>
+          <span class="season-no">02</span>
+          <h3>夏 <em>竹海清凉</em></h3>
+          <p>钻进星星竹海，绿浪把暑气挡在千里之外，只听风穿竹林。</p>
+          <span class="season-word">夏</span>
+        </article>
+        <article class="season-card reveal" style="--season: 191, 146, 68;">
+          <figure class="season-photo"><img src="assets/img/season-autumn.jpg?v=20261229" alt="咸宁秋日桂花" loading="lazy" / decoding="async" width="1100" height="825" fetchpriority="low"></figure>
+          <span class="season-no">03</span>
+          <h3>秋 <em>满城桂香</em></h3>
+          <p>一城桂花一城香，风里都是甜的。咸宁的秋天，是被香气记住的。</p>
+          <span class="season-word">秋</span>
+        </article>
+        <article class="season-card reveal" style="--season: 176, 101, 88;">
+          <figure class="season-photo"><img src="assets/img/season-winter.jpg?v=20261229" alt="雪中温泉" loading="lazy" / decoding="async" width="1100" height="825" fetchpriority="low"></figure>
+          <span class="season-no">04</span>
+          <h3>冬 <em>温泉暖汤</em></h3>
+          <p>把冬天交给一池热汤，雾气升腾，时间也跟着慢了下来。</p>
+          <span class="season-word">冬</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 美食 ================= -->
+  <section class="section food">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow reveal">舌尖风味 / LOCAL FOOD</p>
+          <h2 class="section-title reveal">来咸宁，<em>要好好吃饭</em></h2>
+        </div>
+        <p class="section-desc reveal">一座城市的温度，往往藏在街巷的烟火气里。咸宁的味道，清甜、鲜香，也带一点山野的朴实。</p>
+      </div>
+
+      <div class="food-grid">
+        <a class="food-card reveal" href="food.html?id=guihua" aria-label="查看桂花糕详情">
+          <div class="food-visual">
+            <img class="food-img" src="assets/img/food-guihua.jpg?v=20261241" alt="桂花糕" loading="lazy" / decoding="async" width="1600" height="900" fetchpriority="low">
+            <span class="food-no">01</span>
+            <span class="food-char">桂</span>
+          </div>
+          <div class="food-body">
+            <ul class="food-tags"><li>软糯</li><li>清甜</li><li>满口桂香</li></ul>
+            <h3>桂花糕</h3>
+            <p class="food-desc">咸宁是“中国桂花之乡”，每年金桂盛开时，街巷里都是甜的。糯米粉与糖桂花层层铺叠上笼蒸制，切面雪白里透出点点金蕊，入口软糯不粘牙，桂香先绕鼻尖，甜味才慢慢化开。</p>
+            <dl class="food-meta">
+              <div><dt>推荐吃法</dt><dd>现蒸趁热吃，配一盏桂花茶</dd></div>
+              <div><dt>寻味去处</dt><dd>桂花镇老街、温泉城区老字号糕点铺</dd></div>
+            </dl>
+            <span class="food-more">查看详情 <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+        <a class="food-card reveal" href="food.html?id=chicken" aria-label="查看贺胜桥鸡汤详情">
+          <div class="food-visual">
+            <img class="food-img" src="assets/img/food-chicken.jpg?v=20261241" alt="贺胜桥鸡汤" loading="lazy" / decoding="async" width="1600" height="1200" fetchpriority="low">
+            <span class="food-no">02</span>
+            <span class="food-char">汤</span>
+          </div>
+          <div class="food-body">
+            <ul class="food-tags"><li>汤色金黄</li><li>醇厚</li><li>暖胃</li></ul>
+            <h3>贺胜桥鸡汤</h3>
+            <p class="food-desc">贺胜桥镇的招牌味道，本地土鸡配瓦罐清水慢煨几个小时，只放姜片和少许盐。汤色金黄透亮，浮着一层薄薄鸡油，鸡肉酥烂脱骨，鲜味全在汤里，是最朴实的一碗熨帖。</p>
+            <dl class="food-meta">
+              <div><dt>推荐吃法</dt><dd>先喝汤，再用汤拌一碗米粉</dd></div>
+              <div><dt>寻味去处</dt><dd>贺胜桥镇国道旁的鸡汤馆一条街</dd></div>
+            </dl>
+            <span class="food-more">查看详情 <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+        <a class="food-card reveal" href="food.html?id=yugao" aria-label="查看赤壁鱼糕详情">
+          <div class="food-visual">
+            <img class="food-img" src="assets/img/food-yugao.jpg?v=20261241" alt="赤壁鱼糕" loading="lazy" / decoding="async" width="1600" height="1134" fetchpriority="low">
+            <span class="food-no">03</span>
+            <span class="food-char">糕</span>
+          </div>
+          <div class="food-body">
+            <ul class="food-tags"><li>弹嫩</li><li>鲜香</li><li>宴席头菜</li></ul>
+            <h3>赤壁鱼糕</h3>
+            <p class="food-desc">赤壁人办席，头一道凉菜常常就是它。鲜鱼去刺剁成茸，加蛋清与少许猪油搅打上劲，蒸成厚实的鱼糕，切开来白润如玉、边缘金黄，鱼香清而不腥，是“年年有余、步步高升”的好彩头。</p>
+            <dl class="food-meta">
+              <div><dt>推荐吃法</dt><dd>切片蒸热蘸料，或下三鲜汤</dd></div>
+              <div><dt>寻味去处</dt><dd>赤壁城区酒楼、陆水湖畔鱼馆</dd></div>
+            </dl>
+            <span class="food-more">查看详情 <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+        <a class="food-card reveal" href="food.html?id=yuwan" aria-label="查看簰洲湾鱼丸详情">
+          <div class="food-visual">
+            <img class="food-img" src="assets/img/food-yuwan.jpg?v=20261241" alt="簰洲湾鱼丸" loading="lazy" / decoding="async" width="1440" height="1440" fetchpriority="low">
+            <span class="food-no">04</span>
+            <span class="food-char">丸</span>
+          </div>
+          <div class="food-body">
+            <ul class="food-tags"><li>手打</li><li>Q弹</li><li>汤清味鲜</li></ul>
+            <h3>簰洲湾鱼丸</h3>
+            <p class="food-desc">嘉鱼簰洲湾靠着长江，鱼最新鲜。老师傅把鱼肉捶打成茸，一遍遍摔打上劲，挤成小丸下锅汆熟。好的鱼丸轻按会回弹，咬开是细密的鱼肉纤维，清汤里撒一点葱花白胡椒，鲜得很干净。</p>
+            <dl class="food-meta">
+              <div><dt>推荐吃法</dt><dd>清汤汆丸，撒葱花与白胡椒</dd></div>
+              <div><dt>寻味去处</dt><dd>嘉鱼簰洲湾镇、长江边上的鱼馆</dd></div>
+            </dl>
+            <span class="food-more">查看详情 <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+        <a class="food-card reveal" href="food.html?id=wine" aria-label="查看桂花酒详情">
+          <div class="food-visual">
+            <img class="food-img" src="assets/img/food-wine.jpg?v=20261241" alt="桂花酒" loading="lazy" / decoding="async" width="1067" height="600" fetchpriority="low">
+            <span class="food-no">05</span>
+            <span class="food-char">酒</span>
+          </div>
+          <div class="food-body">
+            <ul class="food-tags"><li>浅金</li><li>温润</li><li>微醺刚好</li></ul>
+            <h3>桂花酒</h3>
+            <p class="food-desc">把一季桂花封进酒里，是咸宁人留住秋天的办法。新采的金桂与糯米酒同酿，酒液呈浅浅的琥珀色，入口先是花香，后是米酒的绵软回甘，度数不高，慢慢喝也不会醉。</p>
+            <dl class="food-meta">
+              <div><dt>推荐吃法</dt><dd>微温或加冰，佐一块桂花糕</dd></div>
+              <div><dt>寻味去处</dt><dd>桂花镇小酒坊、咸宁特产店</dd></div>
+            </dl>
+            <span class="food-more">查看详情 <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+        <a class="food-card reveal" href="food.html?id=baotuo" aria-label="查看通山包坨详情">
+          <div class="food-visual">
+            <img class="food-img" src="assets/img/food-baotuo.jpg?v=20261241" alt="通山包坨" loading="lazy" / decoding="async" width="1440" height="1080" fetchpriority="low">
+            <span class="food-no">06</span>
+            <span class="food-char">坨</span>
+          </div>
+          <div class="food-body">
+            <ul class="food-tags"><li>山野</li><li>扎实</li><li>家常味</li></ul>
+            <h3>通山包坨</h3>
+            <p class="food-desc">通山山里人的家常主食。用本地红薯粉与米粉揉成皮，包进腊肉、笋干、豆干、萝卜丝这些山货馅料，捏成圆滚滚的“坨”，上笼蒸或下锅煮。皮韧馅香，一个就管饱，是冬天灶台边最踏实的味道。</p>
+            <dl class="food-meta">
+              <div><dt>推荐吃法</dt><dd>刚出笼趁热吃，蘸一碟辣酱</dd></div>
+              <div><dt>寻味去处</dt><dd>通山乡镇集市、九宫山下的农家乐</dd></div>
+            </dl>
+            <span class="food-more">查看详情 <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 一年时间轴 ================= -->
+  <section class="section" id="year">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow reveal">十二个月 / A YEAR IN XIANNING</p>
+          <h2 class="section-title reveal">什么时候来，<em>看你想要什么</em></h2>
+        </div>
+        <p class="section-desc reveal">咸宁的好是分月份的：三月喝茶、六月上山、九月满城桂香、十二月泡汤。点一个月，看看那个月该干什么。</p>
+      </div>
+
+      <div class="yt reveal">
+        <div class="yt-rail" id="ytRail" role="tablist" aria-label="按月份查看"></div>
+        <div class="yt-band" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="yt-detail" id="ytDetail" aria-live="polite">
+          <span class="yt-badge">春 · 3 月</span>
+          <div class="yt-body"><h4>春茶下来，去羊楼洞走走</h4><p>清明前的茶最嫩。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 方言小词典 ================= -->
+  <section class="section" id="dialect">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow reveal">方言小词典 / LOCAL WORDS</p>
+          <h2 class="section-title reveal">听懂这几句，<em>就不算外人</em></h2>
+        </div>
+        <p class="section-desc reveal">咸宁话夹在湖北话和湘语之间，各县口音不一样。这里只收最常听见的二十条，点一下翻过来看意思。</p>
+      </div>
+
+      <div class="dl-grid reveal" id="dlGrid"></div>
+      <p class="dl-note reveal">注：方言用字多为借音记录，各县说法与读音略有差异，仅作趣味参考。</p>
+    </div>
+  </section>
+
+    <!-- ================= 结课说明 ================= -->
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="about-note reveal">
+        <strong>关于这份作品</strong><br />
+        这是一份 HTML 结课作业，用纯 HTML、CSS 与原生 JavaScript 完成，共包含十三个页面：首页、登录、湖北、景点列表、景点详情、美食详情、行程规划、我的游记、闲趣、详情总览、九宫山详情与关于咸宁。
+        页面中的景点意境图、四季配图与宣传短片均为后期合成，仅作意境展示，不代表真实地貌；美食照片为实拍素材，仅作课程展示。
+        景点信息为课程整理，实际开放时间与票务请以景区当日公告为准。
+        所有意境图统一采用暗青与暖金的影调，让整站气息一致；若想换回实景照片，把图片按同名放回 assets/img/ 覆盖即可。
+      </div>
+
+      <div class="spots-cta reveal">
+        <div>
+          <h3>现在，去走走咸宁的山水</h3>
+          <p>六处胜境，六段专属短片，等你一一点开。</p>
+        </div>
+        <a class="btn btn-gold" href="spots.html">进入山水胜境</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 页脚 ================= -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">咸</span>
+          <span class="brand-text">咸宁<em>XIANNING</em></span>
+        </a>
+        <p>桂花香里温泉城<br />一座被山水温柔包裹的城市</p>
+        <ul class="footer-chips" aria-label="城市名片">
+          <li>桂花之乡</li>
+          <li>温泉之城</li>
+          <li>楠竹之乡</li>
+          <li>赤壁故里</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>探索</h4>
+        <a href="hubei.html">湖北概览</a>
+        <a href="details.html">详情总览</a>
+        <a href="index.html#about">城市印象</a>
+        <a href="spots.html">山水胜境</a>
+        <a href="detail.html">九宫山详情</a>
+        <a href="plan.html">行程规划</a>
+        <a href="journal.html">我的游记</a>
+        <a href="index.html#film">城市影像</a>
+        <a href="index.html#food">舌尖风味</a>
+        <a href="about.html">关于咸宁</a>
+        <a href="history.html">咸宁大事记</a>
+        <a href="sitemap.html">站点地图</a>
+        <a href="journal.html#postcard">明信片工坊</a>
+      </div>
+      <div class="footer-col">
+        <h4>出行与说明</h4>
+        <span>高铁：咸宁北站 / 赤壁北站</span>
+        <span>机场：武汉天河机场</span>
+        <span>最佳季节：春 · 秋</span>
+        <span>HTML 结课作业 · 家乡主题网页设计</span>
+        <a href="login.html" id="footerAuth">登录 / 注册</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 咸宁 · 桂花香里温泉城</p>
+      <p>用代码，写给家乡的一封情书</p>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5" /><path d="m5 12 7-7 7 7" /></svg>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/main.js?v=20270101"></script>
+  <script src="assets/js/spots-data.js"></script>
+  <script src="assets/js/assistant.js?v=20270106"></script>
+  <script src="assets/js/petals.js?v=20261231"></script>
+  <script src="assets/js/year-timeline.js?v=20270111"></script>
+  <script src="assets/js/dialect.js?v=20270111"></script>
+  <script src="assets/js/tea-road.js?v=20261233"></script>
+  <script src="assets/js/foods-data.js?v=20270106"></script>
+  <script src="assets/js/xn-store.js?v=20270105"></script>
+  <script src="assets/js/lazy.js?v=20270111"></script>
+  <script src="assets/js/search.js?v=20270111"></script>
+  <script src="assets/js/lightbox.js?v=20270111"></script>
+  <script src="assets/js/fav-drawer.js?v=20270111"></script>
+  <script src="assets/js/audio-fx.js?v=20270112"></script>
+  <script src="assets/js/shortcuts.js?v=20270112"></script>
+  <script src="assets/js/tearoad-route.js?v=20270112"></script>
+  <script src="assets/js/facts.js?v=20270112"></script>
+  <script src="assets/js/dialect-quiz.js?v=20270112"></script>
+  <script src="assets/js/read-progress.js?v=20270130"></script>
+</body>
+</html>

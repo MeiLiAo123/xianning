@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>明信片工坊 · 已并入「我的游记」 | 咸宁 · 桂花香里温泉城</title>
+  <meta name="theme-color" content="#0c1512" />
+  <meta name="description" content="明信片工坊已经搬进「我的游记」页面，这里会自动跳转。" />
+  <meta http-equiv="refresh" content="1; url=journal.html#postcard" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f2d59a'/%3E%3Cstop offset='1' stop-color='%23c8492f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='%230c1512'/%3E%3Ccircle cx='32' cy='32' r='22' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%230c1512'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20270101" />
+  <link rel="stylesheet" href="assets/css/refresh.css?v=20261246" />
+  <style>
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 40px 20px;
+    }
+
+    .moved {
+      width: min(520px, 100%);
+      padding: 38px 34px;
+      border-radius: 22px;
+      border: 1px solid rgba(247, 241, 230, 0.12);
+      background:
+        radial-gradient(520px 260px at 50% 0%, rgba(230, 178, 95, 0.1), transparent 70%),
+        rgba(247, 241, 230, 0.02);
+      text-align: center;
+    }
+
+    .moved .mark {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 18px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      border: 1px solid rgba(230, 178, 95, 0.34);
+      background: radial-gradient(120% 120% at 30% 20%, rgba(230, 178, 95, 0.24), rgba(230, 178, 95, 0.04));
+      font-family: var(--serif);
+      font-size: 24px;
+      color: var(--gold);
+    }
+
+    .moved h1 {
+      margin: 0 0 12px;
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--cream);
+    }
+
+    .moved h1 em {
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    .moved p {
+      margin: 0 0 22px;
+      font-size: 13.5px;
+      line-height: 2;
+      color: rgba(247, 241, 230, 0.6);
+    }
+
+    .moved .btn {
+      display: inline-flex;
+    }
+  </style>
+
+  <!-- 第二批工具层：音效 / 快捷键（每份都可单独删） -->
+  <link rel="stylesheet" href="assets/css/audio-fx.css?v=20270112" />
+  <link rel="stylesheet" href="assets/css/shortcuts.css?v=20270112" />
+  <!-- 排版打磨层：删掉这一行 + assets/css/polish.css 即撤走 -->
+  <link rel="stylesheet" href="assets/css/polish.css?v=20270130" />
+  <!-- 第二批 · 全站照片圆角（删掉这一行即恢复直角） -->
+  <link rel="stylesheet" href="assets/css/round-img.css?v=20270130" />
+  <!-- 第二批 · 阅读进度条（删掉 css/js 两行即撤走） -->
+  <link rel="stylesheet" href="assets/css/read-progress.css?v=20270130" />
+<link rel="stylesheet" href="assets/css/ui-refine.css?v=20270131">
+<link rel="stylesheet" href="assets/css/cmdk.css?v=20270201">
+<link rel="stylesheet" href="assets/css/paper-mode.css?v=20270201">
+<script src="assets/js/paper-mode.js?v=20270201" defer></script>
+<script src="assets/js/cmdk.js?v=20270201" defer></script>
+<link rel="stylesheet" href="assets/css/a11y.css?v=20270201">
+<script src="assets/js/a11y.js?v=20270201" defer></script>
+</head>
+<body>
+<script>
+/* 样式兜底：如果 css 没跟着页面一起加载（常见于直接双击压缩包里的 html），
+   就在顶部挂一条红条说明正确的打开方式，避免看到"裸页面"却不知道为什么。 */
+(function () {
+  try {
+    var bg = getComputedStyle(document.body).backgroundColor;
+    if (!bg || bg === "rgba(0, 0, 0, 0)" || bg === "transparent") {
+      var bar = document.createElement("div");
+      bar.className = "noguard-bar";
+      bar.setAttribute("role", "alert");
+      bar.style.cssText = "position:fixed;left:0;right:0;top:0;z-index:99999;padding:12px 18px;background:#c8492f;color:#fff;font:14px/1.7 'PingFang SC','Microsoft YaHei',system-ui,sans-serif;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.35)";
+      bar.innerHTML = "样式和图片没有加载：这个页面是<span style='color:#fff3c4'>&nbsp;被单独拿出来打开的&nbsp;</span>。" +
+        "请把整个 <b>咸宁网站-多页版</b> 文件夹解压后，双击里面的 <b>index.html</b>（不要双击压缩包里的文件）。";
+      document.body.insertBefore(bar, document.body.firstChild);
+      document.documentElement.style.paddingTop = "48px";
+    }
+  } catch (e) {}
+})();
+</script>
+
+  <main class="moved">
+    <div class="mark">寄</div>
+    <h1>明信片工坊，<em>搬去游记里了</em></h1>
+    <p>现在它和「写一篇游记」在同一页，写完游记顺手就能做一张明信片寄出去。<br />正在跳转，没反应就点下面的按钮。</p>
+    <a class="btn btn-gold" href="journal.html#postcard">去「我的游记 · 明信片工坊」</a>
+  </main>
+
+  <script>
+    window.setTimeout(function () {
+      location.replace("journal.html#postcard");
+    }, 900);
+  </script>
+
+  <script src="assets/js/audio-fx.js?v=20270112"></script>
+  <script src="assets/js/shortcuts.js?v=20270112"></script>
+  <script src="assets/js/read-progress.js?v=20270130"></script>
+</body>
+</html>

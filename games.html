@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>闲趣 · 咸宁小游戏 | 桂花香里温泉城</title>
+  <meta name="theme-color" content="#0c1512" />
+  <meta name="description" content="咸宁主题小游戏：十一枚图标进十一个玩法——猜景点、桂花收集、草船借箭、借东风、桂花三兄弟、温泉温度计、羊楼洞压砖、九宫拼图、桂乡记忆、陆水湖垂钓、竹海叠笋。" />
+  <script src="assets/js/auth-guard.js"></script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f2d59a'/%3E%3Cstop offset='1' stop-color='%23c8492f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='%230c1512'/%3E%3Ccircle cx='32' cy='32' r='22' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%230c1512'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20270101" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/tools.css?v=20270105" />
+  <link rel="stylesheet" href="assets/css/assistant.css?v=20270106" />
+  <link rel="stylesheet" href="assets/css/games.css?v=20261232" />
+  <link rel="stylesheet" href="assets/css/games-extra.css?v=20261233" />
+  <link rel="stylesheet" href="assets/css/games-hub.css?v=20261258" />
+  <link rel="stylesheet" href="assets/css/games-more.css?v=20261258" />
+  <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="assets/css/refresh.css?v=20261246" />
+  <!-- 功能层：四季色调 / 桂花氛围（删掉这两行即恢复原色调） -->
+  <link rel="stylesheet" href="assets/css/season.css?v=20261231" />
+  <link rel="stylesheet" href="assets/css/petals.css?v=20261231" />
+  <script src="assets/js/season.js?v=20261231"></script>
+  <!-- 工具层：主题 / 搜索 / 灯箱 / 收藏抽屉 / 图片渐显（每份都可单独删） -->
+  <link rel="stylesheet" href="assets/css/toolbar.css?v=20270111" />
+  <link rel="stylesheet" href="assets/css/theme-light.css?v=20270111" />
+  <link rel="stylesheet" href="assets/css/search.css?v=20270111" />
+  <link rel="stylesheet" href="assets/css/lightbox.css?v=20270111" />
+  <link rel="stylesheet" href="assets/css/fav-drawer.css?v=20270111" />
+  <link rel="stylesheet" href="assets/css/lazy.css?v=20270111" />
+  <script src="assets/js/theme.js?v=20270111"></script>
+  <!-- 第二批工具层：音效 / 快捷键（每份都可单独删） -->
+  <link rel="stylesheet" href="assets/css/audio-fx.css?v=20270112" />
+  <link rel="stylesheet" href="assets/css/shortcuts.css?v=20270112" />
+  <!-- 第二批：每日一谜 / 赤壁箭雨（删掉这一行 + 两个脚本即撤走） -->
+  <link rel="stylesheet" href="assets/css/games-batch2.css?v=20270112" />
+  <!-- 排版打磨层：删掉这一行 + assets/css/polish.css 即撤走 -->
+  <link rel="stylesheet" href="assets/css/polish.css?v=20270130" />
+  <!-- 第二批 · 全站照片圆角（删掉这一行即恢复直角） -->
+  <link rel="stylesheet" href="assets/css/round-img.css?v=20270130" />
+  <!-- 第二批 · 阅读进度条（删掉 css/js 两行即撤走） -->
+  <link rel="stylesheet" href="assets/css/read-progress.css?v=20270130" />
+<link rel="stylesheet" href="assets/css/ui-refine.css?v=20270131">
+<link rel="stylesheet" href="assets/css/cmdk.css?v=20270201">
+<link rel="stylesheet" href="assets/css/paper-mode.css?v=20270201">
+<script src="assets/js/paper-mode.js?v=20270201" defer></script>
+<script src="assets/js/cmdk.js?v=20270201" defer></script>
+<link rel="stylesheet" href="assets/css/a11y.css?v=20270201">
+<script src="assets/js/a11y.js?v=20270201" defer></script>
+</head>
+<body class="games-page">
+<script>
+/* 样式兜底：如果 css 没跟着页面一起加载（常见于直接双击压缩包里的 html），
+   就在顶部挂一条红条说明正确的打开方式，避免看到"裸页面"却不知道为什么。 */
+(function () {
+  try {
+    var bg = getComputedStyle(document.body).backgroundColor;
+    if (!bg || bg === "rgba(0, 0, 0, 0)" || bg === "transparent") {
+      var bar = document.createElement("div");
+      bar.className = "noguard-bar";
+      bar.setAttribute("role", "alert");
+      bar.style.cssText = "position:fixed;left:0;right:0;top:0;z-index:99999;padding:12px 18px;background:#c8492f;color:#fff;font:14px/1.7 'PingFang SC','Microsoft YaHei',system-ui,sans-serif;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.35)";
+      bar.innerHTML = "样式和图片没有加载：这个页面是<span style='color:#fff3c4'>&nbsp;被单独拿出来打开的&nbsp;</span>。" +
+        "请把整个 <b>咸宁网站-多页版</b> 文件夹解压后，双击里面的 <b>index.html</b>（不要双击压缩包里的文件）。";
+      document.body.insertBefore(bar, document.body.firstChild);
+      document.documentElement.style.paddingTop = "48px";
+    }
+  } catch (e) {}
+})();
+</script>
+
+  <!-- ================= 导航 ================= -->
+  <header class="nav" id="nav">
+    <div class="nav-inner container">
+      <a class="brand" href="index.html" aria-label="咸宁首页">
+        <span class="brand-mark">咸</span>
+        <span class="brand-text">咸宁<em>XIANNING</em></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="hubei.html">湖北</a>
+        <a href="spots.html">山水胜境</a>
+        <a href="plan.html">行程规划</a>
+        <a href="journal.html">我的游记</a>
+        <a href="games.html" class="active">闲趣</a>
+        <a href="index.html#food">舌尖风味</a>
+        <a href="details.html" data-compact="1">详情</a>
+        <a href="about.html">关于咸宁</a>
+        <a class="nav-auth" href="login.html" id="navAuth">登录</a>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" aria-label="打开导航菜单" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= 页面头部 ================= -->
+  <section class="page-hero">
+    <div class="container page-hero-inner">
+      <p class="eyebrow reveal">闲趣 / PLAY IN XIANNING</p>
+      <h1 class="page-title reveal">走累了，<em>玩一会儿</em></h1>
+      <p class="page-sub reveal">
+        十一个用咸宁做的小游戏，都收在下面这面图标墙里：点一枚印章就进场，玩完点「返回大厅」再挑下一个。
+        猜一猜六处山水，接一篮落下的桂花，到赤壁的江面上借十万支箭，等一场东南风，
+        认一认金桂银桂丹桂，泡一趟温泉，压一摞青砖茶；最近的四个是九宫山拼图、桂乡记忆、陆水湖垂钓和竹海叠笋。
+        去过的景点会自动在「我的游记」里盖成一枚枚章。
+      </p>
+      <ul class="page-hero-tags reveal" aria-label="页面内容">
+
+        <li>猜景点</li>
+        <li>桂花收集</li>
+        <li>草船借箭</li>
+        <li>借东风</li>
+        <li>桂花三兄弟</li>
+        <li>温泉温度计</li>
+        <li>羊楼洞压砖</li>
+        <li>九宫拼图</li>
+        <li>桂乡记忆</li>
+        <li>陆水湖垂钓</li>
+        <li>竹海叠笋</li>
+      </ul>
+      <p class="page-hero-note reveal">
+        集章护照已经搬进 <a href="journal.html#passport">「我的游记」</a>：去过一处，那边就多一枚章。
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= 游戏大厅（图标墙） ================= -->
+  <section class="section gx-section" id="hall">
+    <div class="container">
+      <div class="gx-bar" id="gxBar">
+        <p class="gx-bar-txt">正在玩 · <b id="gxBarName">猜景点</b></p>
+        <div class="gx-bar-btns">
+          <button type="button" class="gx-bar-btn" id="gxBack">← 返回大厅</button>
+          <button type="button" class="gx-bar-btn" id="gxNext">换一个 →</button>
+        </div>
+      </div>
+
+      <div class="gx-hub" id="gxHub">
+        <div class="gx-hub-head">
+          <div>
+            <h2>今天晚上，<em>玩哪一局</em></h2>
+            <p>十一枚印章，十一个小游戏。点一枚就进场，键盘 ← → 也能换局，Esc 回大厅；集章护照搬去「我的游记」了。</p>
+          </div>
+          <button type="button" class="gx-random" id="gxRandom">随便抽一局 ✦</button>
+        </div>
+
+        <div class="gx-grid" id="gxGrid">
+
+          <button type="button" class="gx-tile" data-go="quiz">
+            <span class="gx-icon">问</span>
+            <b>猜景点</b>
+            <small>三条线索，四个选项<br />看得越少分越高</small>
+            <span class="gx-meta"><span class="gx-chip">约 1 分钟</span><span class="gx-chip">易</span></span>
+          </button>
+
+          <button type="button" class="gx-tile" data-go="catch">
+            <span class="gx-icon">桂</span>
+            <b>桂花收集</b>
+            <small>移动竹篮接桂花<br />别接到雨点</small>
+            <span class="gx-meta"><span class="gx-chip">45 秒</span><span class="gx-chip">手速</span></span>
+          </button>
+
+          <button type="button" class="gx-tile" data-go="arrows">
+            <span class="gx-icon">箭</span>
+            <b>草船借箭</b>
+            <small>雾锁长江，把船挪到<br />箭落下来的地方</small>
+            <span class="gx-meta"><span class="gx-chip">1–2 分钟</span><span class="gx-chip">反应</span></span>
+          </button>
+
+          <button type="button" class="gx-tile" data-go="wind">
+            <span class="gx-icon">风</span>
+            <b>借东风</b>
+            <small>指针摆进绿色扇区<br />点火，三轮一轮比一轮窄</small>
+            <span class="gx-meta"><span class="gx-chip">约 40 秒</span><span class="gx-chip">节奏</span></span>
+          </button>
+
+          <button type="button" class="gx-tile" data-go="osmanthus">
+            <span class="gx-icon">花</span>
+            <b>桂花三兄弟</b>
+            <small>金桂银桂丹桂<br />按花色点进对的筐</small>
+            <span class="gx-meta"><span class="gx-chip">30 秒</span><span class="gx-chip">眼力</span></span>
+          </button>
+
+          <button type="button" class="gx-tile" data-go="onsen">
+            <span class="gx-icon">汤</span>
+            <b>温泉温度计</b>
+            <small>儿童池到冷水池<br />把水温拖进区间停够两秒</small>
+            <span class="gx-meta"><span class="gx-chip">约 1 分钟</span><span class="gx-chip">手感</span></span>
+          </button>
+
+          <button type="button" class="gx-tile" data-go="bricktea">
+            <span class="gx-icon">茶</span>
+            <b>羊楼洞压砖</b>
+            <small>茶末进斗、木槌落下<br />压轻了松，压重了裂</small>
+            <span class="gx-meta"><span class="gx-chip">约 1 分钟</span><span class="gx-chip">时机</span></span>
+          </button>
+
+          <button type="button" class="gx-tile" data-go="puzzle">
+            <span class="gx-icon">拼</span>
+            <b>九宫拼图</b>
+            <small>九宫山云海切成九块<br />点两块就换位</small>
+            <span class="gx-meta"><span class="gx-chip is-new">新</span><span class="gx-chip">耐心</span></span>
+          </button>
+
+          <button type="button" class="gx-tile" data-go="memory">
+            <span class="gx-icon">忆</span>
+            <b>桂乡记忆</b>
+            <small>十二张牌，六对地名<br />翻开两张配对</small>
+            <span class="gx-meta"><span class="gx-chip is-new">新</span><span class="gx-chip">记忆</span></span>
+          </button>
+
+          <button type="button" class="gx-tile" data-go="fishing">
+            <span class="gx-icon">钓</span>
+            <b>陆水湖垂钓</b>
+            <small>浮标一沉就收杆<br />六次下竿，窗口越钓越窄</small>
+            <span class="gx-meta"><span class="gx-chip is-new">新</span><span class="gx-chip">时机</span></span>
+          </button>
+
+          <button type="button" class="gx-tile" data-go="bamboo">
+            <span class="gx-icon">笋</span>
+            <b>竹海叠笋</b>
+            <small>一节一节往上叠<br />错开一点就少一点</small>
+            <span class="gx-meta"><span class="gx-chip is-new">新</span><span class="gx-chip">手感</span></span>
+          </button>
+
+          <button type="button" class="gx-tile" data-go="riddle">
+            <span class="gx-icon">谜</span>
+            <b>每日一谜</b>
+            <small>一天一道题<br />同一天所有人同一题</small>
+            <span class="gx-meta"><span class="gx-chip is-new">新</span><span class="gx-chip">日期</span></span>
+          </button>
+
+          <button type="button" class="gx-tile" data-go="arrowrain">
+            <span class="gx-icon">雨</span>
+            <b>赤壁箭雨</b>
+            <small>左右躲箭<br />撑过三十秒算赢</small>
+            <span class="gx-meta"><span class="gx-chip is-new">新</span><span class="gx-chip">反应</span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= 猜景点 ================= -->
+  <section class="section games-section" id="quiz" data-stage="quiz">
+    <div class="container">
+      <article class="game-card reveal">
+        <header class="game-head">
+          <p class="game-kicker">小游戏 01 / GUESS THE SPOT</p>
+          <h3>猜景点</h3>
+          <p class="game-desc">三条线索，四个选项。线索看得越少、猜得越早，分数越高——三条全翻开再猜，也就只剩 40 分。</p>
+        </header>
+        <div class="game-stage" id="quizGame"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= 桂花收集 ================= -->
+  <section class="section games-section" id="catch" data-stage="catch">
+    <div class="container">
+      <article class="game-card reveal">
+        <header class="game-head">
+          <p class="game-kicker">小游戏 02 / OSMANTHUS CATCH</p>
+          <h3>桂花收集</h3>
+          <p class="game-desc">秋天满城落桂。移动竹篮接住桂花，别接到雨点——一篮桂花，四十五秒。</p>
+        </header>
+        <div class="game-stage" id="catchGame"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= 草船借箭 ================= -->
+  <section class="section games-section" id="arrows" data-stage="arrows">
+    <div class="container">
+      <article class="game-card reveal">
+        <header class="game-head">
+          <p class="game-kicker">小游戏 03 / BORROW THE ARROWS</p>
+          <h3>草船借箭</h3>
+          <p class="game-desc">雾锁长江，把草船挪到箭落下来的地方。借满二十支就算成事，被火矢点着三次，船就退了。</p>
+        </header>
+        <div class="game-stage" id="arrowsGame"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= 借东风 ================= -->
+  <section class="section games-section" id="wind" data-stage="wind">
+    <div class="container">
+      <article class="game-card reveal">
+        <header class="game-head">
+          <p class="game-kicker">小游戏 04 / WAIT FOR THE EAST WIND</p>
+          <h3>借东风</h3>
+          <p class="game-desc">赤壁那把火，等的是东南风起、帆正满的那一小段时间。指针摆进绿色扇区就点火，三轮，风口一轮比一轮窄。</p>
+        </header>
+        <div class="game-stage" id="windGame"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= 桂花三兄弟 ================= -->
+  <section class="section games-section" id="osmanthus" data-stage="osmanthus">
+    <div class="container">
+      <article class="game-card reveal">
+        <header class="game-head">
+          <p class="game-kicker">小游戏 05 / THREE KINDS OF OSMANTHUS</p>
+          <h3>桂花三兄弟</h3>
+          <p class="game-desc">咸安桂花镇按花色分数个品种群：金桂、银桂、丹桂。三十秒，看花瓣颜色把落下来的桂花点进对的筐。</p>
+        </header>
+        <div class="game-stage" id="osmanthusGame"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= 温泉温度计 ================= -->
+  <section class="section games-section" id="onsen" data-stage="onsen">
+    <div class="container">
+      <article class="game-card reveal">
+        <header class="game-head">
+          <p class="game-kicker">小游戏 06 / HOT SPRING THERMOMETER</p>
+          <h3>温泉温度计</h3>
+          <p class="game-desc">温泉之城的池子分好几档：儿童池 37 度，药池 41 度，大汤池 43 度，冷水池 22 度。把水温拖进区间，停够两秒多才算泡进去。</p>
+        </header>
+        <div class="game-stage" id="onsenGame"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= 羊楼洞压砖 ================= -->
+  <section class="section games-section" id="bricktea" data-stage="bricktea">
+    <div class="container">
+      <article class="game-card reveal">
+        <header class="game-head">
+          <p class="game-kicker">小游戏 07 / PRESS THE BRICK TEA</p>
+          <h3>羊楼洞压砖</h3>
+          <p class="game-desc">万里茶道的起点在赤壁赵李桥。茶末进斗、木槌落下，指针走到中间那一小段时按下——压轻了松，压重了裂。</p>
+        </header>
+        <div class="game-stage" id="brickteaGame"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= 九宫拼图 ================= -->
+  <section class="section games-section" id="puzzle" data-stage="puzzle">
+    <div class="container">
+      <article class="game-card reveal">
+        <header class="game-head">
+          <p class="game-kicker">小游戏 08 / JIUGONG PUZZLE</p>
+          <h3>九宫拼图</h3>
+          <p class="game-desc">九宫山的云海切成九块，点两块就换位。拼回原样即算完成；实在看不出，可以点「看一眼底图」。</p>
+        </header>
+        <div class="game-stage" id="puzzleGame"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= 桂乡记忆 ================= -->
+  <section class="section games-section" id="memory" data-stage="memory">
+    <div class="container">
+      <article class="game-card reveal">
+        <header class="game-head">
+          <p class="game-kicker">小游戏 09 / XIANNING MEMORY</p>
+          <h3>桂乡记忆</h3>
+          <p class="game-desc">十二张牌，六对地名：赤壁、竹海、温泉、隐水洞、陆水湖、桂花。翻开两张一样就留下，步数越少越好，最好成绩会记在这台设备上。</p>
+        </header>
+        <div class="game-stage" id="memoryGame"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= 陆水湖垂钓 ================= -->
+  <section class="section games-section" id="fishing" data-stage="fishing">
+    <div class="container">
+      <article class="game-card reveal">
+        <header class="game-head">
+          <p class="game-kicker">小游戏 10 / FISHING ON LUSHUI LAKE</p>
+          <h3>陆水湖垂钓</h3>
+          <p class="game-desc">浮标安静浮着，鱼来试探时才会猛地一沉。咬钩后那不到一秒里点「收杆」，六次下竿，越往后越考验手快。</p>
+        </header>
+        <div class="game-stage" id="fishingGame"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= 竹海叠笋 ================= -->
+  <section class="section games-section" id="bamboo" data-stage="bamboo">
+    <div class="container">
+      <article class="game-card reveal">
+        <header class="game-head">
+          <p class="game-kicker">小游戏 11 / STACK THE BAMBOO</p>
+          <h3>竹海叠笋</h3>
+          <p class="game-desc">星星竹海有万亩楠竹，一节一节往上长。左右走的那一段，点一下（或空格）就落下：和上一节重叠多少就留下多少，完全错开就倒了。</p>
+        </header>
+        <div class="game-stage" id="bambooGame"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= 每日一谜 ================= -->
+  <section class="section games-section" id="riddle" data-stage="riddle">
+    <div class="container">
+      <article class="game-card reveal">
+        <header class="game-head">
+          <p class="game-kicker">小游戏 12 / DAILY RIDDLE</p>
+          <h3>每日一谜</h3>
+          <p class="game-desc">按日期出题：同一天，谁打开都是同一道。答完会记下「今天本机第几位答对」，明天自动换题。</p>
+        </header>
+        <div class="game-stage" id="riddleGame"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= 赤壁箭雨 ================= -->
+  <section class="section games-section" id="arrowrain" data-stage="arrowrain">
+    <div class="container">
+      <article class="game-card reveal">
+        <header class="game-head">
+          <p class="game-kicker">小游戏 13 / ARROW RAIN</p>
+          <h3>赤壁箭雨</h3>
+          <p class="game-desc">江面上只有一条小船，箭从北岸射来，越到后面越密。左右挪，撑过三十秒就算赢。</p>
+        </header>
+        <div class="game-stage" id="arrowrainGame"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= 页脚 ================= -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">咸</span>
+          <span class="brand-text">咸宁<em>XIANNING</em></span>
+        </a>
+        <p>桂花香里温泉城<br />一座被山水温柔包裹的城市</p>
+        <ul class="footer-chips" aria-label="城市名片">
+          <li>桂花之乡</li>
+          <li>温泉之城</li>
+          <li>楠竹之乡</li>
+          <li>赤壁故里</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>探索</h4>
+        <a href="hubei.html">湖北概览</a>
+        <a href="details.html">详情总览</a>
+        <a href="index.html#about">城市印象</a>
+        <a href="spots.html">山水胜境</a>
+        <a href="detail.html">九宫山详情</a>
+        <a href="index.html#film">城市影像</a>
+        <a href="index.html#food">舌尖风味</a>
+        <a href="about.html">关于咸宁</a>
+        <a href="history.html">咸宁大事记</a>
+        <a href="sitemap.html">站点地图</a>
+        <a href="journal.html#postcard">明信片工坊</a>
+      </div>
+      <div class="footer-col">
+        <h4>出行与说明</h4>
+        <span>高铁：咸宁北站 / 赤壁北站</span>
+        <span>机场：武汉天河机场</span>
+        <span>最佳季节：春 · 秋</span>
+        <span>HTML 结课作业 · 家乡主题网页设计</span>
+        <a href="login.html" id="footerAuth">登录 / 注册</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 咸宁 · 桂花香里温泉城</p>
+      <p>用代码，写给家乡的一封情书</p>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5" /><path d="m5 12 7-7 7 7" /></svg>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/main.js?v=20270101"></script>
+  <script src="assets/js/spots-data.js?v=20270105"></script>
+  <script src="assets/js/trip-data.js?v=20270105"></script>
+  <script src="assets/js/xn-store.js?v=20270105"></script>
+  <script src="assets/js/game-quiz.js?v=20261232"></script>
+  <script src="assets/js/game-catch.js?v=20261232"></script>
+  <script src="assets/js/game-arrows.js?v=20261232"></script>
+  <script src="assets/js/game-wind.js?v=20261233"></script>
+  <script src="assets/js/game-osmanthus.js?v=20261233"></script>
+  <script src="assets/js/game-onsen.js?v=20261233"></script>
+  <script src="assets/js/game-bricktea.js?v=20261233"></script>
+  <script src="assets/js/game-puzzle.js?v=20261255"></script>
+  <script src="assets/js/game-memory.js?v=20261255"></script>
+  <script src="assets/js/game-fishing.js?v=20261258"></script>
+  <script src="assets/js/game-bamboo.js?v=20261258"></script>
+  <script src="assets/js/games-hub.js?v=20261258"></script>
+  <script src="assets/js/assistant.js?v=20270106"></script>
+  <script src="assets/js/petals.js?v=20261231"></script>
+  <script src="assets/js/lazy.js?v=20270111"></script>
+  <script src="assets/js/search.js?v=20270111"></script>
+  <script src="assets/js/lightbox.js?v=20270111"></script>
+  <script src="assets/js/fav-drawer.js?v=20270111"></script>
+  <script src="assets/js/audio-fx.js?v=20270112"></script>
+  <script src="assets/js/shortcuts.js?v=20270112"></script>
+  <script src="assets/js/game-riddle.js?v=20270112"></script>
+  <script src="assets/js/game-arrowrain.js?v=20270112"></script>
+  <script src="assets/js/read-progress.js?v=20270130"></script>
+</body>
+</html>
