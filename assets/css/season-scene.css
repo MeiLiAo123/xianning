@@ -325,12 +325,14 @@ html[data-season="summer"] .xn-scene-amb::after {
 }
 
 /* ---------- 8. 季节不只在背景：正文里也留一点季节痕迹 ----------
-   给 em 上渐变色必须同时裁到文字里，否则会变成一条高亮色块。 */
+   给 em 上渐变色必须同时裁到文字里，否则会变成一条高亮色块。
+   ⚠⚠ 四季每一季都必须有 background-image：
+   只要 color: transparent 落上而这一季没有背景图，这行字就会彻底看不见。
+   （第 25 波修复：原先只有 春/夏/冬 三季有渐变，新电脑默认「秋」→ 全站板块标题后半句全部隐形）
+   下面这条不带季节的规则同时充当「秋」与未知季节值的兜底。 */
 html[data-season] .section-title em {
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
   padding-bottom: 0.06em;
+  background-image: linear-gradient(105deg, #fff3d6, #e6b25f 46%, #b9822f 92%);   /* 秋 · 桂金（默认 + 兜底） */
 }
 
 html[data-season="spring"] .section-title em {
@@ -341,8 +343,22 @@ html[data-season="summer"] .section-title em {
   background-image: linear-gradient(105deg, #e6fbf2, #62ad9b 46%, #33695d 92%);
 }
 
+html[data-season="autumn"] .section-title em {
+  background-image: linear-gradient(105deg, #fff3d6, #e6b25f 46%, #b9822f 92%);
+}
+
 html[data-season="winter"] .section-title em {
   background-image: linear-gradient(105deg, #f2fbff, #9dc2dd 46%, #5a7f9d 92%);
+}
+
+/* 只有浏览器真的支持「背景裁到文字」时才把文字变透明；不支持就保留原本的 --gold 金色 */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  html[data-season] .section-title em {
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
 }
 
 html[data-season="spring"] ::selection { background: rgba(147, 195, 154, 0.35); }

@@ -128,10 +128,18 @@
   letter-spacing: 0.04em;
   margin-bottom: 22px;
   background: linear-gradient(180deg, #ffffff 10%, #f2e6cf 70%, #dcc9a4 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
   padding-bottom: 0.06em;
+}
+
+
+/* 第 25 波：不支持背景裁字的浏览器退回正常颜色，不会变透明看不见 */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .spot-name {
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
 }
 
 .spot-tagline {

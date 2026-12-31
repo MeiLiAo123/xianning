@@ -137,9 +137,17 @@
 .visual-copy h1 em {
   font-style: normal;
   background: linear-gradient(105deg, #fff6e2, var(--gold-soft) 40%, var(--gold) 75%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+}
+
+
+/* 第 25 波：不支持背景裁字的浏览器退回正常颜色，不会变透明看不见 */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .visual-copy h1 em {
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
 }
 
 .visual-desc {

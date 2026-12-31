@@ -17,7 +17,7 @@
   --red: #c8492f;
   --jade: #4f8a72;
   --line: rgba(247, 241, 230, 0.13);
-  --serif: "Noto Serif SC", "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", serif;
+  --serif: "Noto Serif SC", "Source Han Serif SC", "Source Han Serif CN", "Noto Serif CJK SC", "STZhongsong", "华文中宋", "Songti SC", "STSong", "SimSun", "NSimSun", "FangSong", serif;
   --sans: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
@@ -754,10 +754,18 @@ button {
 
 .hero-title .accent {
   background: linear-gradient(105deg, #fff6e2 6%, var(--gold-soft) 36%, var(--gold) 62%, #c98a3c 96%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
   padding-bottom: 0.08em;
+}
+
+
+/* 第 25 波：不支持背景裁字的浏览器退回正常颜色，不会变透明看不见 */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .hero-title .accent {
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
 }
 
 .hero-sub {

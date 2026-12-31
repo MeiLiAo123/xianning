@@ -199,9 +199,17 @@
   line-height: 1;
   letter-spacing: 0.06em;
   background: linear-gradient(180deg, var(--gold-soft), rgba(230, 178, 95, 0.18));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+}
+
+
+/* 第 25 波：不支持背景裁字的浏览器退回正常颜色，不会变透明看不见 */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .nf-code {
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
 }
 
 .nf h1 {

@@ -15,7 +15,7 @@ html.paper-mode {
 html.paper-mode body {
   background: var(--paper) !important;
   color: var(--inkp) !important;
-  font-family: "Songti SC", "Source Han Serif SC", "Noto Serif SC", "SimSun", serif !important;
+  font-family: "Songti SC", "STZhongsong", "华文中宋", "Source Han Serif SC", "Noto Serif SC", "SimSun", serif !important;
 }
 
 /* 顶部导航：纸上的细横线 */
