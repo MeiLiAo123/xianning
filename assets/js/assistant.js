@@ -1,5 +1,5 @@
 /* =========================================================
-   咸宁 · AI 小咸旅行助手
+   咸宁 · 小咸旅行助手
    本地知识库：景点问答 / 行程策划 / 美食与季节建议
    ========================================================= */
 (function () {
@@ -782,7 +782,7 @@
   }
 
   function cleanModelResult(text) {
-    var clean = String(text || "").replace(/^(AI\s*小咸|小咸)\s*[:：]\s*/i, "").trim();
+    var clean = String(text || "").replace(/^小咸\s*[:：]\s*/, "").trim();
     if (!clean || /这个问题不在知识库内/.test(clean)) return fallbackAnswer();
     if (clean.length > 700) clean = clean.slice(0, 700) + "…";
     return formatModelText(clean);
@@ -983,15 +983,15 @@
   var widget = document.createElement("div");
   widget.className = "ai-widget";
   widget.innerHTML =
-    '<button type="button" class="ai-launcher" id="aiLauncher" aria-label="打开 AI 小咸旅行助手" aria-expanded="false">' +
+    '<button type="button" class="ai-launcher" id="aiLauncher" aria-label="打开小咸旅行助手" aria-expanded="false">' +
       '<span class="ai-launcher-avatar">咸</span>' +
-      '<span class="ai-launcher-text"><strong>AI 小咸</strong><span>问问家乡怎么玩</span></span>' +
+      '<span class="ai-launcher-text"><strong>小咸</strong><span>问问家乡怎么玩</span></span>' +
     "</button>" +
-    '<section class="ai-panel" id="aiPanel" role="dialog" aria-label="AI 小咸旅行助手" aria-hidden="true">' +
+    '<section class="ai-panel" id="aiPanel" role="dialog" aria-label="小咸旅行助手" aria-hidden="true">' +
       '<header class="ai-head">' +
         '<span class="ai-avatar">咸</span>' +
         '<div class="ai-head-info">' +
-          "<h3>AI 小咸 <i>在线</i></h3>" +
+          "<h3>小咸 <i>在线</i></h3>" +
           "<p>本地向导 · 有什么都能聊</p>" +
         "</div>" +
         '<div class="ai-head-actions">' +

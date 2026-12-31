@@ -401,7 +401,7 @@
     btn.addEventListener("click", function () {
       var launcher = document.getElementById("aiLauncher");
       if (launcher) launcher.click();
-      else showToast("AI 小咸正在准备中，请稍后再试");
+      else showToast("小咸正在准备中，请稍后再试");
     });
   });
 
