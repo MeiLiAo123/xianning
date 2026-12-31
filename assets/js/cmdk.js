@@ -21,7 +21,6 @@
     { label: "明信片工坊", hint: "journal", url: "journal.html#postcard", keys: "postcard 明信片 贺卡" },
     { label: "打卡护照", hint: "journal", url: "journal.html#passport", keys: "passport 护照 印章 打卡" },
     { label: "闲趣（十三局小游戏）", hint: "games", url: "games.html", keys: "games 游戏 玩 箭头 谜 连连看" },
-    { label: "城市影像", hint: "film", url: "index.html#film", keys: "film 视频 影像" },
     { label: "咸宁大事记", hint: "history", url: "history.html", keys: "history 历史 大事记 赤壁 羊楼洞" },
     { label: "关于咸宁", hint: "about", url: "about.html", keys: "about 关于 四季 茶 方言 什么时候来" },
     { label: "站点地图", hint: "sitemap", url: "sitemap.html", keys: "sitemap 地图 全部页面" },
